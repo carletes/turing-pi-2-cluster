@@ -75,3 +75,21 @@ Values after first flash:
 * de:41:35:63:14:48
 * fa:d0:9c:52:ec:5d
 * b2:ee:48:f0:af:a0
+
+
+## Kubernetes setup.
+
+Using k3s with:
+* Node `turingpi-node1` running as Kubernetes controller and worker, all pother nodes running as workers.
+* Embedded SQLite hosted on the single controller node.
+* Flannel CNI with VXLAN backend.all
+* Cluster CIDR: 10.42.0.0/16 (the default one for k3s)
+* Service CIDR: 10.43.0.0/16 (the default one for k3s)
+
+The following k3s add-ons are enabled:
+* ServiceLB load balancer
+* Traeffik ingress controller.
+* Default cloud controller manager
+* kube-proxy
+* Network policy controller
+* Helm controller (needed to tweak Traeffik)

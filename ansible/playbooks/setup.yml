@@ -1,0 +1,8 @@
+---
+- name: Cluster preparation
+  hosts: all
+  gather_facts: true
+  become: true
+  roles:
+    - role: node
+    - role: k3s.orchestration.prereq

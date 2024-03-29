@@ -12,6 +12,8 @@
       {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            ansible
+            kubectl
             minicom
             python3
             rkdeveloptool

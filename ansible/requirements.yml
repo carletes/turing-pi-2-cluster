@@ -1,0 +1,12 @@
+---
+collections:
+  - name: k3s.orchestration
+    type: git
+    source: https://github.com/k3s-io/k3s-ansible
+    version: 6c14e5d9238241ce186151bb01a5e61581c281fb
+
+  # ECMWF stuff
+
+  - name: ssh://git@git.ecmwf.int/an/collection_webdev.git
+    type: git
+    version: main

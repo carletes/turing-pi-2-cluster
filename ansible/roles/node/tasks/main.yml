@@ -1,0 +1,79 @@
+---
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: '{{ ansible_host }}'
+
+- name: Set up time synchronisation
+  block:
+    - name: Ensure systemd-timesyncd is installed
+      ansible.builtin.package:
+        name: systemd-timesyncd
+        state: present
+
+    - name: Run systemd-timesyncd
+      ansible.builtin.systemd_service:
+        name: systemd-timesyncd
+        enabled: true
+
+- name: Set safe kernel defaults (https://docs.k3s.io/security/hardening-guide#ensure-protect-kernel-defaults-is-set)
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+  loop: "{{ entries | dict2items }}"
+  vars:
+    entries:
+      kernel.panic: 10
+      kernel.panic_on_oops: 1
+      vm.overcommit_memory: 1
+      vm.panic_on_oom: 0
+
+- name: Install system packages
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - lvm2
+    - parted
+    - strace
+    - tcpdump
+
+- name: Initlialise storage disk
+  block:
+    - name: Create k3s PV
+      community.general.parted:
+        name: k3s
+        device: "{{ storage_device }}"
+        label: gpt
+        number: 1
+        part_end: 100GiB
+        flags:
+          - lvm
+        state: present
+
+    - name: Create k3s VG
+      community.general.lvg:
+        vg: k3s
+        pvs: "{{ storage_device }}p1"
+        pvresize: true
+        state: active
+
+    - name: Create k3s state LV
+      community.general.lvol:
+        lv: lib
+        vg: k3s
+        size: 100%VG
+
+    - name: Create k3s state filesystem
+      community.general.filesystem:
+        dev: /dev/k3s/lib
+        fstype: xfs
+
+    - name: Mount k3s state filesystem
+      ansible.posix.mount:
+        src: /dev/k3s/lib
+        path: "{{ k3s_server_location }}"
+        fstype: xfs
+        opts: noatime
+        state: mounted

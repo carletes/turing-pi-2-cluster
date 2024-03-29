@@ -1,0 +1,32 @@
+---
+k3s_cluster:
+  children:
+    server:
+      hosts:
+        turingpi-node1:
+
+    agent:
+      hosts:
+        turingpi-node[1:4]:
+
+  vars:
+    # Device to use for storage setup.
+    storage_device: /dev/nvme0n1
+
+    # k3s.orchestration
+    api_endpoint: "{{ hostvars[groups['server'][0]]['ansible_host'] | default(groups['server'][0]) }}"
+    extra_agent_args: ""
+    extra_server_args: ""
+    k3s_server_location: /var/lib/rancher/k3s
+    k3s_version: v1.29.3+k3s1
+    kubeconfig: ~/.kube/config.k3s
+    token: s30a4p.4awlppgecw9zeskq
+    user_kubectl: true
+    server_config_yaml: |
+      cluster-cidr: 10.42.0.0/16
+      egress-selector-mode: agent
+      flannel-backend: vxlan
+      protect-kernel-defaults: true
+      secrets-encryption: true
+      service-cidr: 10.43.0.0/16
+      servicelb-namespace: servicelb
