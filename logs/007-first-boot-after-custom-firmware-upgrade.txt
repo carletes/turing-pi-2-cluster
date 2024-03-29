@@ -1,0 +1,462 @@
+
+U-Boot SPL 2024.01-rc1 (Jan 18 2024 - 20:57:02 +0000)
+DRAM: 128 MiB
+Trying to boot from sunxi SPI
+
+
+U-Boot 2024.01-rc1 (Jan 18 2024 - 20:57:02 +0000) Turing Machines, Inc.
+
+CPU:   Allwinner R528 (SUN8I)
+Model: Turing Machines Turing Pi 2 BMC
+DRAM:  128 MiB
+Core:  53 devices, 23 uclasses, devicetree: separate
+WDT:   Not starting watchdog@20500a0
+MMC:   mmc@4020000: 0
+Loading Environment from UBI... ubi0: attaching mtd2
+ubi0: scanning is finished
+ubi0: attached mtd2 (name "ubi", size 127 MiB)
+ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+ubi0: good PEBs: 1016, bad PEBs: 0, corrupted PEBs: 0
+ubi0: user volume: 2, internal volumes: 1, max. volumes count: 128
+ubi0: max/mean erase counter: 3/1, WL threshold: 4096, image sequence number: 0
+ubi0: available PEBs: 663, total reserved PEBs: 353, PEBs reserved for bad PEB handling: 20
+Read 65536 bytes from volume uboot-env to 47d36c00
+*** Warning - bad CRC, using default environment
+
+Loading Environment from FAT... MMC: no card present
+** Bad device specification mmc 0 **
+In:    serial@2500c00
+Out:   serial@2500c00
+Err:   serial@2500c00
+Net:   eth0: ethernet@4500000
+gpio: pin PG13 (gpio 205) value is 0
+gpio: pin PG13 (gpio 205) value is 0
+Setting bus to 0
+Button key1 state: off
+Hit any key to stop autoboot:  2  1  0 
+Boot device: ubi
+Boot mode: normalboot
+Saving Environment to UBI... UBI partition 'ubi' already selected
+done
+OK
+This is the first boot
+Scanning ubi 0:rootfs...
+Running U-Boot script: /boot/boot.scr.uimg
+964 bytes read in 0 ms
+## Executing script at 41900000
+4008912 bytes read in 2347 ms (1.6 MiB/s)
+45830 bytes read in 13 ms (3.4 MiB/s)
+Working FDT set to 41800000
+gpio: pin PG13 (gpio 205) value is 0
+gpio: pin PG13 (gpio 205) value is 0
+Kernel image @ 0x42000000 [ 0x000000 - 0x3d2bd0 ]
+## Flattened Device Tree blob at 41800000
+   Booting using the fdt blob at 0x41800000
+Working FDT set to 41800000
+   Loading Device Tree to 47d33000, end 47d41305 ... OK
+Working FDT set to 47d33000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 5.4.61 (vscode@4094d389e651) (arm-buildroot-linux-gnueabi-gcc.br_real (Buildroot v2.0.5-12-g85352f47) 12.3.0, GNU ld (GNU Binutils) 2.40) #1 SMP PREEMPT Thu Jan 18 20:58:12 UTC 2024
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: Turing Machines Turing Pi 2 BMC
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] cma: Reserved 8 MiB at 0x47400000
+[    0.000000] On node 0 totalpages: 32768
+[    0.000000]   Normal zone: 256 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 32768 pages, LIFO batch:7
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: Using PSCI v0.1 Function IDs from DT
+[    0.000000] percpu: Embedded 15 pages/cpu s30412 r8192 d22836 u61440
+[    0.000000] pcpu-alloc: s30412 r8192 d22836 u61440 alloc=15*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 32512
+[    0.000000] Kernel command line: earlycon=uart8250,mmio32,0x02500c00 console=ttyS3,115200 loglevel=8 cma=8M init=/sbin/preinit ubi.mtd=ubi ubi.block=0,rootfs root=254:0 sunxi_gmac.mac_str=02:00:63:1d:d0:cb normalboot
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] Memory: 103528K/131072K available (6144K kernel code, 261K rwdata, 1848K rodata, 1024K init, 137K bss, 19352K reserved, 8192K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] GIC: Using split EOI/Deactivate mode
+[    0.000000] random: get_random_bytes called from start_kernel+0x248/0x438 with crng_init=0
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000005] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000017] Switching to timer-based delay loop, resolution 41ns
+[    0.000346] clocksource: timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.001056] Console: colour dummy device 80x30
+[    0.001101] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.001115] pid_max: default: 32768 minimum: 301
+[    0.001827] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.001842] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.004745] CPU: Testing write buffer coherency: ok
+[    0.005900] /cpus/cpu@0 missing clock-frequency property
+[    0.005928] /cpus/cpu@1 missing clock-frequency property
+[    0.005940] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.007579] Setting up static identity map for 0x40100000 - 0x40100060
+[    0.007881] rcu: Hierarchical SRCU implementation.
+[    0.008983] smp: Bringing up secondary CPUs ...
+[    0.010650] CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+[    0.010806] smp: Brought up 1 node, 2 CPUs
+[    0.010823] SMP: Total of 2 processors activated (96.00 BogoMIPS).
+[    0.010830] CPU: All CPU(s) started in HYP mode.
+[    0.010835] CPU: Virtualization extensions available.
+[    0.013030] devtmpfs: initialized
+[    0.137512] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.139656] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.139686] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.140390] pinctrl core: initialized pinctrl subsystem
+[    0.147295] NET: Registered protocol family 16
+[    0.149587] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.269053] rtc_ccu: sunxi ccu init OK
+[    0.282202] ccu: sunxi ccu init OK
+[    0.283918] r_ccu: sunxi ccu init OK
+[    0.488941] iommu: Default domain type: Translated 
+[    0.489619] sunxi iommu: irq = 24
+[    0.497803] SCSI subsystem initialized
+[    0.499868] usbcore: registered new interface driver usbfs
+[    0.500362] usbcore: registered new interface driver hub
+[    0.500733] usbcore: registered new device driver usb
+[    0.515444] clocksource: Switched to clocksource arch_sys_counter
+[    0.585796] sun8iw20-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+[    0.662902] thermal_sys: Registered thermal governor 'step_wise'
+[    0.666197] NET: Registered protocol family 2
+[    0.669881] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes, linear)
+[    0.669963] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.670012] TCP bind hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.670036] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.670469] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.670526] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.671251] NET: Registered protocol family 1
+[    0.673368] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pc not found, using dummy regulator
+[    0.675482] spi spi0: spi0 supply spi not found, using dummy regulator
+[    0.676635] sunxi_spi_resource_get()2151 - [spi0] SPI MASTER MODE
+[    0.676884] sunxi_spi_resource_get()2189 - Failed to get sample mode
+[    0.676897] sunxi_spi_resource_get()2194 - Failed to get sample delay
+[    0.676907] sunxi_spi_resource_get()2197 - sample_mode:-1431633921 sample_delay:-1431633921
+[    0.676987] sunxi_spi_clk_init()2240 - [spi0] mclk 100000000
+[    0.680418] sunxi_spi_probe()2652 - [spi0]: driver probe succeed, base c881d000, irq 43
+[    0.687718] workingset: timestamp_bits=30 max_order=15 bucket_order=0
+[    0.807296] NET: Registered protocol family 38
+[    0.807675] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.807688] io scheduler mq-deadline registered
+[    0.807696] io scheduler kyber registered
+[    0.807902] atomic64_test: passed
+[    0.816235] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pd not found, using dummy regulator
+[    0.824688] sunxi_sid_init()551 - insmod ok
+[    0.829411] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pg not found, using dummy regulator
+[    0.830156] uart uart1: get regulator failed
+[    0.830181] uart uart1: uart1 supply uart not found, using dummy regulator
+[    0.831696] uart1: ttyS1 at MMIO 0x2500400 (irq = 34, base_baud = 1500000) is a SUNXI
+[    0.834603] uart uart2: get regulator failed
+[    0.834635] uart uart2: uart2 supply uart not found, using dummy regulator
+[    0.837584] uart2: ttyS2 at MMIO 0x2500800 (irq = 35, base_baud = 1500000) is a SUNXI
+[    0.840258] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pb not found, using dummy regulator
+[    0.840957] uart uart3: get regulator failed
+[    0.840980] uart uart3: uart3 supply uart not found, using dummy regulator
+[    0.842457] uart3: ttyS3 at MMIO 0x2500c00 (irq = 36, base_baud = 1500000) is a SUNXI
+[    0.842488] sw_console_setup()1783 - console setup baud 115200 parity n bits 8, flow n
+[    1.618838] printk: console [ttyS3] enabled
+[    1.626474] uart uart4: get regulator failed
+[    1.631259] uart uart4: uart4 supply uart not found, using dummy regulator
+[    1.640479] uart4: ttyS4 at MMIO 0x2501000 (irq = 37, base_baud = 1500000) is a SUNXI
+[    1.652151] uart uart5: get regulator failed
+[    1.656985] uart uart5: uart5 supply uart not found, using dummy regulator
+[    1.666220] uart5: ttyS5 at MMIO 0x2501400 (irq = 38, base_baud = 1500000) is a SUNXI
+[    1.678571] misc dump reg init
+[    1.689776] spi-nand spi0.0: Macronix SPI NAND was found.
+[    1.695844] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.706374] 2 fixed-partitions partitions found on MTD device spi0.0
+[    1.713466] Creating 2 MTD partitions on "spi0.0":
+[    1.721129] 0x000000000000-0x000000100000 : "boot"
+[    1.733356] 0x000000100000-0x000008000000 : "ubi"
+[    1.746759] random: fast init done
+[    2.230968] libphy: Fixed MDIO Bus: probed
+[    2.238229] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pe not found, using dummy regulator
+[    2.249831] sunxi gmac driver's version: 1.0.0
+[    2.255783] gmac-power0: NULL
+[    2.259096] gmac-power1: NULL
+[    2.262402] gmac-power2: NULL
+[    2.270423] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    2.277747] sunxi-ehci: EHCI SUNXI driver
+[    2.282865] get ehci1-controller wakeup-source is fail.
+[    2.289084] sunxi ehci1-controller don't init wakeup source
+[    2.295308] [sunxi-ehci1]: probe, pdev->name: 4200000.ehci1-controller, sunxi_ehci: 0xc0a5c6b8, 0x:c8825000, irq_no:32
+[    2.307358] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply drvvbus not found, using dummy regulator
+[    2.320762] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply hci not found, using dummy regulator
+[    2.333297] sunxi-ehci 4200000.ehci1-controller: EHCI Host Controller
+[    2.340718] sunxi-ehci 4200000.ehci1-controller: new USB bus registered, assigned bus number 1
+[    2.351317] sunxi-ehci 4200000.ehci1-controller: irq 50, io mem 0x04200000
+[    2.385469] sunxi-ehci 4200000.ehci1-controller: USB 2.0 started, EHCI 1.00
+[    2.398708] hub 1-0:1.0: USB hub found
+[    2.403152] hub 1-0:1.0: 1 port detected
+[    2.411076] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    2.418087] sunxi-ohci: OHCI SUNXI driver
+[    2.423228] get ohci1-controller wakeup-source is fail.
+[    2.429521] sunxi ohci1-controller don't init wakeup source
+[    2.435762] [sunxi-ohci1]: probe, pdev->name: 4200400.ohci1-controller, sunxi_ohci: 0xc0a5d388
+[    2.445502] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply drvvbus not found, using dummy regulator
+[    2.458903] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply hci not found, using dummy regulator
+[    2.471448] sunxi-ohci 4200400.ohci1-controller: OHCI Host Controller
+[    2.478804] sunxi-ohci 4200400.ohci1-controller: new USB bus registered, assigned bus number 2
+[    2.489254] sunxi-ohci 4200400.ohci1-controller: irq 51, io mem 0x04200400
+[    2.574744] hub 2-0:1.0: USB hub found
+[    2.579261] hub 2-0:1.0: 1 port detected
+[    2.587643] usbcore: registered new interface driver cdc_acm
+[    2.593966] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    2.603616] usbcore: registered new interface driver uas
+[    2.610075] usbcore: registered new interface driver usb-storage
+[    2.617069] usbcore: registered new interface driver ums-alauda
+[    2.623915] usbcore: registered new interface driver ums-cypress
+[    2.630878] usbcore: registered new interface driver ums-datafab
+[    2.637868] usbcore: registered new interface driver ums_eneub6250
+[    2.645005] usbcore: registered new interface driver ums-freecom
+[    2.651993] usbcore: registered new interface driver ums-isd200
+[    2.658882] usbcore: registered new interface driver ums-jumpshot
+[    2.665970] usbcore: registered new interface driver ums-karma
+[    2.672729] usbcore: registered new interface driver ums-onetouch
+[    2.679951] usbcore: registered new interface driver ums-realtek
+[    2.687229] usbcore: registered new interface driver ums-sddr09
+[    2.694115] usbcore: registered new interface driver ums-sddr55
+[    2.701009] usbcore: registered new interface driver ums-usbat
+[    2.709710] sunxi-rtc 7090000.rtc: errata__fix_alarm_day_reg_default_value(): ALARM0_DAY_REG=0, set it to 1
+[    2.725624] sunxi-rtc 7090000.rtc: registered as rtc0
+[    2.731395] sunxi-rtc 7090000.rtc: setting system clock to 1970-01-01T00:00:09 UTC (9)
+[    2.740357] sunxi-rtc 7090000.rtc: sunxi rtc probed
+[    2.746479] i2c /dev entries driver
+[    2.754041] sunxi-wdt 20500a0.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    2.770179] sunxi-mmc 4020000.sdmmc: SD/MMC/SDIO Host Controller Driver(v4.21 2021-05-24 16:10)
+[    2.780274] sunxi-mmc 4020000.sdmmc: ***ctl-spec-caps*** 8
+[    2.786471] sunxi-mmc 4020000.sdmmc: No vmmc regulator found
+[    2.792783] sunxi-mmc 4020000.sdmmc: No vqmmc regulator found
+[    2.799203] sunxi-mmc 4020000.sdmmc: No vdmmc regulator found
+[    2.805623] sunxi-mmc 4020000.sdmmc: No vd33sw regulator found
+[    2.812128] sunxi-mmc 4020000.sdmmc: No vd18sw regulator found
+[    2.818643] sunxi-mmc 4020000.sdmmc: No vq33sw regulator found
+[    2.825147] sunxi-mmc 4020000.sdmmc: No vq18sw regulator found
+[    2.833334] sunxi-mmc 4020000.sdmmc: Got CD GPIO
+[    2.839065] sunxi-mmc 4020000.sdmmc: set cd-gpios as 24M fail
+[    2.846530] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    2.857655] sunxi-mmc 4020000.sdmmc: no vqmmc,Check if there is regulator
+[    2.877757] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    2.902710] sunxi-mmc 4020000.sdmmc: detmode:gpio irq
+[    2.941774] usbcore: registered new interface driver usbhid
+[    2.948351] usbhid: USB HID core driver
+[    2.952631] exFAT: Version 1.3.0
+[    2.970695] NET: Registered protocol family 10
+[    2.982851] Segment Routing with IPv6
+[    2.987726] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    3.003623] NET: Registered protocol family 17
+[    3.008729] NET: Registered protocol family 15
+[    3.013873] Registering SWP/SWPB emulation handler
+[    3.105561] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[    3.144067] vrm1-vbus: supplied by atx-vbus
+[    3.151945] vrm2-vbus: supplied by atx-vbus
+[    3.159508] vrm3-vbus: supplied by atx-vbus
+[    3.167163] vrm4-vbus: supplied by atx-vbus
+[    3.174407] usb-port-vbus GPIO handle specifies active low - ignored
+[    3.184087] otg-vbus GPIO handle specifies active low - ignored
+[    3.200698] at24 0-0050: 256 byte 24c02 EEPROM, writable, 16 bytes/write
+[    3.209290] i2c-gpio i2c@2: using lines 141 (SDA) and 140 (SCL)
+[    3.227029] get ehci0-controller wakeup-source is fail.
+[    3.233207] sunxi ehci0-controller don't init wakeup source
+[    3.239487] [sunxi-ehci0]: probe, pdev->name: 4101000.ehci0-controller, sunxi_ehci: 0xc0a5c428, 0x:c8a04000, irq_no:30
+[    3.251433] [sunxi-ehci0]: Not init ehci0
+[    3.256691] get ohci0-controller wakeup-source is fail.
+[    3.262925] sunxi ohci0-controller don't init wakeup source
+[    3.269178] [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xc0a5cbd8
+[    3.278804] [sunxi-ohci0]: Not init ohci0
+[    3.285851] ubi0: attaching mtd1
+[    3.605804] random: crng init done
+[    4.691456] ubi0: scanning is finished
+[    4.749055] ubi0: attached mtd1 (name "ubi", size 127 MiB)
+[    4.755184] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    4.762887] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    4.770472] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    4.778251] ubi0: good PEBs: 1016, bad PEBs: 0, corrupted PEBs: 0
+[    4.785047] ubi0: user volume: 2, internal volumes: 1, max. volumes count: 128
+[    4.793116] ubi0: max/mean erase counter: 3/1, WL threshold: 4096, image sequence number: 0
+[    4.802449] ubi0: available PEBs: 643, total reserved PEBs: 373, PEBs reserved for bad PEB handling: 40
+[    4.812956] ubi0: background thread "ubi_bgt0d" started, PID 971
+[    4.826396] block ubiblock0_1: created from ubi0:1(rootfs)
+[    4.833442] get det_vbus is fail, -84
+[    4.837576] get id is fail, -84
+[    4.846021] input: keys as /devices/platform/keys/input/input0
+[    4.869099] F2FS-fs (ubiblock0_1): Magic Mismatch, valid(0xf2f52010) - read(0xe0f5e1e2)
+[    4.878067] F2FS-fs (ubiblock0_1): Can't find valid F2FS filesystem in 1th superblock
+[    4.888441] F2FS-fs (ubiblock0_1): Magic Mismatch, valid(0xf2f52010) - read(0x2f530148)
+[    4.898102] F2FS-fs (ubiblock0_1): Can't find valid F2FS filesystem in 2th superblock
+[    4.909407] erofs: (device ubiblock0_1): mounted with opts: (null), root inode @ nid 36.
+[    4.918734] VFS: Mounted root (erofs filesystem) readonly on device 254:0.
+[    4.928632] devtmpfs: mounted
+[    4.933322] Freeing unused kernel memory: 1024K
+[    4.955694] Run /sbin/preinit as init process
+PREINIT: Starting
+Volume ID 2, size 230 LEBs (29204480 bytes, 27.8 MiB), LEB size 126976 bytes (124.0 KiB), dynamic, name "overlay", alignment 1
+[    7.142596] UBIFS (ubi0:2): Mounting in unauthenticated mode
+[    7.149518] UBIFS (ubi0:2): background thread "ubifs_bgt0_2" started, PID 1008
+[    7.323066] UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "overlay"
+[    7.331468] UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    7.342551] UBIFS (ubi0:2): FS size: 27934720 bytes (26 MiB, 220 LEBs), journal size 3936256 bytes (3 MiB, 31 LEBs)
+[    7.354208] UBIFS (ubi0:2): reserved for root: 0 bytes (0 KiB)
+[    7.360729] UBIFS (ubi0:2): media format: w4/r0 (latest is w5/r0), UUID 64E94189-5AE4-456A-8DF9-086B77122FAC, small LPT model
+PREINIT: Pivoting root
+PREINIT: Beginning init
+INIT: version  booting
+INIT: No inittab.d directory found
+mount: mounting proc on /proc failed: Device orINIT: Entering runlevel: 3
+Saving 2048 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting mdev... OK
+Starting bmc-otg: OK
+Starting network: [   11.529533] libphy: 4500000.eth: probed
+[   11.534452] sunxi-gmac 4500000.eth eth0: eth0: Type(7) PHY ID 001cc816 at 0 IRQ poll (4500000.eth-0:00)
+udhcpc: started, v1.36.1
+udhcpc: broadcasting discover
+[   14.725655] sunxi-gmac 4500000.eth eth0: Link is Up - 100Mbps/Full - flow control off
+[   14.734429] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+udhcpc: no lease, forking to background
+OK
+Starting chrony: OK
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 
+Starting sshd: OK
+Starting collectd: OK
+Starting modules:[   27.432641] rockusb: loading out-of-tree module taints kernel.
+[   27.442422] usbcore: registered new interface driver rockusb
+ rockusb success, OK
+Starting bmcd...
+generating new self signed X509 certs..
+..+++++++++++++++++++++++++++++++++++++++++++++*..+.........+++++++++++++++++++++++++++++++++++++++++++++*.+.....+............+.+...+............+..+.+......+......+.....+...+....+......+...........+...............+.........+..........+.....................+.....+.+........+......+.+...............+........+................+.....+...+...+....+...........+.......+.....................+...........+...+...+......................+...+..+.+.........+......+.....+....+.....+......+....+..+.+........+..........+..+....+......+..+.......+.....+.+............+............+.........+.....+.........+...+...+.+++++
+.+..+.+......+...+..+......+....+...+..+.............+..+..........+...+.....+......+.+........+.+..+.........+.+..+++++++++++++++++++++++++++++++++++++++++++++*..........+.+.....+.......+.................+.+...+..+....+........+.+......+...+++++++++++++++++++++++++++++++++++++++++++++*.+.............+.........+..+....+++++
+-----
+Done
+ _____ _   _ ____  ___ _   _  ____ 
+|_   _| | | |  _ \|_ _| \ | |/ ___|
+  | | | | | | |_) || ||  \| | |  _ 
+  | | | |_| |  _ < | || |\  | |_| |
+  |_|  \___/|_| \_\___|_| \_|\____|
+
+Welcome to Turing Pi
+turingpi login: 1970-01-01T00:00:42.896Z INFO  [bmcd] Turing Pi 2 BMC Daemon v2.0.5
+1970-01-01T00:00:43.170Z INFO  [bmcd::persistency::binary_persistency] new storage
+
+Welcome to Turing Pi
+turingpi login: root
+Password: 
+# ip l
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether 02:00:63:1d:d0:cb brd ff:ff:ff:ff:ff:ff
+3: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+4: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop qlen 1000
+    link/tunnel6 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00 brd 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether 02:00:63:1d:d0:cb brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.67/24 brd 192.168.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 2a02:908:620:6080:0:63ff:fe1d:d0cb/64 scope global dynamic flags 100 
+       valid_lft 86399sec preferred_lft 43199sec
+    inet6 fe80::63ff:fe1d:d0cb/64 scope link 
+       valid_lft forever preferred_lft forever
+3: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+4: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop qlen 1000
+    link/tunnel6 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00 brd 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+# uname -a
+Linux turingpi 5.4.61 #1 SMP PREEMPT Thu Jan 18 20:58:12 UTC 2024 armv7l GNU/Linux
+# tcpipi --heinfo
+|---key----|-----------value------------|
+ api       : 1.1
+ build_version: v2.0.5-12-g85352f47
+ buildroot : "Buildroot 2023.11"
+ buildtime : 2024-01-18 21:02:58-00:00
+ ip        : 192.168.0.67
+ mac       : 02:00:63:1d:d0:cb
+
+ version   : 2.0.5
+|----------|----------------------------|
+# free -wh
+              total        used        free      shared  buff/cache   available
+Mem:         110.1M       23.1M       42.6M       88.0K       44.4M       81.7M
+Swap:             0           0           0
+# cat /rpcpuipro# cat /proc/cpui# cat /proc/cpuinfo 
+processor	: 0
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+processor	: 1
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+Hardware	: Generic DT based system
+Revision	: 0000
+Serial		: 93406000631dd0cb
+# df -h
+Filesystem                Size      Used Available Use% Mounted on
+/dev/root                39.6M     39.6M         0 100% /mnt/rom
+devtmpfs                 50.6M         0     50.6M   0% /dev
+/tmp                     55.1M     36.0K     55.0M   0% /tmp
+/dev/ubi0_2              24.0M     48.0K     23.9M   0% /mnt/overlay
+overlay                  24.0M     48.0K     23.9M   0% /
+tmpfs                    55.1M         0     55.1M   0% /dev/shm
+tmpfs                    55.1M     52.0K     55.0M   0% /run
+# mount -| column -t
+/dev/root    on  /mnt/rom            type  erofs     (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+devtmpfs     on  /dev                type  devtmpfs  (rw,relatime,size=51764k,nr_inodes=12941,mode=755)
+/proc        on  /proc               type  proc      (rw,relatime)
+/tmp         on  /tmp                type  tmpfs     (rw,relatime)
+/sys         on  /sys                type  sysfs     (rw,relatime)
+/dev/ubi0_2  on  /mnt/overlay        type  ubifs     (rw,relatime,assert=read-only,ubi=0,vol=2)
+overlay      on  /                   type  overlay   (rw,relatime,lowerdir=/,upperdir=/mnt/overlay/upper,workdir=/mnt/overlay/work)
+devpts       on  /dev/pts            type  devpts    (rw,relatime,gid=5,mode=620,ptmxmode=666)
+tmpfs        on  /dev/shm            type  tmpfs     (rw,relatime,mode=777)
+tmpfs        on  /run                type  tmpfs     (rw,nosuid,nodev,relatime,mode=755)
+none         on  /sys/kernel/config  type  configfs  (rw,relatime)
+# ls -l /mn# ls -l /mnt/ove# ls -l /mnt/overlay/up# ls -l /mnt/overlay/upper/
+total 0
+drwxr-xr-x    4 root     root           288 Jan 18 21:04 etc
+drwxr-xr-x    4 root     root           288 Jan  1  1970 mnt
+drwx------    2 root     root           232 Jan 18 21:13 root
+drwxr-xr-x    2 root     root           288 Jan  1  1970 run
+drwxr-xr-x    3 root     root           224 Jan 18 21:05 var
+# # ls -l /mnt/overlay/upper/e# ls -l /mnt/overlay/upper/etc/
+total 0
+drwxr-xr-x    2 root     root           648 Jan  1  1970 ssh
+drwxr-xr-x    3 root     root           224 Jan 18 20:38 ssl
+# # ls -l /mnt/overlay/upper/etc/# 

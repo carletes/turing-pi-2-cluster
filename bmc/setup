@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+
+import logging
+import subprocess
+import sys
+
+from pathlib import Path
+
+
+LOG = logging.getLogger()
+HERE = Path(sys.argv[0]).parent
+
+
+def run(*cmdline):
+    cmdline = " ".join(cmdline)
+    LOG.info("+ %s", cmdline)
+    p = subprocess.Popen(
+        cmdline, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+    )
+    out, _ = p.communicate()
+    out = out.decode("utf-8").rstrip()
+    rc = p.wait()
+    if rc:
+        raise Exception(out)
+    if out:
+        LOG.info(out)
+
+
+def bmc_run(*cmdline):
+    return run("ssh root@turingpi.local", *cmdline)
+
+
+def copy_file(fname, perms):
+    dst = Path(fname)
+    src = HERE.joinpath("files", *dst.parts[1:])
+    run("scp", src.as_posix(), "root@turingpi.local:{}".format(dst.as_posix()))
+    bmc_run("chmod {perms} {dst}".format(perms=perms, dst=dst))
+
+
+def setup_bmcd():
+    files = {
+        "/etc/ssl/certs/bmcd_cert.pem": {"perms": "0644"},
+        "/etc/ssl/certs/bmcd_key.pem": {"perms": "0600"},
+    }
+    for fname, stat in files.items():
+        copy_file(fname, stat["perms"])
+
+
+def setup_ssh():
+    files = {
+        "/etc/ssh/sshd_config": {"perms": "0644"},
+        "/etc/ssh/ssh_host_ecdsa_key": {"perms": "0600"},
+        "/etc/ssh/ssh_host_ecdsa_key.pub": {"perms": "0644"},
+        "/etc/ssh/ssh_host_ed25519_key": {"perms": "0600"},
+        "/etc/ssh/ssh_host_ed25519_key.pub": {"perms": "0644"},
+        "/etc/ssh/ssh_host_rsa_key": {"perms": "0600"},
+        "/etc/ssh/ssh_host_rsa_key.pub": {"perms": "0644"},
+    }
+
+    for fname, stat in files.items():
+        copy_file(fname, stat["perms"])
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
+    try:
+        setup_bmcd()
+        setup_ssh()
+        bmc_run("ps axuww")
+    except Exception as e:
+        print(e, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

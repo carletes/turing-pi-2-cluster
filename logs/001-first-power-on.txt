@@ -1,0 +1,1417 @@
+[157]HELLO! BOOT0 is starting!
+[160]BOOT0 commit : 2c94b33
+[163]set pll start
+[169]periph0 has been enabled
+[172]set pll end
+[173][pmu]: bus read error
+[176]board init ok
+[178]enable_jtag
+[180]ZQ value = 0x2d***********
+[183]get_pmu_exist() = -1
+[185]DRAM BOOT DRIVE INFO: V0.24
+[188]DRAM CLK = 792 MHz
+[190]DRAM Type = 3 (2:DDR2,3:DDR3)
+[194]DRAMC read ODT  off.
+[196]DRAM ODT value: 0x42.
+[199]ddr_efuse_type: 0xa
+[202]DRAM SIZE =128 M
+[204]PLL_DDR_CTRL_REG:0xf8004100
+[207]DRAM_CLK_REG:0xc0000000
+[214]DRAM simple test OK.
+[217]rtc standby flag is 0x0, super standby flag is 0x0
+[222]dram size =128
+[225]spinand UBOOT_START_BLK_NUM 8 UBOOT_LAST_BLK_NUM 32
+[230]block from 8 to 32
+[355]Check is correct.
+[357]dma 0x29754 int is not used yet
+[360]dma 0x29754 int is free, you do not need to free it again
+[366]Entry_name        = u-boot
+[373]Entry_name        = optee
+[377]Entry_name        = logo
+[380]Entry_name        = dtb
+[383]Jump to second Boot.
+M/TC: OP-TEE version: 6aef7bb2-dirty (gcc version 5.3.1 20160412 (Linaro GCC 5.3-2016.05)) #1 Fri Jul 23 09:25:11 UTC 2021 arm
+
+
+U-Boot 2018.05 (Jun 30 2022 - 06:55:01 +0000) Allwinner Technology
+
+[00.438]CPU:   Allwinner Family
+[00.441]Model: sun8iw20
+[00.443]DRAM:  128 MiB
+[00.447]Relocation Offset is: 04ec6000
+[00.473]secure enable bit: 0
+[00.476]smc_tee_inform_fdt failed with: -65526[00.480]CPU=1008 MHz,PLL6=600 Mhz,AHB=200 Mhz, APB1=100Mhz  MBus=300Mhz
+[00.486]gic: sec monitor mode
+[00.489]line:703 init_clocks
+[00.492]drv_disp_init
+request pwm success, pwm7:pwm7:0x2000c00.
+[00.506]drv_disp_init finish
+[00.509]boot_gui_init:start
+[00.512]set disp.dev2_output_type fail. using defval=0
+[00.518]boot_gui_init:finish
+[00.536]flash init start
+[00.538]workmode = 0,storage type = 0
+sspi->base_addr = 0x4025000, the SPI control register:
+[VER] 0x4025000 = 0x00010001, [GCR] 0x4025004 = 0x00000083, [TCR] 0x4025008 = 0x00000184
+[ICR] 0x4025010 = 0x00000f00, [ISR] 0x4025014 = 0x00000032, [FCR] 0x4025018 = 0x00200020
+[FSR] 0x402501c = 0x00000000, [WCR] 0x4025020 = 0x00000000, [CCR] 0x4025024 = 0x00000002
+[SDC] 0x4025028 = 0x00002000, [BCR] 0x4025030 = 0x00000000, [TCR] 0x4025034 = 0x00000000
+[BCC] 0x4025038 = 0x10000000, [DMA] 0x4025088 = 0x000000e5
+
+[00.585]sunxi-spinand-phy: not detect any munufacture from id table
+[00.591]sunxi-spinand-phy: get spi-nand Model from fdt fail
+[00.596]sunxi-spinand-phy: get phy info from fdt fail
+
+device nand0 <nand>, # parts = 4
+ #: name		size		offset		mask_flags
+ 0: boot0               0x00100000	0x00000000	1
+ 1: uboot               0x00300000	0x00100000	1
+ 2: secure_storage      0x00100000	0x00400000	1
+ 3: sys                 0x07b00000	0x00500000	0
+
+active partition: nand0,0 - (boot0) 0x00100000 @ 0x00000000
+
+defaults:
+mtdids  : nand0=nand
+mtdparts: mtdparts=nand:1024k@0(boot0)ro,3072k@1048576(uboot)ro,1024k@4194304(secure_storage)ro,-(sys)
+[00.698]LCD open finish
+[00.758]ubi0: attaching mtd4
+[00.971]ubi0: scanning is finished
+[00.980]ubi0: attached mtd4 (name "sys", size 123 MiB)
+[00.984]ubi0: PEB size: 262144 bytes (256 KiB), LEB size: 258048 bytes
+[00.991]ubi0: min./max. I/O unit sizes: 4096/4096, sub-page size 2048
+[00.997]ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[01.003]ubi0: good PEBs: 492, bad PEBs: 0, corrupted PEBs: 0
+[01.008]ubi0: user volume: 10, internal volumes: 1, max. volumes count: 128
+[01.015]ubi0: max/mean erase counter: 2/1, WL threshold: 4096, image sequence number: 0
+[01.023]ubi0: available PEBs: 0, total reserved PEBs: 492, PEBs reserved for bad PEB handling: 20
+[01.031]sunxi flash init ok
+[01.246]Loading Environment from SUNXI_FLASH... OK
+[01.282]Item0 (Map) magic is bad
+secure storage read widevine fail
+[01.288]secure storage read widevine fail with:-1
+secure storage read ec_key fail
+[01.296]secure storage read ec_key fail with:-1
+secure storage read ec_cert1 fail
+[01.303]secure storage read ec_cert1 fail with:-1
+secure storage read ec_cert2 fail
+[01.310]secure storage read ec_cert2 fail with:-1
+secure storage read ec_cert3 fail
+[01.318]secure storage read ec_cert3 fail with:-1
+secure storage read rsa_key fail
+[01.325]secure storage read rsa_key fail with:-1
+secure storage read rsa_cert1 fail
+[01.333]secure storage read rsa_cert1 fail with:-1
+secure storage read rsa_cert2 fail
+[01.340]secure storage read rsa_cert2 fail with:-1
+secure storage read rsa_cert3 fail
+[01.348]secure storage read rsa_cert3 fail with:-1
+[01.352]usb burn from boot
+delay time 0
+weak:otg_phy_config
+[01.364]usb prepare ok
+[02.167]overtime
+[02.170]do_burn_from_boot usb : no usb exist
+List file under ULI/factory
+** Unrecognized filesystem type **
+[02.201]update bootcmd
+[02.225]change working_fdt 0x44885e70 to 0x44865e70
+[02.242]update dts
+Autoboot in 2 seconds
+[02.738]no vendor_boot partition is found
+Android's image name: sun8iw20p1
+[02.749]Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 5.4.61 (wille@ubuntu) (arm-linux-gnueabi-gcc (Linaro GCC 7.2-2017.11) 7.2.1 20171011, GNU ld (Linaro_Binutils-2017.11) 2.28.2.20170706) #31 SMP PREEMPT Thu Oct 20 00:11:14 CST 2022
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: sun8iw20
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] cma: Reserved 8 MiB at 0x47800000
+[    0.000000] On node 0 totalpages: 32768
+[    0.000000]   Normal zone: 256 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 32768 pages, LIFO batch:7
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 15 pages/cpu s30412 r8192 d22836 u61440
+[    0.000000] pcpu-alloc: s30412 r8192 d22836 u61440 alloc=15*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 32512
+[    0.000000] Kernel command line: ubi.mtd=sys earlycon=uart8250,mmio32,0x05000000 clk_ignore_unused initcall_debug=0 console=ttyS3,115200 loglevel=8 root=ubi0_5 rootfstype=ubifs,rw init=/sbin/init partitions=mbr@ubi0_0:boot-resource@ubi0_1:env@ubi0_2:env-redund@ubi0_3:boot@ubi0_4:rootfs@ubi0_5:recovery@ubi0_6:dsp0@ubi0_7:private@ubi0_8:UDISK@ubi0_9: cma=8M snum= mac_addr= wifi_mac= bt_mac= specialstr= gpt=1 androidboot.hardware=sun8iw20p1 boot_type=5 androidboot.boot_type=5 gpt=1 uboot_message=2018.05(06/30/2022-06:55:01) disp_reserve=2457600,0x448af000 aw-ubi-spinand.ubootblks=24 androidboot.dramsize=128 
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] Memory: 99864K/131072K available (6144K kernel code, 388K rwdata, 1912K rodata, 1024K init, 156K bss, 23016K reserved, 8192K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] random: get_random_bytes called from start_kernel+0x248/0x3cc with crng_init=0
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000006] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000018] Switching to timer-based delay loop, resolution 41ns
+[    0.000346] clocksource: timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.001060] Console: colour dummy device 80x30
+[    0.001105] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.001120] pid_max: default: 32768 minimum: 301
+[    0.001840] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.001855] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.004820] CPU: Testing write buffer coherency: ok
+[    0.006018] /cpus/cpu@0 missing clock-frequency property
+[    0.006042] /cpus/cpu@1 missing clock-frequency property
+[    0.006054] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.007724] Setting up static identity map for 0x40100000 - 0x40100060
+[    0.008027] rcu: Hierarchical SRCU implementation.
+[    0.009148] smp: Bringing up secondary CPUs ...
+[    0.011312] CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+[    0.011472] smp: Brought up 1 node, 2 CPUs
+[    0.011489] SMP: Total of 2 processors activated (96.00 BogoMIPS).
+[    0.011496] CPU: All CPU(s) started in SVC mode.
+[    0.013723] devtmpfs: initialized
+[    0.166496] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.168688] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.168717] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.169294] pinctrl core: initialized pinctrl subsystem
+[    0.176438] NET: Registered protocol family 16
+[    0.179045] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.348521] rtc_ccu: sunxi ccu init OK
+[    0.361786] ccu: sunxi ccu init OK
+[    0.363906] r_ccu: sunxi ccu init OK
+[    0.554836] iommu: Default domain type: Translated 
+[    0.555540] sunxi iommu: irq = 24
+[    0.564856] SCSI subsystem initialized
+[    0.566959] usbcore: registered new interface driver usbfs
+[    0.567452] usbcore: registered new interface driver hub
+[    0.567819] usbcore: registered new device driver usb
+[    0.580034] pwm module init!
+[    0.585835] input: sunxi-keyboard as /devices/virtual/input/input0
+[    0.588418] clocksource: Switched to clocksource arch_sys_counter
+[    0.654891] sun8iw20-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+[    0.736017] NET: Registered protocol family 2
+[    0.739650] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes, linear)
+[    0.739730] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.739782] TCP bind hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.739806] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.740238] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.740300] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.741038] NET: Registered protocol family 1
+[    0.743226] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pc not found, using dummy regulator
+[    0.745267] spi spi0: spi0 supply spi not found, using dummy regulator
+[    0.746447] sunxi_spi_resource_get()2151 - [spi0] SPI MASTER MODE
+[    0.746727] sunxi_spi_resource_get()2189 - Failed to get sample mode
+[    0.746737] sunxi_spi_resource_get()2194 - Failed to get sample delay
+[    0.746747] sunxi_spi_resource_get()2198 - sample_mode:-1431633921 sample_delay:-1431633921
+[    0.746806] sunxi_spi_clk_init()2240 - [spi0] mclk 100000000
+[    0.750457] sunxi_spi_probe()2653 - [spi0]: driver probe succeed, base c8821000, irq 44
+[    0.757051] workingset: timestamp_bits=30 max_order=15 bucket_order=0
+[    0.836768] ntfs: driver 2.1.32 [Flags: R/W].
+[    0.842503] NET: Registered protocol family 38
+[    0.842894] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.842908] io scheduler mq-deadline registered
+[    0.842916] io scheduler kyber registered
+[    0.843341] atomic64_test: passed
+[    0.852891] [DISP]disp_module_init
+[    0.855092] disp 5000000.disp: Adding to iommu group 0
+[    0.857548] [DISP] disp_init,line:2386:
+[    0.857554] smooth display screen:0 type:1 mode:4
+[    0.871421] disp 5000000.disp: 5000000.disp supply vcc-lcd not found, using dummy regulator
+[    0.872645] disp 5000000.disp: 5000000.disp supply vcc-pd not found, using dummy regulator
+[    0.881491] display_fb_request,fb_id:0
+[    0.890854] Freeing logo buffer memory: 2400K
+[    0.892755] disp_al_manager_apply ouput_type:1
+[    0.893467] [DISP] lcd_clk_config,line:732:
+[    0.893478] disp 0, clk: pll(306000000),clk(306000000),dclk(51000000) dsi_rate(306000000)
+[    0.893478]      clk real:pll(300000000),clk(300000000),dclk(50000000) dsi_rate(0)
+[    0.894319] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pd not found, using dummy regulator
+[    0.896571] [DISP]disp_module_init finish
+[    0.900235] sunxi_sid_init()551 - insmod ok
+[    0.902220] pwm-regulator: supplied by regulator-dummy
+[    0.907476] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pg not found, using dummy regulator
+[    0.908239] uart uart1: get regulator failed
+[    0.908265] uart uart1: uart1 supply uart not found, using dummy regulator
+[    0.909835] uart1: ttyS1 at MMIO 0x2500400 (irq = 34, base_baud = 1500000) is a SUNXI
+[    0.912804] uart uart2: get regulator failed
+[    0.912834] uart uart2: uart2 supply uart not found, using dummy regulator
+[    0.914346] uart2: ttyS2 at MMIO 0x2500800 (irq = 35, base_baud = 1500000) is a SUNXI
+[    0.917175] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pb not found, using dummy regulator
+[    0.917905] uart uart3: get regulator failed
+[    0.917928] uart uart3: uart3 supply uart not found, using dummy regulator
+[    0.919688] uart3: ttyS3 at MMIO 0x2500c00 (irq = 36, base_baud = 1500000) is a SUNXI
+[    0.919720] sw_console_setup()1784 - console setup baud 115200 parity n bits 8, flow n
+[    1.834314] printk: console [ttyS3] enabled
+[    1.842075] uart uart4: get regulator failed
+[    1.846890] uart uart4: uart4 supply uart not found, using dummy regulator
+[    1.856208] uart4: ttyS4 at MMIO 0x2501000 (irq = 37, base_baud = 1500000) is a SUNXI
+[    1.867996] uart uart5: get regulator failed
+[    1.872884] uart uart5: uart5 supply uart not found, using dummy regulator
+[    1.882182] uart5: ttyS5 at MMIO 0x2501400 (irq = 38, base_baud = 1500000) is a SUNXI
+[    1.894903] misc dump reg init
+[    1.907643] sunxi-spinand: AW SPINand MTD Layer Version: 2.0 20201228
+[    1.914996] sunxi-spinand-phy: AW SPINand Phy Layer Version: 1.10 20200306
+[    1.923001] sunxi-spinand-phy: not detect any munufacture from id table
+[    1.930467] sunxi-spinand-phy: get spi-nand Model from fdt fail
+[    1.937108] sunxi-spinand-phy: get phy info from fdt fail
+[    1.943195] sunxi-spinand-phy: not detect munufacture from fdt
+[    1.949914] sunxi-spinand-phy: detect munufacture from id table: Mxic
+[    1.957151] sunxi-spinand-phy: detect spinand id: ffff12c2 ffffffff
+[    1.964193] sunxi-spinand-phy: ========== arch info ==========
+[    1.970756] sunxi-spinand-phy: Model:               MX35LF1GE4AB
+[    1.977492] sunxi-spinand-phy: Munufacture:         Mxic
+[    1.983465] sunxi-spinand-phy: DieCntPerChip:       1
+[    1.989139] sunxi-spinand-phy: BlkCntPerDie:        1024
+[    1.995094] sunxi-spinand-phy: PageCntPerBlk:       64
+[    2.000871] sunxi-spinand-phy: SectCntPerPage:      4
+[    2.006534] sunxi-spinand-phy: OobSizePerPage:      64
+[    2.012319] sunxi-spinand-phy: BadBlockFlag:        0x1
+[    2.018180] sunxi-spinand-phy: OperationOpt:        0x7
+[    2.024049] sunxi-spinand-phy: MaxEraseTimes:       65000
+[    2.030120] sunxi-spinand-phy: EccFlag:             0x2
+[    2.035978] sunxi-spinand-phy: EccType:             4
+[    2.041658] sunxi-spinand-phy: EccProtectedType:    3
+[    2.047321] sunxi-spinand-phy: ========================================
+[    2.054775] sunxi-spinand-phy: 
+[    2.058294] sunxi-spinand-phy: ========== physical info ==========
+[    2.065248] sunxi-spinand-phy: TotalSize:    128 M
+[    2.070687] sunxi-spinand-phy: SectorSize:   512 B
+[    2.076058] sunxi-spinand-phy: PageSize:     2 K
+[    2.081249] sunxi-spinand-phy: BlockSize:    128 K
+[    2.086629] sunxi-spinand-phy: OOBSize:      64 B
+[    2.091967] sunxi-spinand-phy: ========================================
+[    2.099420] sunxi-spinand-phy: 
+[    2.102939] sunxi-spinand-phy: ========== logical info ==========
+[    2.109798] sunxi-spinand-phy: TotalSize:    128 M
+[    2.115178] sunxi-spinand-phy: SectorSize:   512 B
+[    2.120561] sunxi-spinand-phy: PageSize:     4 K
+[    2.125745] sunxi-spinand-phy: BlockSize:    256 K
+[    2.131127] sunxi-spinand-phy: OOBSize:      128 B
+[    2.136498] sunxi-spinand-phy: ========================================
+[    2.144055] sunxi-spinand-phy: block lock register: 0x00
+[    2.150171] sunxi-spinand-phy: feature register: 0x11
+[    2.155943] sunxi-spinand-phy: sunxi physic nand init end
+[    2.163555] Creating 4 MTD partitions on "sunxi_mtd_nand":
+[    2.169837] 0x000000000000-0x000000100000 : "boot0"
+[    2.182218] 0x000000100000-0x000000400000 : "uboot"
+[    2.188805] random: fast init done
+[    2.205772] 0x000000400000-0x000000500000 : "secure_storage"
+[    2.219096] 0x000000500000-0x000008000000 : "sys"
+[    2.614535] random: crng init done
+[    2.657549] libphy: Fixed MDIO Bus: probed
+[    2.665270] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pe not found, using dummy regulator
+[    2.677041] sunxi gmac driver's version: 1.0.0
+[    2.683076] gmac-power0: NULL
+[    2.686409] gmac-power1: NULL
+[    2.689758] gmac-power2: NULL
+[    2.698130] chip id = 00000000
+[    2.703736] Failed to alloc md5
+[    2.707273] eth0: Use random mac address
+[    2.712805] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    2.720178] sunxi-ehci: EHCI SUNXI driver
+[    2.725304] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    2.732352] sunxi-ohci: OHCI SUNXI driver
+[    2.738191] usbcore: registered new interface driver uas
+[    2.744714] usbcore: registered new interface driver usb-storage
+[    2.752561] usbcore: registered new interface driver ums-alauda
+[    2.759499] usbcore: registered new interface driver ums-cypress
+[    2.766512] usbcore: registered new interface driver ums-datafab
+[    2.773559] usbcore: registered new interface driver ums_eneub6250
+[    2.780791] usbcore: registered new interface driver ums-freecom
+[    2.787780] usbcore: registered new interface driver ums-isd200
+[    2.794730] usbcore: registered new interface driver ums-jumpshot
+[    2.801865] usbcore: registered new interface driver ums-karma
+[    2.808699] usbcore: registered new interface driver ums-onetouch
+[    2.815969] usbcore: registered new interface driver ums-realtek
+[    2.823011] usbcore: registered new interface driver ums-sddr09
+[    2.829935] usbcore: registered new interface driver ums-sddr55
+[    2.836825] usbcore: registered new interface driver ums-usbat
+[    2.846342] ts probe start
+[    2.848691] input: 2009c00.rtp as /devices/platform/soc@3000000/2009c00.rtp/input/input1
+[    2.862074] ts probe success
+[    2.863177] sunxi_gpadc_init,2137, success
+[    2.871911] sunxi_gpadc_setup: get channel scan data failed
+[    2.879787] input: sunxi-gpadc0 as /devices/virtual/input/input2
+[    2.889691] sunxi-rtc 7090000.rtc: errata__fix_alarm_day_reg_default_value(): ALARM0_DAY_REG=0, set it to 1
+[    2.905771] sunxi-rtc 7090000.rtc: registered as rtc0
+[    2.911608] sunxi-rtc 7090000.rtc: setting system clock to 1970-01-01T00:00:05 UTC (5)
+[    2.920615] sunxi-rtc 7090000.rtc: sunxi rtc probed
+[    2.926897] i2c /dev entries driver
+[    2.931148] IR NEC protocol handler initialized
+[    2.936235] IR RC5(x/sz) protocol handler initialized
+[    2.943105] sunxi_ir_startup: get ir protocol failed
+[    2.943133] (NULL device *): deviceless supply  not found, using dummy regulator
+[    2.957450] Registered IR keymap rc_map_sunxi
+[    2.963179] rc rc0: sunxi-ir as /devices/platform/soc@3000000/7040000.s_cir/rc/rc0
+[    2.972928] input: sunxi-ir as /devices/platform/soc@3000000/7040000.s_cir/rc/rc0/s_cir_rx
+[    2.984782] sunxi cedar version 1.1
+[    2.989357] sunxi-cedar 1c0e000.ve: Adding to iommu group 0
+[    2.995719] VE: sunxi_cedar_probe power-domain init!!!
+[    3.001513] VE: install start!!!
+[    3.001513] 
+[    3.008089] VE: cedar-ve the get irq is 45
+[    3.008089] 
+[    3.015368] VE: ve_debug_proc_info:a8bec2cd, data:40327313, lock:57bba2bf
+[    3.015368] 
+[    3.024676] VE: install end!!!
+[    3.024676] 
+[    3.029771] VE: sunxi_cedar_probe
+[    3.036797] sunxi-wdt 20500a0.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    3.054080] sunxi-mmc 4020000.sdmmc: SD/MMC/SDIO Host Controller Driver(v4.21 2021-05-24 16:10)
+[    3.064261] sunxi-mmc 4020000.sdmmc: ***ctl-spec-caps*** 8
+[    3.070514] sunxi-mmc 4020000.sdmmc: No vmmc regulator found
+[    3.076865] sunxi-mmc 4020000.sdmmc: No vqmmc regulator found
+[    3.083324] sunxi-mmc 4020000.sdmmc: No vdmmc regulator found
+[    3.089784] sunxi-mmc 4020000.sdmmc: No vd33sw regulator found
+[    3.096327] sunxi-mmc 4020000.sdmmc: No vd18sw regulator found
+[    3.102879] sunxi-mmc 4020000.sdmmc: No vq33sw regulator found
+[    3.109432] sunxi-mmc 4020000.sdmmc: No vq18sw regulator found
+[    3.117640] sunxi-mmc 4020000.sdmmc: Got CD GPIO
+[    3.123490] sunxi-mmc 4020000.sdmmc: set cd-gpios as 24M fail
+[    3.131011] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    3.142202] sunxi-mmc 4020000.sdmmc: no vqmmc,Check if there is regulator
+[    3.162374] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    3.187384] sunxi-mmc 4020000.sdmmc: detmode:gpio irq
+[    3.195655] usbcore: registered new interface driver usbhid
+[    3.201948] usbhid: USB HID core driver
+[    3.201960] exFAT: Version 1.3.0
+[    3.221370] NET: Registered protocol family 10
+[    3.233530] Segment Routing with IPv6
+[    3.237941] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    3.253934] NET: Registered protocol family 17
+[    3.259056] NET: Registered protocol family 15
+[    3.264512] Registering SWP/SWPB emulation handler
+[    3.277345] HDMI 2.0 driver init start!
+[    3.281820] boot_hdmi=false
+[    3.285063] ERROR: can not get hdmi_cts_compatibility
+[    3.290865] ERROR: pinctrl_get for HDMI2.0 DDC fail
+[    3.299052] HDMI2.0 module init end
+[    3.388520] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[    3.425221] i2c i2c2: i2c2 supply twi not found, using dummy regulator
+[    3.435880] i2c i2c2: probe success
+[    3.442680] sun8iw20-pinctrl 2000000.pinctrl: pin PB3 already requested by 2501000.uart; cannot claim for 2000000.pinctrl:35
+[    3.455312] sun8iw20-pinctrl 2000000.pinctrl: pin-35 (2000000.pinctrl:35) status -22
+[    3.455513] reg-fixed-voltage: probe of usb1-vbus failed with error -22
+[    3.474888] ubi0: attaching mtd3
+[    3.943901] ubi0: scanning is finished
+[    3.991387] ubi0: attached mtd3 (name "sys", size 123 MiB)
+[    3.997565] ubi0: PEB size: 262144 bytes (256 KiB), LEB size: 258048 bytes
+[    4.005417] ubi0: min./max. I/O unit sizes: 4096/4096, sub-page size 2048
+[    4.013060] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    4.020898] ubi0: good PEBs: 492, bad PEBs: 0, corrupted PEBs: 0
+[    4.027648] ubi0: user volume: 10, internal volumes: 1, max. volumes count: 128
+[    4.035872] ubi0: max/mean erase counter: 2/1, WL threshold: 4096, image sequence number: 0
+[    4.045260] ubi0: available PEBs: 0, total reserved PEBs: 492, PEBs reserved for bad PEB handling: 20
+[    4.055694] ubi0: background thread "ubi_bgt0d" started, PID 949
+[    4.057257] sun8iw20-pinctrl 2000000.pinctrl: pin PB6 already requested by 2500c00.uart; cannot claim for 2000000.pinctrl:38
+[    4.075143] sun8iw20-pinctrl 2000000.pinctrl: pin-38 (2000000.pinctrl:38) status -22
+[    4.083885] ERR: id gpio_request failed
+[    4.091643] clk: Not disabling unused clocks
+[    4.096499] alloc_fd: slot 0 not NULL!
+[    4.104814] UBIFS (ubi0:5): Mounting in unauthenticated mode
+[    4.290627] UBIFS (ubi0:5): UBIFS: mounted UBI device 0, volume 5, name "rootfs", R/O mode
+[    4.300058] UBIFS (ubi0:5): LEB size: 258048 bytes (252 KiB), min./max. I/O unit sizes: 4096 bytes/4096 bytes
+[    4.311254] UBIFS (ubi0:5): FS size: 31223808 bytes (29 MiB, 121 LEBs), journal size 8515584 bytes (8 MiB, 33 LEBs)
+[    4.322995] UBIFS (ubi0:5): reserved for root: 0 bytes (0 KiB)
+[    4.329562] UBIFS (ubi0:5): media format: w4/r0 (latest is w5/r0), UUID 51DFA355-BA64-4A15-A9B5-8B4ED2B09994, small LPT model
+[    4.346537] VFS: Mounted root (ubifs filesystem) readonly on device 0:15.
+[    4.359449] devtmpfs: mounted
+[    4.364986] Freeing unused kernel memory: 1024K
+[    4.370277] Run /sbin/init as init process
+INIT: version  booting
+INIT: No inittab.d directory found
+[    4.983354] UBIFS (ubi0:5): start fixing up free space
+[    5.189857] UBIFS (ubi0:5): free space fixup complete
+[    5.202846] UBIFS (ubi0:5): background thread "ubifs_bgt0_5" started, PID 962
+INIT: Entering runlevel: 3
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Populating /dev using udev: [    6.183963] udevd[1009]: starting version 3.2.11
+[    6.351944] udevd[1010]: starting eudev-3.2.11
+[    6.918532] hdmi_hpd_sys_config_release
+done
+Starting adb [    9.005784] file system registered
+install_listener('tcp:5037','*smartsocket*')
+[    9.172992] read descriptors
+[    9.176325] read strings
+[   18.248428] 
+[   18.248428] insmod_device_driver
+[   18.248428] 
+[   18.255789] sunxi_usb_udc 4100000.udc-controller: 4100000.udc-controller supply udc not found, using dummy regulator
+device_chose finished!
+Initializing random number generator: FAIL
+Starting rpcbind: OK
+Starting network: [   18.862445] libphy: 4500000.eth: probed
+[   18.867941] sunxi-gmac 4500000.eth eth0: eth0: Type(7) PHY ID 001cc816 at 0 IRQ poll (4500000.eth-0:00)
+udhcpc: started, v1.35.0
+udhcpc: broadcasting discover
+[   22.088639] sunxi-gmac 4500000.eth eth0: Link is Up - 100Mbps/Full - flow control off
+[   22.097483] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: no lease, forking to background
+OK
+ssh-keygen: generating new host keys: RSA 3DSA ECDSA ED25519 
+Starting sshd: OK
+Starting collectd: OK
+ _____ _   _ ____  ___ _   _  ____ 
+|_   _| | | |  _ \|_ _| \ | |/ ___|
+  | | | | | | |_) || ||  \| | |  _ 
+  | | | |_| |  _ < | || |\  | |_| |
+  |_|  \___/|_| \_\___|_| \_|\____|
+mount: mounting /dev/mmcblk0p1 on /mnt/sdcard/ failed: No such file or directory
+Hello bmct start build time = 12:46:40-Nov 17 2022------>
+bmc init start 
+
+Welcome to Turing pi
+turing login: bmc init end 
+pthread start 
+pthread end
+start webserver -
+start key thread----
+start uart thread node num = 0----
+start uart thread node num = 1----
+start uart thread node num = 2----
+************************************************************************************************************************
+* [libgo]	rel versiion V1.0.0.7  svn version: Unversioned directory   build time: 2022-11-14 23:27:17  
+************************************************************************************************************************
+start uart thread node num = 3----
+goahead: 2: Configuration for Embedthis GoAhead
+goahead: 2: ---------------------------------------------
+goahead: 2: Version:            3.6.5
+goahead: 2: BuildType:          Debug
+goahead: 2: CPU:                arm
+goahead: 2: OS:                 linux
+goahead: 2: Host:               127.0.0.1
+goahead: 2: Directory:          /
+goahead: 2: Documents:          /mnt/var/www
+goahead: 2: Configure:          me -d -q -platform linux-x86-default -configure . -gen make
+goahead: 2: ---------------------------------------------
+goahead: 2: Started http://*:80
+======= ASP_Init =====func_num 3=====
+ASP_Init jst : name app_WebS_Jst_test
+ ASP_Init act : name app_WebS_Act_test
+ ASP_Init act : name bmc
+ping: sendto: Network is unreachable
+
+Welcome to Turing pi
+turing login: root
+Password: 
+# ip alink
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether d6:62:f3:02:53:a4 brd ff:ff:ff:ff:ff:ff
+3: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+4: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop qlen 1000
+    link/tunnel6 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00 brd 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether d6:62:f3:02:53:a4 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.54/24 brd 192.168.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::d462:f3ff:fe02:53a4/64 scope link 
+       valid_lft forever preferred_lft forever
+3: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+4: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop qlen 1000
+    link/tunnel6 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00 brd 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+# ip r
+default via 192.168.0.1 dev eth0 
+192.168.0.0/24 dev eth0 scope link  src 192.168.0.54 
+# uname -a
+Linux turing 5.4.61 #31 SMP PREEMPT Thu Oct 20 00:11:14 CST 2022 armv7l GNU/Linux
+# free -wh
+BusyBox v1.35.0 (2022-08-28 22:46:28 CST) multi-call binary.
+
+Usage: free [-bkmgh]
+
+Display free and used memory
+# free -h
+              total        used        free      shared  buff/cache   available
+Mem:         108.9M       30.4M       45.8M      100.0K       32.7M       73.3M
+Swap:             0           0           0
+# df -h
+Filesystem                Size      Used Available Use% Mounted on
+ubi0_5                   26.6M     19.8M      6.8M  75% /
+devtmpfs                 48.8M         0     48.8M   0% /dev
+tmpfs                    54.4M         0     54.4M   0% /dev/shm
+tmpfs                    54.4M     32.0K     54.4M   0% /tmp
+tmpfs                    54.4M     68.0K     54.4M   0% /run
+# lsblk
+-sh: lsblk: not found
+# ping 192.168.0.1
+PING 192.168.0.1 (192.168.0.1): 56 data bytes
+64 bytes from 192.168.0.1: seq=0 ttl=64 time=1.716 ms
+64 bytes from 192.168.0.1: seq=1 ttl=64 time=1.865 ms
+64 bytes from 192.168.0.1: seq=2 ttl=64 time=1.690 ms
+64 bytes from 192.168.0.1: seq=3 ttl=64 time=0.917 ms
+^C
+--- 192.168.0.1 ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.917/1.547/1.865 ms
+# goahead: 2: GET / HTTP/1.1
+goahead: 2: GET /index.asp HTTP/1.1
+goahead: 2: GET /css/style.css HTTP/1.1
+goahead: 2: GET /css/css.css HTTP/1.1
+goahead: 2: GET /css/new/select2.min.css HTTP/1.1
+goahead: 2: GET /css/new/vendor/animate.css/animate.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-tagsinput.css HTTP/1.1
+goahead: 2: GET /css/new/materialdesignicons.min.css HTTP/1.1
+goahead: 2: GET /css/new/switchery.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-select.min.css HTTP/1.1
+goahead: 2: GET /css/new/webfont.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-datepicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-timepicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-colorpicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/simple-line-icons.css HTTP/1.1
+goahead: 2: GET /css/new/ion.rangeSlider.css HTTP/1.1
+goahead: 2: GET /css/new/ion.rangeSlider.skinFlat.css HTTP/1.1
+goahead: 2: GET /css/new/daterangepicker.css HTTP/1.1
+goahead: 2: GET /css/new/jquery.toast.min.css HTTP/1.1
+goahead: 2: GET /js/new/ion.rangeSlider.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.range-sliders.js HTTP/1.1
+goahead: 2: GET /js/new/m_page_disp.js HTTP/1.1
+goahead: 2: GET /css/new/app.css HTTP/1.1
+goahead: 2: GET /js/jquery.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap.bundle.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.slimscroll.min.js HTTP/1.1
+goahead: 2: GET /js/new/select2.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-tagsinput.min.js HTTP/1.1
+goahead: 2: GET /js/bootstrap.min.js HTTP/1.1
+goahead: 2: GET /js/new/switchery.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-maxlength.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.mask.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-select.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-timepicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-colorpicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-datepicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/daterangepicker.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.toast.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.toastr.js HTTP/1.1
+goahead: 2: GET /js/new/moment.js HTTP/1.1
+goahead: 2: GET /js/new/parsley.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.core.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.app.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.form-advanced.js HTTP/1.1
+goahead: 2: GET /api/bmc?opt=get&type=usb&_=1705601382033 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=usb&_=1705601382033
+this get
+goahead: 2: GET /api/bmc?opt=get&type=nodeinfo&_=1705601382036 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=nodeinfo&_=1705601382036
+this get
+json ret:{
+	"response":	[{
+			"node1":	"unknown",
+			"node2":	"unknown",
+			"node3":	"unknown",
+			"node4":	"unknown"
+		}]
+}
+goahead: 2: GET /api/bmc?opt=get&type=power&_=1705601382035 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=power&_=1705601382035
+this get
+json ret:{
+	"response":	[{
+			"node1":	0,
+			"node2":	0,
+			"node3":	0,
+			"node4":	0
+		}]
+}
+goahead: 2: GET /api/bmc?opt=get&type=sdcard&_=1705601382034 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=sdcard&_=1705601382034
+this get
+goahead: 2: GET /favicon.ico HTTP/1.1
+goahead: 1: From http://192.168.0.54/index.asp
+goahead: 2: Cannot open document for: /favicon.ico
+
+# tpi --help
+Usage: tpi [host] <options...>
+Options: 
+	-p, --power        (on off status) Power management 
+	-u, --usb          (host device status) USB mode,Must be used with the node command
+	-n, --node         (1 2 3 4) USB selected node
+	-r, --resetsw       reset switch
+	-U, --uart         uart opt get or set
+	-C, --cmd          uart set cmd
+	-F, --upgrade      upgrade fw
+	-f, --flash        todo
+	-h, --help         usage
+example: 
+	$ tpi -p on //power on
+	$ tpi -p off //power off
+	$ tpi -u host -n 1 //USB uses host mode to connect to Node1
+	$ tpi --uart=get -n 1 //get node1 uart info
+	$ tpi --uart=set -n 1 --cmd=ls//set node1 uart cmd
+	$ tpi --upgrade=/mnt/sdcard/xxxx.swu    //upgrade fw
+	$ tpi -r  //reset switch
+# tpi info
+Usage: tpi [host] <options...>
+Options: 
+	-p, --power        (on off status) Power management 
+	-u, --usb          (host device status) USB mode,Must be used with the node command
+	-n, --node         (1 2 3 4) USB selected node
+	-r, --resetsw       reset switch
+	-U, --uart         uart opt get or set
+	-C, --cmd          uart set cmd
+	-F, --upgrade      upgrade fw
+	-f, --flash        todo
+	-h, --help         usage
+example: 
+	$ tpi -p on //power on
+	$ tpi -p off //power off
+	$ tpi -u host -n 1 //USB uses host mode to connect to Node1
+	$ tpi --uart=get -n 1 //get node1 uart info
+	$ tpi --uart=set -n 1 --cmd=ls//set node1 uart cmd
+	$ tpi --upgrade=/mnt/sdcard/xxxx.swu    //upgrade fw
+	$ tpi -r  //reset switch
+# goahead: 2: GET / HTTP/1.1
+goahead: 2: GET /index.asp HTTP/1.1
+goahead: 2: GET /css/style.css HTTP/1.1
+goahead: 2: GET /css/css.css HTTP/1.1
+goahead: 2: GET /css/new/vendor/animate.css/animate.css HTTP/1.1
+goahead: 2: GET /css/new/materialdesignicons.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-tagsinput.css HTTP/1.1
+goahead: 2: GET /css/new/webfont.css HTTP/1.1
+goahead: 2: GET /css/new/switchery.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-select.min.css HTTP/1.1
+goahead: 2: GET /css/new/simple-line-icons.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-timepicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-datepicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-colorpicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/select2.min.css HTTP/1.1
+goahead: 2: GET /css/new/ion.rangeSlider.css HTTP/1.1
+goahead: 2: GET /css/new/ion.rangeSlider.skinFlat.css HTTP/1.1
+goahead: 2: GET /css/new/daterangepicker.css HTTP/1.1
+goahead: 2: GET /css/new/jquery.toast.min.css HTTP/1.1
+goahead: 2: GET /js/new/ion.rangeSlider.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.range-sliders.js HTTP/1.1
+goahead: 2: GET /js/new/m_page_disp.js HTTP/1.1
+goahead: 2: GET /css/new/app.css HTTP/1.1
+goahead: 2: GET /js/jquery.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap.bundle.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.slimscroll.min.js HTTP/1.1
+goahead: 2: GET /js/new/select2.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-tagsinput.min.js HTTP/1.1
+goahead: 2: GET /js/bootstrap.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-maxlength.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.mask.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-select.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-timepicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/switchery.min.js HTTP/1.1
+goahead: 2: GET /js/new/moment.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-datepicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/daterangepicker.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.toast.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-colorpicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.form-advanced.js HTTP/1.1
+goahead: 2: GET /js/new/parsley.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.core.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.app.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.toastr.js HTTP/1.1
+goahead: 2: GET /api/bmc?opt=get&type=usb&_=1705601581943 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=usb&_=1705601581943
+this get
+goahead: 2: GET /api/bmc?opt=get&type=sdcard&_=1705601581944 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=sdcard&_=1705601581944
+this get
+goahead: 2: GET /api/bmc?opt=get&type=nodeinfo&_=1705601581946 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=nodeinfo&_=1705601581946
+this get
+json ret:{
+	"response":	[{
+			"node1":	"unknown",
+			"node2":	"unknown",
+			"node3":	"unknown",
+			"node4":	"unknown"
+		}]
+}
+goahead: 2: GET /api/bmc?opt=get&type=power&_=1705601581945 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=power&_=1705601581945
+this get
+json ret:{
+	"response":	[{
+			"node1":	0,
+			"node2":	0,
+			"node3":	0,
+			"node4":	0
+		}]
+}
+goahead: 2: GET /api/bmc?opt=get&type=other HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=other
+this get
+goahead: 2: GET /api/bmc HTTP/1.1
+bmcdemo url=/api/bmc
+goahead: 2: GET /api/bmc?opt=get HTTP/1.1
+bmcdemo url=/api/bmc?opt=get
+goahead: 2: GET /api/bmc?opt=get&type=other HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=other
+this get
+goahead: 2: GET /api/bmc?opt=get&type=info HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=info
+this get
+
+# # PRessing now ressing now the BMC reset button ...
+# [28]HELLO! BOOT0 is starting!
+[31]BOOT0 commit : 2c94b33
+[34]set pll start
+[40]periph0 has been enabled
+[43]set pll end
+[44][pmu]: bus read error
+[47]board init ok
+[49]enable_jtag
+[50]ZQ value = 0x2e***********
+[53]get_pmu_exist() = -1
+[55]DRAM BOOT DRIVE INFO: V0.24
+[58]DRAM CLK = 792 MHz
+[61]DRAM Type = 3 (2:DDR2,3:DDR3)
+[64]DRAMC read ODT  off.
+[66]DRAM ODT value: 0x42.
+[69]ddr_efuse_type: 0xa
+[72]DRAM SIZE =128 M
+[74]PLL_DDR_CTRL_REG:0xf8004100
+[77]DRAM_CLK_REG:0xc0000000
+[84]DRAM simple test OK.
+[86]rtc standby flag is 0x0, super standby flag is 0x0
+[92]dram size =128
+[94]spinand UBOOT_START_BLK_NUM 8 UBOOT_LAST_BLK_NUM 32
+[99]block from 8 to 32
+[224]Check is correct.
+[226]dma 0x29754 int is not used yet
+[229]dma 0x29754 int is free, you do not need to free it again
+[235]Entry_name        = u-boot
+[242]Entry_name        = optee
+[246]Entry_name        = logo
+[249]Entry_name        = dtb
+[252]Jump to second Boot.
+M/TC: OP-TEE version: 6aef7bb2-dirty (gcc version 5.3.1 20160412 (Linaro GCC 5.3-2016.05)) #1 Fri Jul 23 09:25:11 UTC 2021 arm
+
+
+U-Boot 2018.05 (Jun 30 2022 - 06:55:01 +0000) Allwinner Technology
+
+[00.307]CPU:   Allwinner Family
+[00.310]Model: sun8iw20
+[00.312]DRAM:  128 MiB
+[00.316]Relocation Offset is: 04ec6000
+[00.343]secure enable bit: 0
+[00.345]smc_tee_inform_fdt failed with: -65526[00.349]CPU=1008 MHz,PLL6=600 Mhz,AHB=200 Mhz, APB1=100Mhz  MBus=300Mhz
+[00.355]gic: sec monitor mode
+[00.358]line:703 init_clocks
+[00.361]drv_disp_init
+request pwm success, pwm7:pwm7:0x2000c00.
+[00.376]drv_disp_init finish
+[00.378]boot_gui_init:start
+[00.381]set disp.dev2_output_type fail. using defval=0
+[00.387]boot_gui_init:finish
+[00.405]flash init start
+[00.407]workmode = 0,storage type = 0
+sspi->base_addr = 0x4025000, the SPI control register:
+[VER] 0x4025000 = 0x00010001, [GCR] 0x4025004 = 0x00000083, [TCR] 0x4025008 = 0x00000184
+[ICR] 0x4025010 = 0x00000f00, [ISR] 0x4025014 = 0x00000032, [FCR] 0x4025018 = 0x00200020
+[FSR] 0x402501c = 0x00000000, [WCR] 0x4025020 = 0x00000000, [CCR] 0x4025024 = 0x00000002
+[SDC] 0x4025028 = 0x00002000, [BCR] 0x4025030 = 0x00000000, [TCR] 0x4025034 = 0x00000000
+[BCC] 0x4025038 = 0x10000000, [DMA] 0x4025088 = 0x000000e5
+
+[00.454]sunxi-spinand-phy: not detect any munufacture from id table
+[00.460]sunxi-spinand-phy: get spi-nand Model from fdt fail
+[00.465]sunxi-spinand-phy: get phy info from fdt fail
+
+device nand0 <nand>, # parts = 4
+ #: name		size		offset		mask_flags
+ 0: boot0               0x00100000	0x00000000	1
+ 1: uboot               0x00300000	0x00100000	1
+ 2: secure_storage      0x00100000	0x00400000	1
+ 3: sys                 0x07b00000	0x00500000	0
+
+active partition: nand0,0 - (boot0) 0x00100000 @ 0x00000000
+
+defaults:
+mtdids  : nand0=nand
+mtdparts: mtdparts=nand:1024k@0(boot0)ro,3072k@1048576(uboot)ro,1024k@4194304(secure_storage)ro,-(sys)
+[00.568]LCD open finish
+[00.627]ubi0: attaching mtd4
+[00.840]ubi0: scanning is finished
+[00.849]ubi0: attached mtd4 (name "sys", size 123 MiB)
+[00.853]ubi0: PEB size: 262144 bytes (256 KiB), LEB size: 258048 bytes
+[00.860]ubi0: min./max. I/O unit sizes: 4096/4096, sub-page size 2048
+[00.866]ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[00.872]ubi0: good PEBs: 492, bad PEBs: 0, corrupted PEBs: 0
+[00.877]ubi0: user volume: 10, internal volumes: 1, max. volumes count: 128
+[00.884]ubi0: max/mean erase counter: 2/1, WL threshold: 4096, image sequence number: 0
+[00.892]ubi0: available PEBs: 0, total reserved PEBs: 492, PEBs reserved for bad PEB handling: 20
+[00.900]sunxi flash init ok
+[01.115]Loading Environment from SUNXI_FLASH... OK
+[01.151]Item0 (Map) magic is bad
+secure storage read widevine fail
+[01.157]secure storage read widevine fail with:-1
+secure storage read ec_key fail
+[01.165]secure storage read ec_key fail with:-1
+secure storage read ec_cert1 fail
+[01.172]secure storage read ec_cert1 fail with:-1
+secure storage read ec_cert2 fail
+[01.179]secure storage read ec_cert2 fail with:-1
+secure storage read ec_cert3 fail
+[01.187]secure storage read ec_cert3 fail with:-1
+secure storage read rsa_key fail
+[01.194]secure storage read rsa_key fail with:-1
+secure storage read rsa_cert1 fail
+[01.202]secure storage read rsa_cert1 fail with:-1
+secure storage read rsa_cert2 fail
+[01.209]secure storage read rsa_cert2 fail with:-1
+secure storage read rsa_cert3 fail
+[01.217]secure storage read rsa_cert3 fail with:-1
+[01.221]usb burn from boot
+delay time 0
+weak:otg_phy_config
+[01.233]usb prepare ok
+[02.036]overtime
+[02.039]do_burn_from_boot usb : no usb exist
+List file under ULI/factory
+** Unrecognized filesystem type **
+[02.070]update bootcmd
+[02.094]change working_fdt 0x44885e70 to 0x44865e70
+[02.111]update dts
+Autoboot in 2 seconds
+[02.607]no vendor_boot partition is found
+Android's image name: sun8iw20p1
+[02.618]Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 5.4.61 (wille@ubuntu) (arm-linux-gnueabi-gcc (Linaro GCC 7.2-2017.11) 7.2.1 20171011, GNU ld (Linaro_Binutils-2017.11) 2.28.2.20170706) #31 SMP PREEMPT Thu Oct 20 00:11:14 CST 2022
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: sun8iw20
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] cma: Reserved 8 MiB at 0x47800000
+[    0.000000] On node 0 totalpages: 32768
+[    0.000000]   Normal zone: 256 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 32768 pages, LIFO batch:7
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 15 pages/cpu s30412 r8192 d22836 u61440
+[    0.000000] pcpu-alloc: s30412 r8192 d22836 u61440 alloc=15*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 32512
+[    0.000000] Kernel command line: ubi.mtd=sys earlycon=uart8250,mmio32,0x05000000 clk_ignore_unused initcall_debug=0 console=ttyS3,115200 loglevel=8 root=ubi0_5 rootfstype=ubifs,rw init=/sbin/init partitions=mbr@ubi0_0:boot-resource@ubi0_1:env@ubi0_2:env-redund@ubi0_3:boot@ubi0_4:rootfs@ubi0_5:recovery@ubi0_6:dsp0@ubi0_7:private@ubi0_8:UDISK@ubi0_9: cma=8M snum= mac_addr= wifi_mac= bt_mac= specialstr= gpt=1 androidboot.hardware=sun8iw20p1 boot_type=5 androidboot.boot_type=5 gpt=1 uboot_message=2018.05(06/30/2022-06:55:01) disp_reserve=2457600,0x448af000 aw-ubi-spinand.ubootblks=24 androidboot.dramsize=128 
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] Memory: 99864K/131072K available (6144K kernel code, 388K rwdata, 1912K rodata, 1024K init, 156K bss, 23016K reserved, 8192K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] random: get_random_bytes called from start_kernel+0x248/0x3cc with crng_init=0
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000006] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000018] Switching to timer-based delay loop, resolution 41ns
+[    0.000346] clocksource: timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.001058] Console: colour dummy device 80x30
+[    0.001103] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.001118] pid_max: default: 32768 minimum: 301
+[    0.001840] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.001855] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.004811] CPU: Testing write buffer coherency: ok
+[    0.006010] /cpus/cpu@0 missing clock-frequency property
+[    0.006036] /cpus/cpu@1 missing clock-frequency property
+[    0.006048] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.007702] Setting up static identity map for 0x40100000 - 0x40100060
+[    0.008007] rcu: Hierarchical SRCU implementation.
+[    0.009118] smp: Bringing up secondary CPUs ...
+[    0.011270] CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+[    0.011427] smp: Brought up 1 node, 2 CPUs
+[    0.011443] SMP: Total of 2 processors activated (96.00 BogoMIPS).
+[    0.011451] CPU: All CPU(s) started in SVC mode.
+[    0.013681] devtmpfs: initialized
+[    0.166422] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.168599] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.168626] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.169204] pinctrl core: initialized pinctrl subsystem
+[    0.176272] NET: Registered protocol family 16
+[    0.178865] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.350159] rtc_ccu: sunxi ccu init OK
+[    0.364019] ccu: sunxi ccu init OK
+[    0.365788] r_ccu: sunxi ccu init OK
+[    0.573312] iommu: Default domain type: Translated 
+[    0.573969] sunxi iommu: irq = 24
+[    0.583261] SCSI subsystem initialized
+[    0.585214] usbcore: registered new interface driver usbfs
+[    0.585672] usbcore: registered new interface driver hub
+[    0.586072] usbcore: registered new device driver usb
+[    0.599537] pwm module init!
+[    0.606500] input: sunxi-keyboard as /devices/virtual/input/input0
+[    0.609112] clocksource: Switched to clocksource arch_sys_counter
+[    0.677360] sun8iw20-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+[    0.760901] NET: Registered protocol family 2
+[    0.764590] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes, linear)
+[    0.764666] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.764715] TCP bind hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.764738] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.765159] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.765215] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.765927] NET: Registered protocol family 1
+[    0.768080] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pc not found, using dummy regulator
+[    0.770148] spi spi0: spi0 supply spi not found, using dummy regulator
+[    0.771684] sunxi_spi_resource_get()2151 - [spi0] SPI MASTER MODE
+[    0.771951] sunxi_spi_resource_get()2189 - Failed to get sample mode
+[    0.771962] sunxi_spi_resource_get()2194 - Failed to get sample delay
+[    0.771972] sunxi_spi_resource_get()2198 - sample_mode:-1431633921 sample_delay:-1431633921
+[    0.772031] sunxi_spi_clk_init()2240 - [spi0] mclk 100000000
+[    0.775689] sunxi_spi_probe()2653 - [spi0]: driver probe succeed, base c8821000, irq 44
+[    0.782429] workingset: timestamp_bits=30 max_order=15 bucket_order=0
+[    0.863510] ntfs: driver 2.1.32 [Flags: R/W].
+[    0.868318] NET: Registered protocol family 38
+[    0.868710] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.868724] io scheduler mq-deadline registered
+[    0.868732] io scheduler kyber registered
+[    0.869001] atomic64_test: passed
+[    0.881436] [DISP]disp_module_init
+[    0.884386] disp 5000000.disp: Adding to iommu group 0
+[    0.886851] [DISP] disp_init,line:2386:
+[    0.886857] smooth display screen:0 type:1 mode:4
+[    0.902828] disp 5000000.disp: 5000000.disp supply vcc-lcd not found, using dummy regulator
+[    0.904084] disp 5000000.disp: 5000000.disp supply vcc-pd not found, using dummy regulator
+[    0.910713] display_fb_request,fb_id:0
+[    0.920660] Freeing logo buffer memory: 2400K
+[    0.922542] disp_al_manager_apply ouput_type:1
+[    0.923249] [DISP] lcd_clk_config,line:732:
+[    0.923261] disp 0, clk: pll(306000000),clk(306000000),dclk(51000000) dsi_rate(306000000)
+[    0.923261]      clk real:pll(300000000),clk(300000000),dclk(50000000) dsi_rate(0)
+[    0.924101] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pd not found, using dummy regulator
+[    0.926350] [DISP]disp_module_init finish
+[    0.928554] sunxi_sid_init()551 - insmod ok
+[    0.930580] pwm-regulator: supplied by regulator-dummy
+[    0.935887] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pg not found, using dummy regulator
+[    0.936652] uart uart1: get regulator failed
+[    0.936677] uart uart1: uart1 supply uart not found, using dummy regulator
+[    0.938155] uart1: ttyS1 at MMIO 0x2500400 (irq = 34, base_baud = 1500000) is a SUNXI
+[    0.942485] uart uart2: get regulator failed
+[    0.942517] uart uart2: uart2 supply uart not found, using dummy regulator
+[    0.944017] uart2: ttyS2 at MMIO 0x2500800 (irq = 35, base_baud = 1500000) is a SUNXI
+[    0.946854] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pb not found, using dummy regulator
+[    0.947580] uart uart3: get regulator failed
+[    0.947603] uart uart3: uart3 supply uart not found, using dummy regulator
+[    0.949235] uart3: ttyS3 at MMIO 0x2500c00 (irq = 36, base_baud = 1500000) is a SUNXI
+[    0.949267] sw_console_setup()1784 - console setup baud 115200 parity n bits 8, flow n
+[    1.863396] printk: console [ttyS3] enabled
+[    1.871179] uart uart4: get regulator failed
+[    1.875995] uart uart4: uart4 supply uart not found, using dummy regulator
+[    1.885315] uart4: ttyS4 at MMIO 0x2501000 (irq = 37, base_baud = 1500000) is a SUNXI
+[    1.897116] uart uart5: get regulator failed
+[    1.902004] uart uart5: uart5 supply uart not found, using dummy regulator
+[    1.911301] uart5: ttyS5 at MMIO 0x2501400 (irq = 38, base_baud = 1500000) is a SUNXI
+[    1.924022] misc dump reg init
+[    1.936618] sunxi-spinand: AW SPINand MTD Layer Version: 2.0 20201228
+[    1.943961] sunxi-spinand-phy: AW SPINand Phy Layer Version: 1.10 20200306
+[    1.951970] sunxi-spinand-phy: not detect any munufacture from id table
+[    1.959428] sunxi-spinand-phy: get spi-nand Model from fdt fail
+[    1.966067] sunxi-spinand-phy: get phy info from fdt fail
+[    1.972142] sunxi-spinand-phy: not detect munufacture from fdt
+[    1.978866] sunxi-spinand-phy: detect munufacture from id table: Mxic
+[    1.986129] sunxi-spinand-phy: detect spinand id: ffff12c2 ffffffff
+[    1.993223] sunxi-spinand-phy: ========== arch info ==========
+[    1.999800] sunxi-spinand-phy: Model:               MX35LF1GE4AB
+[    2.006539] sunxi-spinand-phy: Munufacture:         Mxic
+[    2.012508] sunxi-spinand-phy: DieCntPerChip:       1
+[    2.018179] sunxi-spinand-phy: BlkCntPerDie:        1024
+[    2.024146] sunxi-spinand-phy: PageCntPerBlk:       64
+[    2.029924] sunxi-spinand-phy: SectCntPerPage:      4
+[    2.035587] sunxi-spinand-phy: OobSizePerPage:      64
+[    2.041385] sunxi-spinand-phy: BadBlockFlag:        0x1
+[    2.047243] sunxi-spinand-phy: OperationOpt:        0x7
+[    2.053113] sunxi-spinand-phy: MaxEraseTimes:       65000
+[    2.059184] sunxi-spinand-phy: EccFlag:             0x2
+[    2.065041] sunxi-spinand-phy: EccType:             4
+[    2.070721] sunxi-spinand-phy: EccProtectedType:    3
+[    2.076384] sunxi-spinand-phy: ========================================
+[    2.083821] sunxi-spinand-phy: 
+[    2.087350] sunxi-spinand-phy: ========== physical info ==========
+[    2.094326] sunxi-spinand-phy: TotalSize:    128 M
+[    2.099748] sunxi-spinand-phy: SectorSize:   512 B
+[    2.105120] sunxi-spinand-phy: PageSize:     2 K
+[    2.110310] sunxi-spinand-phy: BlockSize:    128 K
+[    2.115690] sunxi-spinand-phy: OOBSize:      64 B
+[    2.120975] sunxi-spinand-phy: ========================================
+[    2.128402] sunxi-spinand-phy: 
+[    2.131931] sunxi-spinand-phy: ========== logical info ==========
+[    2.138764] sunxi-spinand-phy: TotalSize:    128 M
+[    2.144151] sunxi-spinand-phy: SectorSize:   512 B
+[    2.149533] sunxi-spinand-phy: PageSize:     4 K
+[    2.154709] sunxi-spinand-phy: BlockSize:    256 K
+[    2.160096] sunxi-spinand-phy: OOBSize:      128 B
+[    2.165466] sunxi-spinand-phy: ========================================
+[    2.173026] sunxi-spinand-phy: block lock register: 0x00
+[    2.179156] sunxi-spinand-phy: feature register: 0x11
+[    2.184932] sunxi-spinand-phy: sunxi physic nand init end
+[    2.192567] Creating 4 MTD partitions on "sunxi_mtd_nand":
+[    2.198815] 0x000000000000-0x000000100000 : "boot0"
+[    2.211245] 0x000000100000-0x000000400000 : "uboot"
+[    2.218081] random: fast init done
+[    2.234957] 0x000000400000-0x000000500000 : "secure_storage"
+[    2.248269] 0x000000500000-0x000008000000 : "sys"
+[    2.642666] random: crng init done
+[    2.685625] libphy: Fixed MDIO Bus: probed
+[    2.693031] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pe not found, using dummy regulator
+[    2.704778] sunxi gmac driver's version: 1.0.0
+[    2.710817] gmac-power0: NULL
+[    2.714148] gmac-power1: NULL
+[    2.717472] gmac-power2: NULL
+[    2.725830] chip id = 00000000
+[    2.731485] Failed to alloc md5
+[    2.735021] eth0: Use random mac address
+[    2.740952] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    2.748286] sunxi-ehci: EHCI SUNXI driver
+[    2.753741] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    2.760794] sunxi-ohci: OHCI SUNXI driver
+[    2.766617] usbcore: registered new interface driver uas
+[    2.773135] usbcore: registered new interface driver usb-storage
+[    2.781087] usbcore: registered new interface driver ums-alauda
+[    2.787995] usbcore: registered new interface driver ums-cypress
+[    2.795045] usbcore: registered new interface driver ums-datafab
+[    2.802099] usbcore: registered new interface driver ums_eneub6250
+[    2.809331] usbcore: registered new interface driver ums-freecom
+[    2.816320] usbcore: registered new interface driver ums-isd200
+[    2.823271] usbcore: registered new interface driver ums-jumpshot
+[    2.830402] usbcore: registered new interface driver ums-karma
+[    2.837195] usbcore: registered new interface driver ums-onetouch
+[    2.844504] usbcore: registered new interface driver ums-realtek
+[    2.851540] usbcore: registered new interface driver ums-sddr09
+[    2.858433] usbcore: registered new interface driver ums-sddr55
+[    2.865355] usbcore: registered new interface driver ums-usbat
+[    2.874839] ts probe start
+[    2.877107] input: 2009c00.rtp as /devices/platform/soc@3000000/2009c00.rtp/input/input1
+[    2.890419] ts probe success
+[    2.891560] sunxi_gpadc_init,2137, success
+[    2.900306] sunxi_gpadc_setup: get channel scan data failed
+[    2.907974] input: sunxi-gpadc0 as /devices/virtual/input/input2
+[    2.923099] sunxi-rtc 7090000.rtc: registered as rtc0
+[    2.928902] sunxi-rtc 7090000.rtc: setting system clock to 1970-01-01T00:15:16 UTC (916)
+[    2.938417] sunxi-rtc 7090000.rtc: sunxi rtc probed
+[    2.944771] i2c /dev entries driver
+[    2.948992] IR NEC protocol handler initialized
+[    2.954118] IR RC5(x/sz) protocol handler initialized
+[    2.960977] sunxi_ir_startup: get ir protocol failed
+[    2.961003] (NULL device *): deviceless supply  not found, using dummy regulator
+[    2.975333] Registered IR keymap rc_map_sunxi
+[    2.981074] rc rc0: sunxi-ir as /devices/platform/soc@3000000/7040000.s_cir/rc/rc0
+[    2.990801] input: sunxi-ir as /devices/platform/soc@3000000/7040000.s_cir/rc/rc0/s_cir_rx
+[    3.002552] sunxi cedar version 1.1
+[    3.007084] sunxi-cedar 1c0e000.ve: Adding to iommu group 0
+[    3.013490] VE: sunxi_cedar_probe power-domain init!!!
+[    3.019282] VE: install start!!!
+[    3.019282] 
+[    3.025871] VE: cedar-ve the get irq is 45
+[    3.025871] 
+[    3.033140] VE: ve_debug_proc_info:f5e55a6c, data:abffc4c0, lock:b9cf9e6a
+[    3.033140] 
+[    3.042456] VE: install end!!!
+[    3.042456] 
+[    3.047537] VE: sunxi_cedar_probe
+[    3.054537] sunxi-wdt 20500a0.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    3.071792] sunxi-mmc 4020000.sdmmc: SD/MMC/SDIO Host Controller Driver(v4.21 2021-05-24 16:10)
+[    3.081936] sunxi-mmc 4020000.sdmmc: ***ctl-spec-caps*** 8
+[    3.088150] sunxi-mmc 4020000.sdmmc: No vmmc regulator found
+[    3.094516] sunxi-mmc 4020000.sdmmc: No vqmmc regulator found
+[    3.100984] sunxi-mmc 4020000.sdmmc: No vdmmc regulator found
+[    3.107427] sunxi-mmc 4020000.sdmmc: No vd33sw regulator found
+[    3.113982] sunxi-mmc 4020000.sdmmc: No vd18sw regulator found
+[    3.120537] sunxi-mmc 4020000.sdmmc: No vq33sw regulator found
+[    3.127082] sunxi-mmc 4020000.sdmmc: No vq18sw regulator found
+[    3.135312] sunxi-mmc 4020000.sdmmc: Got CD GPIO
+[    3.141149] sunxi-mmc 4020000.sdmmc: set cd-gpios as 24M fail
+[    3.148614] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    3.159816] sunxi-mmc 4020000.sdmmc: no vqmmc,Check if there is regulator
+[    3.179974] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    3.205010] sunxi-mmc 4020000.sdmmc: detmode:gpio irq
+[    3.213243] usbcore: registered new interface driver usbhid
+[    3.219529] usbhid: USB HID core driver
+[    3.223834] exFAT: Version 1.3.0
+[    3.238966] NET: Registered protocol family 10
+[    3.251247] Segment Routing with IPv6
+[    3.255654] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    3.271726] NET: Registered protocol family 17
+[    3.276824] NET: Registered protocol family 15
+[    3.282321] Registering SWP/SWPB emulation handler
+[    3.295243] HDMI 2.0 driver init start!
+[    3.299722] boot_hdmi=false
+[    3.302967] ERROR: can not get hdmi_cts_compatibility
+[    3.308730] ERROR: pinctrl_get for HDMI2.0 DDC fail
+[    3.316825] HDMI2.0 module init end
+[    3.409232] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[    3.441998] i2c i2c2: i2c2 supply twi not found, using dummy regulator
+[    3.452693] i2c i2c2: probe success
+[    3.459519] sun8iw20-pinctrl 2000000.pinctrl: pin PB3 already requested by 2501000.uart; cannot claim for 2000000.pinctrl:35
+[    3.472144] sun8iw20-pinctrl 2000000.pinctrl: pin-35 (2000000.pinctrl:35) status -22
+[    3.481045] reg-fixed-voltage: probe of usb1-vbus failed with error -22
+[    3.491969] ubi0: attaching mtd3
+[    3.981462] ubi0: scanning is finished
+[    4.029453] ubi0: attached mtd3 (name "sys", size 123 MiB)
+[    4.035616] ubi0: PEB size: 262144 bytes (256 KiB), LEB size: 258048 bytes
+[    4.043362] ubi0: min./max. I/O unit sizes: 4096/4096, sub-page size 2048
+[    4.043372] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    4.058792] ubi0: good PEBs: 492, bad PEBs: 0, corrupted PEBs: 0
+[    4.065551] ubi0: user volume: 10, internal volumes: 1, max. volumes count: 128
+[    4.073764] ubi0: max/mean erase counter: 2/1, WL threshold: 4096, image sequence number: 0
+[    4.083152] ubi0: available PEBs: 0, total reserved PEBs: 492, PEBs reserved for bad PEB handling: 20
+[    4.093553] ubi0: background thread "ubi_bgt0d" started, PID 948
+[    4.095090] sun8iw20-pinctrl 2000000.pinctrl: pin PB6 already requested by 2500c00.uart; cannot claim for 2000000.pinctrl:38
+[    4.112964] sun8iw20-pinctrl 2000000.pinctrl: pin-38 (2000000.pinctrl:38) status -22
+[    4.121694] ERR: id gpio_request failed
+[    4.129327] clk: Not disabling unused clocks
+[    4.134175] alloc_fd: slot 0 not NULL!
+[    4.142380] UBIFS (ubi0:5): Mounting in unauthenticated mode
+[    4.267388] UBIFS (ubi0:5): recovery needed
+[    4.461066] UBIFS (ubi0:5): recovery deferred
+[    4.466537] UBIFS (ubi0:5): UBIFS: mounted UBI device 0, volume 5, name "rootfs", R/O mode
+[    4.475844] UBIFS (ubi0:5): LEB size: 258048 bytes (252 KiB), min./max. I/O unit sizes: 4096 bytes/4096 bytes
+[    4.486994] UBIFS (ubi0:5): FS size: 31223808 bytes (29 MiB, 121 LEBs), journal size 8515584 bytes (8 MiB, 33 LEBs)
+[    4.498723] UBIFS (ubi0:5): reserved for root: 0 bytes (0 KiB)
+[    4.505293] UBIFS (ubi0:5): media format: w4/r0 (latest is w5/r0), UUID 51DFA355-BA64-4A15-A9B5-8B4ED2B09994, small LPT model
+[    4.519043] VFS: Mounted root (ubifs filesystem) readonly on device 0:15.
+[    4.532189] devtmpfs: mounted
+[    4.537709] Freeing unused kernel memory: 1024K
+[    4.543004] Run /sbin/init as init process
+INIT: version  booting
+INIT: No inittab.d directory found
+[    5.135032] UBIFS (ubi0:5): completing deferred recovery
+[    5.256416] UBIFS (ubi0:5): background thread "ubifs_bgt0_5" started, PID 962
+[    5.266731] UBIFS (ubi0:5): deferred recovery completed
+INIT: Entering runlevel: 3
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Populating /dev using udev: [    6.263641] udevd[1009]: starting version 3.2.11
+[    6.429573] udevd[1010]: starting eudev-3.2.11
+[    6.929301] hdmi_hpd_sys_config_release
+done
+Starting adb [    8.950745] file system registered
+install_listener('tcp:5037','*smartsocket*')
+[    9.116340] read descriptors
+[    9.120281] read strings
+[   18.169127] 
+[   18.169127] insmod_device_driver
+[   18.169127] 
+[   18.176505] sunxi_usb_udc 4100000.udc-controller: 4100000.udc-controller supply udc not found, using dummy regulator
+device_chose finished!
+Initializing random number generator: FAIL
+Starting rpcbind: OK
+Starting network: [   18.785142] libphy: 4500000.eth: probed
+[   18.795747] sunxi-gmac 4500000.eth eth0: eth0: Type(7) PHY ID 001cc816 at 0 IRQ poll (4500000.eth-0:00)
+udhcpc: started, v1.35.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+[   23.049327] sunxi-gmac 4500000.eth eth0: Link is Up - 100Mbps/Full - flow control off
+[   23.058162] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+udhcpc: broadcasting discover
+udhcpc: no lease, forking to background
+OK
+Starting sshd: OK
+Starting collectd: OK
+ _____ _   _ ____  ___ _   _  ____ 
+|_   _| | | |  _ \|_ _| \ | |/ ___|
+  | | | | | | |_) || ||  \| | |  _ 
+  | | | |_| |  _ < | || |\  | |_| |
+  |_|  \___/|_| \_\___|_| \_|\____|
+mount: mounting /dev/mmcblk0p1 on /mnt/sdcard/ failed: No such file or directory
+Hello bmct start build time = 12:46:40-Nov 17 2022------>
+bmc init start 
+
+Welcome to Turing pi
+turing login: bmc init end 
+pthread start 
+start key thread----
+pthread end
+start uart thread node num = 3----
+start uart thread node num = 1----
+start uart thread node num = 0----
+start uart thread node num = 2----
+start webserver -
+************************************************************************************************************************
+* [libgo]	rel versiion V1.0.0.7  svn version: Unversioned directory   build time: 2022-11-14 23:27:17  
+************************************************************************************************************************
+goahead: 2: Configuration for Embedthis GoAhead
+goahead: 2: ---------------------------------------------
+goahead: 2: Version:            3.6.5
+goahead: 2: BuildType:          Debug
+goahead: 2: CPU:                arm
+goahead: 2: OS:                 linux
+goahead: 2: Host:               127.0.0.1
+goahead: 2: Directory:          /
+goahead: 2: Documents:          /mnt/var/www
+goahead: 2: Configure:          me -d -q -platform linux-x86-default -configure . -gen make
+goahead: 2: ---------------------------------------------
+goahead: 2: Started http://*:80
+======= ASP_Init =====func_num 3=====
+ASP_Init jst : name app_WebS_Jst_test
+ ASP_Init act : name app_WebS_Act_test
+ ASP_Init act : name bmc
+ping: sendto: Network is unreachable
+
+Welcome to Turing pi
+turing login: root
+Password: 
+# uptiip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether 2e:57:f3:33:28:74 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.67/24 brd 192.168.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::2c57:f3ff:fe33:2874/64 scope link 
+       valid_lft forever preferred_lft forever
+3: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+4: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop qlen 1000
+    link/tunnel6 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00 brd 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+# goahead: 2: GET / HTTP/1.1
+goahead: 2: GET /index.asp HTTP/1.1
+goahead: 2: GET /css/style.css HTTP/1.1
+goahead: 2: GET /css/css.css HTTP/1.1
+goahead: 2: GET /css/new/vendor/animate.css/animate.css HTTP/1.1
+goahead: 2: GET /css/new/webfont.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-tagsinput.css HTTP/1.1
+goahead: 2: GET /css/new/materialdesignicons.min.css HTTP/1.1
+goahead: 2: GET /css/new/switchery.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-select.min.css HTTP/1.1
+goahead: 2: GET /css/new/simple-line-icons.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-timepicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-datepicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/bootstrap-colorpicker.min.css HTTP/1.1
+goahead: 2: GET /css/new/select2.min.css HTTP/1.1
+goahead: 2: GET /css/new/ion.rangeSlider.css HTTP/1.1
+goahead: 2: GET /css/new/ion.rangeSlider.skinFlat.css HTTP/1.1
+goahead: 2: GET /css/new/daterangepicker.css HTTP/1.1
+goahead: 2: GET /css/new/jquery.toast.min.css HTTP/1.1
+goahead: 2: GET /js/new/ion.rangeSlider.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.range-sliders.js HTTP/1.1
+goahead: 2: GET /js/new/m_page_disp.js HTTP/1.1
+goahead: 2: GET /css/new/app.css HTTP/1.1
+goahead: 2: GET /js/jquery.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap.bundle.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.slimscroll.min.js HTTP/1.1
+goahead: 2: GET /js/new/select2.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-tagsinput.min.js HTTP/1.1
+goahead: 2: GET /js/bootstrap.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-maxlength.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.mask.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-select.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-timepicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/switchery.min.js HTTP/1.1
+goahead: 2: GET /js/new/moment.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-datepicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/daterangepicker.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.toast.min.js HTTP/1.1
+goahead: 2: GET /js/new/bootstrap-colorpicker.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.form-advanced.js HTTP/1.1
+goahead: 2: GET /js/new/parsley.min.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.core.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.app.js HTTP/1.1
+goahead: 2: GET /js/new/jquery.toastr.js HTTP/1.1
+goahead: 2: GET /favicon.ico HTTP/1.1
+goahead: 1: From http://192.168.0.67/index.asp
+goahead: 2: Cannot open document for: /favicon.ico
+goahead: 2: GET /api/bmc?opt=get&type=usb&_=1705601837543 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=usb&_=1705601837543
+this get
+goahead: 2: GET /api/bmc?opt=get&type=sdcard&_=1705601837544 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=sdcard&_=1705601837544
+this get
+goahead: 2: GET /api/bmc?opt=get&type=nodeinfo&_=1705601837546 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=nodeinfo&_=1705601837546
+this get
+json ret:{
+	"response":	[{
+			"node1":	"unknown",
+			"node2":	"unknown",
+			"node3":	"unknown",
+			"node4":	"unknown"
+		}]
+}
+goahead: 2: GET /api/bmc?opt=get&type=power&_=1705601837545 HTTP/1.1
+bmcdemo url=/api/bmc?opt=get&type=power&_=1705601837545
+this get
+json ret:{
+	"response":	[{
+			"node1":	0,
+			"node2":	0,
+			"node3":	0,
+			"node4":	0
+		}]
+}
+
+# halt
+INIT: Switching to runleveINIT: No inittab.d directory found
+#  _____ _   _ ____  ___ _   _  ____ 
+|_   _| | | |  _ \|_ _| \ | |/ ___|
+  | | | | | | |_) || ||  \| | |  _ 
+  | | | |_| |  _ < | || |\  | |_| |
+  |_|  \___/|_| \_\___|_| \_|\____|
+Hello bmct start build time = 12:46:40-Nov 17 2022------>
+bmc init start 
+mount: mounting /dev/mmcblk0p1 on /mnt/sdcard/ failed: No such file or directory
+bmc init end 
+pthread start 
+Stopping collectd: pthread end
+start webserver -
+************************************************************************************************************************
+* [libgo]	rel versiion V1.0.0.7  svn version: Unversioned directory   build time: 2022-11-14 23:27:17  
+************************************************************************************************************************
+start uart thread node num = 3----
+start uart thread node num = 1----
+start key thread----
+start uart thread node num = 2----
+start uart thread node num = 0----
+OK
+Stopping sshd: OK
+Stopping network: OK
+Stopping rpcbind daemon: OK
+Saving random seed: goahead: 2: Configuration for Embedthis GoAhead
+goahead: 2: ---------------------------------------------
+goahead: 2: Version:            3.6.5
+goahead: 2: BuildType:          Debug
+goahead: 2: CPU:                arm
+goahead: 2: OS:                 linux
+goahead: 2: Host:               127.0.0.1
+goahead: 2: Directory:          /
+goahead: 2: Documents:          /mnt/var/www
+goahead: 2: Configure:          me -d -q -platform linux-x86-default -configure . -gen make
+goahead: 2: ---------------------------------------------
+goahead: 0: Cannot bind to address *:80, errno 98
+goahead: 0: Unable to open socket on port 80.
+OK
+Stopping adbd OK
+Stopping klogd: OK
+Stopping syslogd: OK
+umount: tmpfs busy - remounted read-only
+umount: devtmpfs busy - remounted read-only
+Cannot open /sys/class/gpio/gpio202/value.
+[  323.699940] reboot: Power down

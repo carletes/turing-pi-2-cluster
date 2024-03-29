@@ -1,0 +1,857 @@
+
+U-Boot SPL 2024.01-rc1 (Nov 28 2023 - 13:50:37 +0000)
+DRAM: 128 MiB
+Trying to boot from sunxi SPI
+
+
+U-Boot 2024.01-rc1 (Nov 28 2023 - 13:50:37 +0000) Turing Machines, Inc.
+
+CPU:   Allwinner R528 (SUN8I)
+Model: Turing Machines Turing Pi 2 BMC
+DRAM:  128 MiB
+Core:  53 devices, 23 uclasses, devicetree: separate
+WDT:   Not starting watchdog@20500a0
+MMC:   mmc@4020000: 0
+Loading Environment from UBI... ubi0: attaching mtd2
+ubi0: scanning is finished
+ubi0: attached mtd2 (name "ubi", size 127 MiB)
+ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+ubi0: good PEBs: 1016, bad PEBs: 0, corrupted PEBs: 0
+ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+ubi0: max/mean erase counter: 3/1, WL threshold: 4096, image sequence number: 0
+ubi0: available PEBs: 449, total reserved PEBs: 567, PEBs reserved for bad PEB handling: 20
+Read 65536 bytes from volume uboot-env to 47d36c00
+OK
+In:    serial@2500c00
+Out:   serial@2500c00
+Err:   serial@2500c00
+Net:   eth0: ethernet@4500000
+gpio: pin PG13 (gpio 205) value is 0
+gpio: pin PG13 (gpio 205) value is 0
+Setting bus to 0
+Button key1 state: off
+Hit any key to stop autoboot:  2  1  0 
+Boot device: ubi
+Boot mode: normalboot
+Scanning ubi 0:rootfs...
+Running U-Boot script: /boot/boot.scr.uimg
+964 bytes read in 0 ms
+## Executing script at 41900000
+3880504 bytes read in 2268 ms (1.6 MiB/s)
+45830 bytes read in 14 ms (3.1 MiB/s)
+Working FDT set to 41800000
+gpio: pin PG13 (gpio 205) value is 0
+gpio: pin PG13 (gpio 205) value is 0
+Kernel image @ 0x42000000 [ 0x000000 - 0x3b3638 ]
+## Flattened Device Tree blob at 41800000
+   Booting using the fdt blob at 0x41800000
+Working FDT set to 41800000
+   Loading Device Tree to 47d33000, end 47d41305 ... OK
+Working FDT set to 47d33000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 5.4.61 (root@f02e77dde1a7) (arm-buildroot-linux-gnueabi-gcc.br_real (Buildroot 2023.08) 12.3.0, GNU ld (GNU Binutils) 2.40) #1 SMP PREEMPT Tue Nov 28 13:52:46 UTC 2023
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: Turing Machines Turing Pi 2 BMC
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] cma: Reserved 8 MiB at 0x47400000
+[    0.000000] On node 0 totalpages: 32768
+[    0.000000]   Normal zone: 256 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 32768 pages, LIFO batch:7
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: Using PSCI v0.1 Function IDs from DT
+[    0.000000] percpu: Embedded 15 pages/cpu s30412 r8192 d22836 u61440
+[    0.000000] pcpu-alloc: s30412 r8192 d22836 u61440 alloc=15*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 32512
+[    0.000000] Kernel command line: earlycon=uart8250,mmio32,0x02500c00 console=ttyS3,115200 loglevel=8 cma=8M init=/sbin/preinit ubi.mtd=ubi ubi.block=0,rootfs root=254:0 sunxi_gmac.mac_str=02:00:63:1d:d0:cb normalboot
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] Memory: 104552K/131072K available (5120K kernel code, 257K rwdata, 1820K rodata, 1024K init, 139K bss, 18328K reserved, 8192K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] GIC: Using split EOI/Deactivate mode
+[    0.000000] random: get_random_bytes called from start_kernel+0x248/0x438 with crng_init=0
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000006] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000018] Switching to timer-based delay loop, resolution 41ns
+[    0.000345] clocksource: timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.001066] Console: colour dummy device 80x30
+[    0.001114] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.001129] pid_max: default: 32768 minimum: 301
+[    0.001841] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.001857] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.004766] CPU: Testing write buffer coherency: ok
+[    0.005946] /cpus/cpu@0 missing clock-frequency property
+[    0.005973] /cpus/cpu@1 missing clock-frequency property
+[    0.005985] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.007645] Setting up static identity map for 0x40100000 - 0x40100060
+[    0.007950] rcu: Hierarchical SRCU implementation.
+[    0.009074] smp: Bringing up secondary CPUs ...
+[    0.010747] CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+[    0.010905] smp: Brought up 1 node, 2 CPUs
+[    0.010921] SMP: Total of 2 processors activated (96.00 BogoMIPS).
+[    0.010928] CPU: All CPU(s) started in HYP mode.
+[    0.010934] CPU: Virtualization extensions available.
+[    0.013147] devtmpfs: initialized
+[    0.138497] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.140670] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.140700] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.141327] pinctrl core: initialized pinctrl subsystem
+[    0.148274] NET: Registered protocol family 16
+[    0.150708] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.271585] rtc_ccu: sunxi ccu init OK
+[    0.284135] ccu: sunxi ccu init OK
+[    0.285850] r_ccu: sunxi ccu init OK
+[    0.483771] iommu: Default domain type: Translated 
+[    0.484453] sunxi iommu: irq = 24
+[    0.493388] SCSI subsystem initialized
+[    0.495367] usbcore: registered new interface driver usbfs
+[    0.495850] usbcore: registered new interface driver hub
+[    0.496645] usbcore: registered new device driver usb
+[    0.510916] clocksource: Switched to clocksource arch_sys_counter
+[    0.580620] sun8iw20-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+[    0.660859] thermal_sys: Registered thermal governor 'step_wise'
+[    0.664133] NET: Registered protocol family 2
+[    0.667122] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes, linear)
+[    0.667202] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.667252] TCP bind hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.667275] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.667680] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.667742] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.668427] NET: Registered protocol family 1
+[    0.670494] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pc not found, using dummy regulator
+[    0.672830] spi spi0: spi0 supply spi not found, using dummy regulator
+[    0.674005] sunxi_spi_resource_get()2151 - [spi0] SPI MASTER MODE
+[    0.674297] sunxi_spi_resource_get()2189 - Failed to get sample mode
+[    0.674309] sunxi_spi_resource_get()2194 - Failed to get sample delay
+[    0.674319] sunxi_spi_resource_get()2197 - sample_mode:-1431633921 sample_delay:-1431633921
+[    0.674398] sunxi_spi_clk_init()2240 - [spi0] mclk 100000000
+[    0.677854] sunxi_spi_probe()2652 - [spi0]: driver probe succeed, base c881d000, irq 43
+[    0.685398] workingset: timestamp_bits=30 max_order=15 bucket_order=0
+[    0.788782] NET: Registered protocol family 38
+[    0.789144] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.789156] io scheduler mq-deadline registered
+[    0.789165] io scheduler kyber registered
+[    0.789630] atomic64_test: passed
+[    0.797994] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pd not found, using dummy regulator
+[    0.807810] sunxi_sid_init()551 - insmod ok
+[    0.811342] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pg not found, using dummy regulator
+[    0.812058] uart uart1: get regulator failed
+[    0.812082] uart uart1: uart1 supply uart not found, using dummy regulator
+[    0.813593] uart1: ttyS1 at MMIO 0x2500400 (irq = 34, base_baud = 1500000) is a SUNXI
+[    0.816529] uart uart2: get regulator failed
+[    0.816562] uart uart2: uart2 supply uart not found, using dummy regulator
+[    0.818075] uart2: ttyS2 at MMIO 0x2500800 (irq = 35, base_baud = 1500000) is a SUNXI
+[    0.820760] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pb not found, using dummy regulator
+[    0.822239] uart uart3: get regulator failed
+[    0.822267] uart uart3: uart3 supply uart not found, using dummy regulator
+[    0.823807] uart3: ttyS3 at MMIO 0x2500c00 (irq = 36, base_baud = 1500000) is a SUNXI
+[    0.823839] sw_console_setup()1783 - console setup baud 115200 parity n bits 8, flow n
+[    1.603115] printk: console [ttyS3] enabled
+[    1.611004] uart uart4: get regulator failed
+[    1.615820] uart uart4: uart4 supply uart not found, using dummy regulator
+[    1.625117] uart4: ttyS4 at MMIO 0x2501000 (irq = 37, base_baud = 1500000) is a SUNXI
+[    1.637075] uart uart5: get regulator failed
+[    1.641937] uart uart5: uart5 supply uart not found, using dummy regulator
+[    1.651249] uart5: ttyS5 at MMIO 0x2501400 (irq = 38, base_baud = 1500000) is a SUNXI
+[    1.664382] misc dump reg init
+[    1.676489] spi-nand spi0.0: Macronix SPI NAND was found.
+[    1.682594] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.693116] 2 fixed-partitions partitions found on MTD device spi0.0
+[    1.700248] Creating 2 MTD partitions on "spi0.0":
+[    1.707963] 0x000000000000-0x000000100000 : "boot"
+[    1.720175] 0x000000100000-0x000008000000 : "ubi"
+[    1.733476] random: fast init done
+[    2.214005] libphy: Fixed MDIO Bus: probed
+[    2.221675] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pe not found, using dummy regulator
+[    2.233400] sunxi gmac driver's version: 1.0.0
+[    2.239336] gmac-power0: NULL
+[    2.242744] gmac-power1: NULL
+[    2.246070] gmac-power2: NULL
+[    2.254144] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    2.261678] sunxi-ehci: EHCI SUNXI driver
+[    2.266878] get ehci1-controller wakeup-source is fail.
+[    2.273141] sunxi ehci1-controller don't init wakeup source
+[    2.279402] [sunxi-ehci1]: probe, pdev->name: 4200000.ehci1-controller, sunxi_ehci: 0xc095b618, 0x:c8825000, irq_no:32
+[    2.291522] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply drvvbus not found, using dummy regulator
+[    2.305015] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply hci not found, using dummy regulator
+[    2.317634] sunxi-ehci 4200000.ehci1-controller: EHCI Host Controller
+[    2.325056] sunxi-ehci 4200000.ehci1-controller: new USB bus registered, assigned bus number 1
+[    2.335752] sunxi-ehci 4200000.ehci1-controller: irq 50, io mem 0x04200000
+[    2.370931] sunxi-ehci 4200000.ehci1-controller: USB 2.0 started, EHCI 1.00
+[    2.384246] hub 1-0:1.0: USB hub found
+[    2.388732] hub 1-0:1.0: 1 port detected
+[    2.396791] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    2.403848] sunxi-ohci: OHCI SUNXI driver
+[    2.409024] get ohci1-controller wakeup-source is fail.
+[    2.415384] sunxi ohci1-controller don't init wakeup source
+[    2.421665] [sunxi-ohci1]: probe, pdev->name: 4200400.ohci1-controller, sunxi_ohci: 0xc095c2e8
+[    2.431443] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply drvvbus not found, using dummy regulator
+[    2.444898] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply hci not found, using dummy regulator
+[    2.457536] sunxi-ohci 4200400.ohci1-controller: OHCI Host Controller
+[    2.464937] sunxi-ohci 4200400.ohci1-controller: new USB bus registered, assigned bus number 2
+[    2.475452] sunxi-ohci 4200400.ohci1-controller: irq 51, io mem 0x04200400
+[    2.560224] hub 2-0:1.0: USB hub found
+[    2.564771] hub 2-0:1.0: 1 port detected
+[    2.573586] usbcore: registered new interface driver uas
+[    2.580066] usbcore: registered new interface driver usb-storage
+[    2.587118] usbcore: registered new interface driver ums-alauda
+[    2.594049] usbcore: registered new interface driver ums-cypress
+[    2.601113] usbcore: registered new interface driver ums-datafab
+[    2.608142] usbcore: registered new interface driver ums_eneub6250
+[    2.615476] usbcore: registered new interface driver ums-freecom
+[    2.622505] usbcore: registered new interface driver ums-isd200
+[    2.629423] usbcore: registered new interface driver ums-jumpshot
+[    2.636549] usbcore: registered new interface driver ums-karma
+[    2.643379] usbcore: registered new interface driver ums-onetouch
+[    2.650639] usbcore: registered new interface driver ums-realtek
+[    2.657679] usbcore: registered new interface driver ums-sddr09
+[    2.664623] usbcore: registered new interface driver ums-sddr55
+[    2.671817] usbcore: registered new interface driver ums-usbat
+[    2.685553] sunxi-rtc 7090000.rtc: registered as rtc0
+[    2.691387] sunxi-rtc 7090000.rtc: setting system clock to 2024-01-18T18:52:26 UTC (1705603946)
+[    2.701273] sunxi-rtc 7090000.rtc: sunxi rtc probed
+[    2.707393] i2c /dev entries driver
+[    2.715045] sunxi-wdt 20500a0.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    2.731287] sunxi-mmc 4020000.sdmmc: SD/MMC/SDIO Host Controller Driver(v4.21 2021-05-24 16:10)
+[    2.741454] sunxi-mmc 4020000.sdmmc: ***ctl-spec-caps*** 8
+[    2.747672] sunxi-mmc 4020000.sdmmc: No vmmc regulator found
+[    2.754055] sunxi-mmc 4020000.sdmmc: No vqmmc regulator found
+[    2.760505] sunxi-mmc 4020000.sdmmc: No vdmmc regulator found
+[    2.766963] sunxi-mmc 4020000.sdmmc: No vd33sw regulator found
+[    2.773520] sunxi-mmc 4020000.sdmmc: No vd18sw regulator found
+[    2.780066] sunxi-mmc 4020000.sdmmc: No vq33sw regulator found
+[    2.786619] sunxi-mmc 4020000.sdmmc: No vq18sw regulator found
+[    2.794876] sunxi-mmc 4020000.sdmmc: Got CD GPIO
+[    2.800591] sunxi-mmc 4020000.sdmmc: set cd-gpios as 24M fail
+[    2.808092] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    2.819293] sunxi-mmc 4020000.sdmmc: no vqmmc,Check if there is regulator
+[    2.839459] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    2.864513] sunxi-mmc 4020000.sdmmc: detmode:gpio irq
+[    2.904150] usbcore: registered new interface driver usbhid
+[    2.910410] usbhid: USB HID core driver
+[    2.915120] exFAT: Version 1.3.0
+[    2.929927] NET: Registered protocol family 10
+[    2.945907] Segment Routing with IPv6
+[    2.950297] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.966793] NET: Registered protocol family 17
+[    2.971922] NET: Registered protocol family 15
+[    2.977095] Registering SWP/SWPB emulation handler
+[    3.071020] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[    3.110800] vrm1-vbus: supplied by atx-vbus
+[    3.118717] vrm2-vbus: supplied by atx-vbus
+[    3.126495] vrm3-vbus: supplied by atx-vbus
+[    3.134390] vrm4-vbus: supplied by atx-vbus
+[    3.142032] usb-port-vbus GPIO handle specifies active low - ignored
+[    3.151968] otg-vbus GPIO handle specifies active low - ignored
+[    3.168867] at24 0-0050: 256 byte 24c02 EEPROM, writable, 16 bytes/write
+[    3.177601] i2c-gpio i2c@2: using lines 141 (SDA) and 140 (SCL)
+[    3.195537] get ehci0-controller wakeup-source is fail.
+[    3.201795] sunxi ehci0-controller don't init wakeup source
+[    3.208059] [sunxi-ehci0]: probe, pdev->name: 4101000.ehci0-controller, sunxi_ehci: 0xc095b388, 0x:c8a04000, irq_no:30
+[    3.220100] [sunxi-ehci0]: Not init ehci0
+[    3.225412] get ohci0-controller wakeup-source is fail.
+[    3.231696] sunxi ohci0-controller don't init wakeup source
+[    3.237955] [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xc095bb38
+[    3.247635] [sunxi-ohci0]: Not init ohci0
+[    3.254881] ubi0: attaching mtd1
+[    3.547486] random: crng init done
+[    4.612511] ubi0: scanning is finished
+[    4.671626] ubi0: attached mtd1 (name "ubi", size 127 MiB)
+[    4.677791] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    4.685534] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    4.693183] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    4.701044] ubi0: good PEBs: 1016, bad PEBs: 0, corrupted PEBs: 0
+[    4.707879] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[    4.716008] ubi0: max/mean erase counter: 3/1, WL threshold: 4096, image sequence number: 0
+[    4.725393] ubi0: available PEBs: 429, total reserved PEBs: 587, PEBs reserved for bad PEB handling: 40
+[    4.735960] ubi0: background thread "ubi_bgt0d" started, PID 956
+[    4.749358] block ubiblock0_1: created from ubi0:1(rootfs)
+[    4.756732] get det_vbus is fail, -84
+[    4.760846] get id is fail, -84
+[    4.769367] input: keys as /devices/platform/keys/input/input0
+[    4.792275] erofs: (device ubiblock0_1): mounted with opts: (null), root inode @ nid 36.
+[    4.801810] VFS: Mounted root (erofs filesystem) readonly on device 254:0.
+[    4.811736] devtmpfs: mounted
+[    4.816465] Freeing unused kernel memory: 1024K
+[    4.841318] Run /sbin/preinit as init process
+PREINIT: Starting
+[    5.951700] UBIFS (ubi0:2): Mounting in unauthenticated mode
+[    5.958560] UBIFS (ubi0:2): background thread "ubifs_bgt0_2" started, PID 988
+[    6.049984] UBIFS (ubi0:2): recovery needed
+[    6.295711] UBIFS (ubi0:2): recovery completed
+[    6.301456] UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "overlay"
+[    6.309867] UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    6.321027] UBIFS (ubi0:2): FS size: 27934720 bytes (26 MiB, 220 LEBs), journal size 3936256 bytes (3 MiB, 31 LEBs)
+[    6.332766] UBIFS (ubi0:2): reserved for root: 0 bytes (0 KiB)
+[    6.339405] UBIFS (ubi0:2): media format: w4/r0 (latest is w5/r0), UUID 76C4B961-9FC7-4D2D-9560-F50C27D1280F, small LPT model
+PREINIT: Pivoting root
+PREINIT: Beginning init
+INIT: version  booting
+INIT: No inittab.d directory found
+mount: mounting proc on /proc failed: Device orINIT: Entering runlevel: 3
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting mdev... OK
+Seeding 2048 bits and crediting
+Saving 2048 bits of creditable seed for next boot
+Starting network: [   10.384733] libphy: 4500000.eth: probed
+[   10.389703] sunxi-gmac 4500000.eth eth0: eth0: Type(7) PHY ID 001cc816 at 0 IRQ poll (4500000.eth-0:00)
+udhcpc: started, v1.36.1
+udhcpc: broadcasting discover
+[   13.611127] sunxi-gmac 4500000.eth eth0: Link is Up - 100Mbps/Full - flow control off
+[   13.619951] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+udhcpc: no lease, forking to background
+OK
+Starting chrony: OK
+Starting sshd: OK
+Starting collectd: OK
+Starting bmcd...
+ _____ _   _ ____  ___ _   _  ____ 
+|_   _| | | |  _ \|_ _| \ | |/ ___|
+  | | | | | | |_) || ||  \| | |  _ 
+  | | | |_| |  _ < | || |\  | |_| |
+  |_|  \___/|_| \_\___|_| \_|\____|
+
+Welcome to Turing Pi
+turingpi login: 2024-01-18T18:52:50.307Z INFO  [bmcd] Turing Pi 2 BMC Daemon v2.0.5
+2024-01-18T18:52:50.580Z INFO  [bmcd::persistency::binary_persistency] new storage
+
+Welcome to Turing Pi
+turingpi login: root
+Password: 
+# ip l
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether 02:00:63:1d:d0:cb brd ff:ff:ff:ff:ff:ff
+3: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+4: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop qlen 1000
+    link/tunnel6 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00 brd 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast qlen 1000
+    link/ether 02:00:63:1d:d0:cb brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.67/24 brd 192.168.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::63ff:fe1d:d0cb/64 scope link 
+       valid_lft forever preferred_lft forever
+3: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+4: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop qlen 1000
+    link/tunnel6 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00 brd 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+# cat /pr# cat /proc/cp# cat /proc/cpui# cat /proc/cpuinfo 
+processor	: 0
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+processor	: 1
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+Hardware	: Generic DT based system
+Revision	: 0000
+Serial		: 93406000631dd0cb
+# cat /vsa# cat /var/log# cat /var/log/mes# cat /var/log/messages 
+Jan 18 18:52:31 turingpi syslog.info syslogd started: BusyBox v1.36.1
+Jan 18 18:52:31 turingpi kern.notice kernel: klogd started: BusyBox v1.36.1 (2023-11-28 13:38:03 UTC)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.010928] CPU: All CPU(s) started in HYP mode.
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.010934] CPU: Virtualization extensions available.
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.013147] devtmpfs: initialized
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.138497] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.140670] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.140700] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.141327] pinctrl core: initialized pinctrl subsystem
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.148274] NET: Registered protocol family 16
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.150708] DMA: preallocated 256 KiB pool for atomic coherent allocations
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.271585] rtc_ccu: sunxi ccu init OK
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.284135] ccu: sunxi ccu init OK
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.285850] r_ccu: sunxi ccu init OK
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.483771] iommu: Default domain type: Translated 
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.484453] sunxi iommu: irq = 24
+Jan 18 18:52:31 turingpi kern.notice kernel: [    0.493388] SCSI subsystem initialized
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.495367] usbcore: registered new interface driver usbfs
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.495850] usbcore: registered new interface driver hub
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.496645] usbcore: registered new device driver usb
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.510916] clocksource: Switched to clocksource arch_sys_counter
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.580620] sun8iw20-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.660859] thermal_sys: Registered thermal governor 'step_wise'
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.664133] NET: Registered protocol family 2
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.667122] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes, linear)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.667202] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.667252] TCP bind hash table entries: 1024 (order: 1, 8192 bytes, linear)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.667275] TCP: Hash tables configured (established 1024 bind 1024)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.667680] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.667742] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.668427] NET: Registered protocol family 1
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.670494] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pc not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.672830] spi spi0: spi0 supply spi not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.674005] sunxi_spi_resource_get()2151 - [spi0] SPI MASTER MODE
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.674297] sunxi_spi_resource_get()2189 - Failed to get sample mode
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.674309] sunxi_spi_resource_get()2194 - Failed to get sample delay
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.674319] sunxi_spi_resource_get()2197 - sample_mode:-1431633921 sample_delay:-1431633921
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.674398] sunxi_spi_clk_init()2240 - [spi0] mclk 100000000
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.677854] sunxi_spi_probe()2652 - [spi0]: driver probe succeed, base c881d000, irq 43
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.685398] workingset: timestamp_bits=30 max_order=15 bucket_order=0
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.788782] NET: Registered protocol family 38
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.789144] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.789156] io scheduler mq-deadline registered
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.789165] io scheduler kyber registered
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.789630] atomic64_test: passed
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.797994] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pd not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.807810] sunxi_sid_init()551 - insmod ok
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.811342] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pg not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.err kernel: [    0.812058] uart uart1: get regulator failed
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.812082] uart uart1: uart1 supply uart not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.813593] uart1: ttyS1 at MMIO 0x2500400 (irq = 34, base_baud = 1500000) is a SUNXI
+Jan 18 18:52:31 turingpi kern.err kernel: [    0.816529] uart uart2: get regulator failed
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.816562] uart uart2: uart2 supply uart not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.818075] uart2: ttyS2 at MMIO 0x2500800 (irq = 35, base_baud = 1500000) is a SUNXI
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.820760] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pb not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.err kernel: [    0.822239] uart uart3: get regulator failed
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.822267] uart uart3: uart3 supply uart not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    0.823807] uart3: ttyS3 at MMIO 0x2500c00 (irq = 36, base_baud = 1500000) is a SUNXI
+Jan 18 18:52:31 turingpi kern.warn kernel: [    0.823839] sw_console_setup()1783 - console setup baud 115200 parity n bits 8, flow n
+Jan 18 18:52:31 turingpi kern.info kernel: [    1.603115] printk: console [ttyS3] enabled
+Jan 18 18:52:31 turingpi kern.err kernel: [    1.611004] uart uart4: get regulator failed
+Jan 18 18:52:31 turingpi kern.warn kernel: [    1.615820] uart uart4: uart4 supply uart not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    1.625117] uart4: ttyS4 at MMIO 0x2501000 (irq = 37, base_baud = 1500000) is a SUNXI
+Jan 18 18:52:31 turingpi kern.err kernel: [    1.637075] uart uart5: get regulator failed
+Jan 18 18:52:31 turingpi kern.warn kernel: [    1.641937] uart uart5: uart5 supply uart not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    1.651249] uart5: ttyS5 at MMIO 0x2501400 (irq = 38, base_baud = 1500000) is a SUNXI
+Jan 18 18:52:31 turingpi kern.info kernel: [    1.664382] misc dump reg init
+Jan 18 18:52:31 turingpi kern.info kernel: [    1.676489] spi-nand spi0.0: Macronix SPI NAND was found.
+Jan 18 18:52:31 turingpi kern.info kernel: [    1.682594] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+Jan 18 18:52:31 turingpi kern.notice kernel: [    1.693116] 2 fixed-partitions partitions found on MTD device spi0.0
+Jan 18 18:52:31 turingpi kern.notice kernel: [    1.700248] Creating 2 MTD partitions on "spi0.0":
+Jan 18 18:52:31 turingpi kern.notice kernel: [    1.707963] 0x000000000000-0x000000100000 : "boot"
+Jan 18 18:52:31 turingpi kern.notice kernel: [    1.720175] 0x000000100000-0x000008000000 : "ubi"
+Jan 18 18:52:31 turingpi kern.notice kernel: [    1.733476] random: fast init done
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.214005] libphy: Fixed MDIO Bus: probed
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.221675] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pe not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.233400] sunxi gmac driver's version: 1.0.0
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.239336] gmac-power0: NULL
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.242744] gmac-power1: NULL
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.246070] gmac-power2: NULL
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.254144] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.261678] sunxi-ehci: EHCI SUNXI driver
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.266878] get ehci1-controller wakeup-source is fail.
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.273141] sunxi ehci1-controller don't init wakeup source
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.279402] [sunxi-ehci1]: probe, pdev->name: 4200000.ehci1-controller, sunxi_ehci: 0xc095b618, 0x:c8825000, irq_no:32
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.291522] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply drvvbus not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.305015] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply hci not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.317634] sunxi-ehci 4200000.ehci1-controller: EHCI Host Controller
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.325056] sunxi-ehci 4200000.ehci1-controller: new USB bus registered, assigned bus number 1
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.335752] sunxi-ehci 4200000.ehci1-controller: irq 50, io mem 0x04200000
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.370931] sunxi-ehci 4200000.ehci1-controller: USB 2.0 started, EHCI 1.00
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.384246] hub 1-0:1.0: USB hub found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.388732] hub 1-0:1.0: 1 port detected
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.396791] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.403848] sunxi-ohci: OHCI SUNXI driver
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.409024] get ohci1-controller wakeup-source is fail.
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.415384] sunxi ohci1-controller don't init wakeup source
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.421665] [sunxi-ohci1]: probe, pdev->name: 4200400.ohci1-controller, sunxi_ohci: 0xc095c2e8
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.431443] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply drvvbus not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.warn kernel: [    2.444898] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply hci not found, using dummy regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.457536] sunxi-ohci 4200400.ohci1-controller: OHCI Host Controller
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.464937] sunxi-ohci 4200400.ohci1-controller: new USB bus registered, assigned bus number 2
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.475452] sunxi-ohci 4200400.ohci1-controller: irq 51, io mem 0x04200400
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.560224] hub 2-0:1.0: USB hub found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.564771] hub 2-0:1.0: 1 port detected
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.573586] usbcore: registered new interface driver uas
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.580066] usbcore: registered new interface driver usb-storage
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.587118] usbcore: registered new interface driver ums-alauda
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.594049] usbcore: registered new interface driver ums-cypress
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.601113] usbcore: registered new interface driver ums-datafab
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.608142] usbcore: registered new interface driver ums_eneub6250
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.615476] usbcore: registered new interface driver ums-freecom
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.622505] usbcore: registered new interface driver ums-isd200
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.629423] usbcore: registered new interface driver ums-jumpshot
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.636549] usbcore: registered new interface driver ums-karma
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.643379] usbcore: registered new interface driver ums-onetouch
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.650639] usbcore: registered new interface driver ums-realtek
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.657679] usbcore: registered new interface driver ums-sddr09
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.664623] usbcore: registered new interface driver ums-sddr55
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.671817] usbcore: registered new interface driver ums-usbat
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.685553] sunxi-rtc 7090000.rtc: registered as rtc0
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.691387] sunxi-rtc 7090000.rtc: setting system clock to 2024-01-18T18:52:26 UTC (1705603946)
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.701273] sunxi-rtc 7090000.rtc: sunxi rtc probed
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.707393] i2c /dev entries driver
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.715045] sunxi-wdt 20500a0.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.731287] sunxi-mmc 4020000.sdmmc: SD/MMC/SDIO Host Controller Driver(v4.21 2021-05-24 16:10)
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.741454] sunxi-mmc 4020000.sdmmc: ***ctl-spec-caps*** 8
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.747672] sunxi-mmc 4020000.sdmmc: No vmmc regulator found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.754055] sunxi-mmc 4020000.sdmmc: No vqmmc regulator found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.760505] sunxi-mmc 4020000.sdmmc: No vdmmc regulator found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.766963] sunxi-mmc 4020000.sdmmc: No vd33sw regulator found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.773520] sunxi-mmc 4020000.sdmmc: No vd18sw regulator found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.780066] sunxi-mmc 4020000.sdmmc: No vq33sw regulator found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.786619] sunxi-mmc 4020000.sdmmc: No vq18sw regulator found
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.794876] sunxi-mmc 4020000.sdmmc: Got CD GPIO
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.800591] sunxi-mmc 4020000.sdmmc: set cd-gpios as 24M fail
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.808092] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.819293] sunxi-mmc 4020000.sdmmc: no vqmmc,Check if there is regulator
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.839459] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.864513] sunxi-mmc 4020000.sdmmc: detmode:gpio irq
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.904150] usbcore: registered new interface driver usbhid
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.910410] usbhid: USB HID core driver
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.915120] exFAT: Version 1.3.0
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.929927] NET: Registered protocol family 10
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.945907] Segment Routing with IPv6
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.950297] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.966793] NET: Registered protocol family 17
+Jan 18 18:52:31 turingpi kern.info kernel: [    2.971922] NET: Registered protocol family 15
+Jan 18 18:52:31 turingpi kern.notice kernel: [    2.977095] Registering SWP/SWPB emulation handler
+Jan 18 18:52:31 turingpi kern.info kernel: [    3.071020] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+Jan 18 18:52:31 turingpi kern.info kernel: [    3.110800] vrm1-vbus: supplied by atx-vbus
+Jan 18 18:52:31 turingpi kern.info kernel: [    3.118717] vrm2-vbus: supplied by atx-vbus
+Jan 18 18:52:31 turingpi kern.info kernel: [    3.126495] vrm3-vbus: supplied by atx-vbus
+Jan 18 18:52:31 turingpi kern.info kernel: [    3.134390] vrm4-vbus: supplied by atx-vbus
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.142032] usb-port-vbus GPIO handle specifies active low - ignored
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.151968] otg-vbus GPIO handle specifies active low - ignored
+Jan 18 18:52:31 turingpi kern.info kernel: [    3.168867] at24 0-0050: 256 byte 24c02 EEPROM, writable, 16 bytes/write
+Jan 18 18:52:31 turingpi kern.info kernel: [    3.177601] i2c-gpio i2c@2: using lines 141 (SDA) and 140 (SCL)
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.195537] get ehci0-controller wakeup-source is fail.
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.201795] sunxi ehci0-controller don't init wakeup source
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.208059] [sunxi-ehci0]: probe, pdev->name: 4101000.ehci0-controller, sunxi_ehci: 0xc095b388, 0x:c8a04000, irq_no:30
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.220100] [sunxi-ehci0]: Not init ehci0
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.225412] get ohci0-controller wakeup-source is fail.
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.231696] sunxi ohci0-controller don't init wakeup source
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.237955] [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xc095bb38
+Jan 18 18:52:31 turingpi kern.warn kernel: [    3.247635] [sunxi-ohci0]: Not init ohci0
+Jan 18 18:52:31 turingpi kern.notice kernel: [    3.254881] ubi0: attaching mtd1
+Jan 18 18:52:31 turingpi kern.notice kernel: [    3.547486] random: crng init done
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.612511] ubi0: scanning is finished
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.671626] ubi0: attached mtd1 (name "ubi", size 127 MiB)
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.677791] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.685534] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.693183] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.701044] ubi0: good PEBs: 1016, bad PEBs: 0, corrupted PEBs: 0
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.707879] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.716008] ubi0: max/mean erase counter: 3/1, WL threshold: 4096, image sequence number: 0
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.725393] ubi0: available PEBs: 429, total reserved PEBs: 587, PEBs reserved for bad PEB handling: 40
+Jan 18 18:52:31 turingpi kern.notice kernel: [    4.735960] ubi0: background thread "ubi_bgt0d" started, PID 956
+Jan 18 18:52:31 turingpi kern.info kernel: [    4.749358] block ubiblock0_1: created from ubi0:1(rootfs)
+Jan 18 18:52:31 turingpi kern.warn kernel: [    4.756732] get det_vbus is fail, -84
+Jan 18 18:52:31 turingpi kern.warn kernel: [    4.760846] get id is fail, -84
+Jan 18 18:52:31 turingpi kern.info kernel: [    4.769367] input: keys as /devices/platform/keys/input/input0
+Jan 18 18:52:31 turingpi kern.info kernel: [    4.792275] erofs: (device ubiblock0_1): mounted with opts: (null), root inode @ nid 36.
+Jan 18 18:52:31 turingpi kern.info kernel: [    4.801810] VFS: Mounted root (erofs filesystem) readonly on device 254:0.
+Jan 18 18:52:31 turingpi kern.info kernel: [    4.811736] devtmpfs: mounted
+Jan 18 18:52:31 turingpi kern.info kernel: [    4.816465] Freeing unused kernel memory: 1024K
+Jan 18 18:52:31 turingpi kern.info kernel: [    4.841318] Run /sbin/preinit as init process
+Jan 18 18:52:31 turingpi kern.notice kernel: [    5.951700] UBIFS (ubi0:2): Mounting in unauthenticated mode
+Jan 18 18:52:31 turingpi kern.notice kernel: [    5.958560] UBIFS (ubi0:2): background thread "ubifs_bgt0_2" started, PID 988
+Jan 18 18:52:31 turingpi kern.notice kernel: [    6.049984] UBIFS (ubi0:2): recovery needed
+Jan 18 18:52:31 turingpi kern.notice kernel: [    6.295711] UBIFS (ubi0:2): recovery completed
+Jan 18 18:52:31 turingpi kern.notice kernel: [    6.301456] UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "overlay"
+Jan 18 18:52:31 turingpi kern.notice kernel: [    6.309867] UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+Jan 18 18:52:31 turingpi kern.notice kernel: [    6.321027] UBIFS (ubi0:2): FS size: 27934720 bytes (26 MiB, 220 LEBs), journal size 3936256 bytes (3 MiB, 31 LEBs)
+Jan 18 18:52:31 turingpi kern.notice kernel: [    6.332766] UBIFS (ubi0:2): reserved for root: 0 bytes (0 KiB)
+Jan 18 18:52:31 turingpi kern.notice kernel: [    6.339405] UBIFS (ubi0:2): media format: w4/r0 (latest is w5/r0), UUID 76C4B961-9FC7-4D2D-9560-F50C27D1280F, small LPT model
+Jan 18 18:52:34 turingpi kern.info kernel: [   10.384733] libphy: 4500000.eth: probed
+Jan 18 18:52:34 turingpi kern.info kernel: [   10.389703] sunxi-gmac 4500000.eth eth0: eth0: Type(7) PHY ID 001cc816 at 0 IRQ poll (4500000.eth-0:00)
+Jan 18 18:52:37 turingpi kern.info kernel: [   13.611127] sunxi-gmac 4500000.eth eth0: Link is Up - 100Mbps/Full - flow control off
+Jan 18 18:52:37 turingpi kern.info kernel: [   13.619951] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+Jan 18 18:52:37 turingpi daemon.info avahi-autoipd(eth0)[1105]: Found user 'avahi' (UID 100) and group 'avahi' (GID 101).
+Jan 18 18:52:37 turingpi daemon.info avahi-autoipd(eth0)[1105]: Successfully dropped root privileges.
+Jan 18 18:52:37 turingpi daemon.info avahi-autoipd(eth0)[1105]: Starting with address 169.254.11.114
+Jan 18 18:52:42 turingpi daemon.info avahi-autoipd(eth0)[1105]: Callout BIND, address 169.254.11.114 on interface eth0
+Jan 18 18:52:46 turingpi daemon.info avahi-autoipd(eth0)[1105]: Successfully claimed IP address 169.254.11.114
+Jan 18 18:52:46 turingpi daemon.info chronyd[1118]: chronyd version 4.3 starting (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP -SCFILTER -SIGND +ASYNCDNS -NTS -SECHASH +IPV6 -DEBUG)
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Found user 'avahi' (UID 100) and group 'avahi' (GID 101).
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Successfully dropped root privileges.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: avahi-daemon 0.8 starting up.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Successfully called chroot().
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Successfully dropped remaining capabilities.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: No service file found in /etc/avahi/services.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Joining mDNS multicast group on interface eth0.IPv6 with address fe80::63ff:fe1d:d0cb.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: New relevant interface eth0.IPv6 for mDNS.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Joining mDNS multicast group on interface eth0.IPv4 with address 169.254.11.114.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: New relevant interface eth0.IPv4 for mDNS.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Joining mDNS multicast group on interface lo.IPv6 with address ::1.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: New relevant interface lo.IPv6 for mDNS.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Joining mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: New relevant interface lo.IPv4 for mDNS.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Network interface enumeration completed.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Registering new address record for fe80::63ff:fe1d:d0cb on eth0.*.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Registering new address record for 169.254.11.114 on eth0.IPv4.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Registering new address record for ::1 on lo.*.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Registering new address record for 127.0.0.1 on lo.IPv4.
+Jan 18 18:52:47 turingpi daemon.info avahi-daemon[1124]: Server startup complete. Host name is turingpi.local. Local service cookie is 1402721964.
+Jan 18 18:52:48 turingpi auth.info sshd[1129]: Server listening on 0.0.0.0 port 22.
+Jan 18 18:52:48 turingpi auth.info sshd[1129]: Server listening on :: port 22.
+Jan 18 18:52:48 turingpi daemon.info collectd[1132]: plugin_load: plugin "syslog" successfully loaded.
+Jan 18 18:52:48 turingpi daemon.info collectd[1133]: Initialization complete, entering read-loop.
+Jan 18 18:52:50 turingpi daemon.info avahi-autoipd(eth0)[1105]: Got SIGTERM, quitting.
+Jan 18 18:52:50 turingpi daemon.info avahi-autoipd(eth0)[1105]: Callout STOP, address 169.254.11.114 on interface eth0
+Jan 18 18:52:50 turingpi daemon.info avahi-daemon[1124]: Withdrawing address record for 169.254.11.114 on eth0.
+Jan 18 18:52:50 turingpi daemon.info avahi-daemon[1124]: Leaving mDNS multicast group on interface eth0.IPv4 with address 169.254.11.114.
+Jan 18 18:52:50 turingpi daemon.info avahi-daemon[1124]: Interface eth0.IPv4 no longer relevant for mDNS.
+Jan 18 18:52:50 turingpi daemon.info avahi-daemon[1124]: Joining mDNS multicast group on interface eth0.IPv4 with address 192.168.0.67.
+Jan 18 18:52:50 turingpi daemon.info avahi-daemon[1124]: New relevant interface eth0.IPv4 for mDNS.
+Jan 18 18:52:50 turingpi daemon.info avahi-daemon[1124]: Registering new address record for 192.168.0.67 on eth0.IPv4.
+Jan 18 18:52:58 turingpi kern.info kernel: [   35.050975] atx-vbus: disabling
+Jan 18 18:52:58 turingpi kern.info kernel: [   35.050988] vrm1-vbus: disabling
+Jan 18 18:52:58 turingpi kern.info kernel: [   35.050995] vrm2-vbus: disabling
+Jan 18 18:52:58 turingpi kern.info kernel: [   35.051001] vrm3-vbus: disabling
+Jan 18 18:52:58 turingpi kern.info kernel: [   35.051007] vrm4-vbus: disabling
+Jan 18 18:52:58 turingpi kern.info kernel: [   35.051015] usb-otg: disabling
+Jan 18 18:53:21 turingpi daemon.info chronyd[1118]: Selected source 5.9.193.27 (pool.ntp.org)
+Jan 18 18:53:21 turingpi daemon.warn chronyd[1118]: System clock wrong by 116.106961 seconds
+Jan 18 18:55:17 turingpi daemon.warn chronyd[1118]: System clock was stepped by 116.106961 seconds
+Jan 18 18:55:24 turingpi daemon.warn collectd[1133]: Not sleeping because the next interval is 106.107 seconds in the past!
+Jan 18 18:55:38 turingpi auth.info login[1145]: root login on 'ttyS3'
+Jan 18 18:56:27 turingpi auth.info sshd[1175]: Accepted password for root from 192.168.0.133 port 45070 ssh2
+Jan 18 18:57:36 turingpi daemon.info chronyd[1118]: Source 128.140.51.71 replaced with 131.188.3.220 (pool.ntp.org)
+# dmes# dmesg 
+[    0.271585] rtc_ccu: sunxi ccu init OK
+[    0.284135] ccu: sunxi ccu init OK
+[    0.285850] r_ccu: sunxi ccu init OK
+[    0.483771] iommu: Default domain type: Translated 
+[    0.484453] sunxi iommu: irq = 24
+[    0.493388] SCSI subsystem initialized
+[    0.495367] usbcore: registered new interface driver usbfs
+[    0.495850] usbcore: registered new interface driver hub
+[    0.496645] usbcore: registered new device driver usb
+[    0.510916] clocksource: Switched to clocksource arch_sys_counter
+[    0.580620] sun8iw20-pinctrl 2000000.pinctrl: initialized sunXi PIO driver
+[    0.660859] thermal_sys: Registered thermal governor 'step_wise'
+[    0.664133] NET: Registered protocol family 2
+[    0.667122] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes, linear)
+[    0.667202] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.667252] TCP bind hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.667275] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.667680] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.667742] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.668427] NET: Registered protocol family 1
+[    0.670494] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pc not found, using dummy regulator
+[    0.672830] spi spi0: spi0 supply spi not found, using dummy regulator
+[    0.674005] sunxi_spi_resource_get()2151 - [spi0] SPI MASTER MODE
+[    0.674297] sunxi_spi_resource_get()2189 - Failed to get sample mode
+[    0.674309] sunxi_spi_resource_get()2194 - Failed to get sample delay
+[    0.674319] sunxi_spi_resource_get()2197 - sample_mode:-1431633921 sample_delay:-1431633921
+[    0.674398] sunxi_spi_clk_init()2240 - [spi0] mclk 100000000
+[    0.677854] sunxi_spi_probe()2652 - [spi0]: driver probe succeed, base c881d000, irq 43
+[    0.685398] workingset: timestamp_bits=30 max_order=15 bucket_order=0
+[    0.788782] NET: Registered protocol family 38
+[    0.789144] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.789156] io scheduler mq-deadline registered
+[    0.789165] io scheduler kyber registered
+[    0.789630] atomic64_test: passed
+[    0.797994] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pd not found, using dummy regulator
+[    0.807810] sunxi_sid_init()551 - insmod ok
+[    0.811342] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pg not found, using dummy regulator
+[    0.812058] uart uart1: get regulator failed
+[    0.812082] uart uart1: uart1 supply uart not found, using dummy regulator
+[    0.813593] uart1: ttyS1 at MMIO 0x2500400 (irq = 34, base_baud = 1500000) is a SUNXI
+[    0.816529] uart uart2: get regulator failed
+[    0.816562] uart uart2: uart2 supply uart not found, using dummy regulator
+[    0.818075] uart2: ttyS2 at MMIO 0x2500800 (irq = 35, base_baud = 1500000) is a SUNXI
+[    0.820760] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pb not found, using dummy regulator
+[    0.822239] uart uart3: get regulator failed
+[    0.822267] uart uart3: uart3 supply uart not found, using dummy regulator
+[    0.823807] uart3: ttyS3 at MMIO 0x2500c00 (irq = 36, base_baud = 1500000) is a SUNXI
+[    0.823839] sw_console_setup()1783 - console setup baud 115200 parity n bits 8, flow n
+[    1.603115] printk: console [ttyS3] enabled
+[    1.611004] uart uart4: get regulator failed
+[    1.615820] uart uart4: uart4 supply uart not found, using dummy regulator
+[    1.625117] uart4: ttyS4 at MMIO 0x2501000 (irq = 37, base_baud = 1500000) is a SUNXI
+[    1.637075] uart uart5: get regulator failed
+[    1.641937] uart uart5: uart5 supply uart not found, using dummy regulator
+[    1.651249] uart5: ttyS5 at MMIO 0x2501400 (irq = 38, base_baud = 1500000) is a SUNXI
+[    1.664382] misc dump reg init
+[    1.676489] spi-nand spi0.0: Macronix SPI NAND was found.
+[    1.682594] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.693116] 2 fixed-partitions partitions found on MTD device spi0.0
+[    1.700248] Creating 2 MTD partitions on "spi0.0":
+[    1.707963] 0x000000000000-0x000000100000 : "boot"
+[    1.720175] 0x000000100000-0x000008000000 : "ubi"
+[    1.733476] random: fast init done
+[    2.214005] libphy: Fixed MDIO Bus: probed
+[    2.221675] sun8iw20-pinctrl 2000000.pinctrl: 2000000.pinctrl supply vcc-pe not found, using dummy regulator
+[    2.233400] sunxi gmac driver's version: 1.0.0
+[    2.239336] gmac-power0: NULL
+[    2.242744] gmac-power1: NULL
+[    2.246070] gmac-power2: NULL
+[    2.254144] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    2.261678] sunxi-ehci: EHCI SUNXI driver
+[    2.266878] get ehci1-controller wakeup-source is fail.
+[    2.273141] sunxi ehci1-controller don't init wakeup source
+[    2.279402] [sunxi-ehci1]: probe, pdev->name: 4200000.ehci1-controller, sunxi_ehci: 0xc095b618, 0x:c8825000, irq_no:32
+[    2.291522] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply drvvbus not found, using dummy regulator
+[    2.305015] sunxi-ehci 4200000.ehci1-controller: 4200000.ehci1-controller supply hci not found, using dummy regulator
+[    2.317634] sunxi-ehci 4200000.ehci1-controller: EHCI Host Controller
+[    2.325056] sunxi-ehci 4200000.ehci1-controller: new USB bus registered, assigned bus number 1
+[    2.335752] sunxi-ehci 4200000.ehci1-controller: irq 50, io mem 0x04200000
+[    2.370931] sunxi-ehci 4200000.ehci1-controller: USB 2.0 started, EHCI 1.00
+[    2.384246] hub 1-0:1.0: USB hub found
+[    2.388732] hub 1-0:1.0: 1 port detected
+[    2.396791] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    2.403848] sunxi-ohci: OHCI SUNXI driver
+[    2.409024] get ohci1-controller wakeup-source is fail.
+[    2.415384] sunxi ohci1-controller don't init wakeup source
+[    2.421665] [sunxi-ohci1]: probe, pdev->name: 4200400.ohci1-controller, sunxi_ohci: 0xc095c2e8
+[    2.431443] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply drvvbus not found, using dummy regulator
+[    2.444898] sunxi-ohci 4200400.ohci1-controller: 4200400.ohci1-controller supply hci not found, using dummy regulator
+[    2.457536] sunxi-ohci 4200400.ohci1-controller: OHCI Host Controller
+[    2.464937] sunxi-ohci 4200400.ohci1-controller: new USB bus registered, assigned bus number 2
+[    2.475452] sunxi-ohci 4200400.ohci1-controller: irq 51, io mem 0x04200400
+[    2.560224] hub 2-0:1.0: USB hub found
+[    2.564771] hub 2-0:1.0: 1 port detected
+[    2.573586] usbcore: registered new interface driver uas
+[    2.580066] usbcore: registered new interface driver usb-storage
+[    2.587118] usbcore: registered new interface driver ums-alauda
+[    2.594049] usbcore: registered new interface driver ums-cypress
+[    2.601113] usbcore: registered new interface driver ums-datafab
+[    2.608142] usbcore: registered new interface driver ums_eneub6250
+[    2.615476] usbcore: registered new interface driver ums-freecom
+[    2.622505] usbcore: registered new interface driver ums-isd200
+[    2.629423] usbcore: registered new interface driver ums-jumpshot
+[    2.636549] usbcore: registered new interface driver ums-karma
+[    2.643379] usbcore: registered new interface driver ums-onetouch
+[    2.650639] usbcore: registered new interface driver ums-realtek
+[    2.657679] usbcore: registered new interface driver ums-sddr09
+[    2.664623] usbcore: registered new interface driver ums-sddr55
+[    2.671817] usbcore: registered new interface driver ums-usbat
+[    2.685553] sunxi-rtc 7090000.rtc: registered as rtc0
+[    2.691387] sunxi-rtc 7090000.rtc: setting system clock to 2024-01-18T18:52:26 UTC (1705603946)
+[    2.701273] sunxi-rtc 7090000.rtc: sunxi rtc probed
+[    2.707393] i2c /dev entries driver
+[    2.715045] sunxi-wdt 20500a0.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    2.731287] sunxi-mmc 4020000.sdmmc: SD/MMC/SDIO Host Controller Driver(v4.21 2021-05-24 16:10)
+[    2.741454] sunxi-mmc 4020000.sdmmc: ***ctl-spec-caps*** 8
+[    2.747672] sunxi-mmc 4020000.sdmmc: No vmmc regulator found
+[    2.754055] sunxi-mmc 4020000.sdmmc: No vqmmc regulator found
+[    2.760505] sunxi-mmc 4020000.sdmmc: No vdmmc regulator found
+[    2.766963] sunxi-mmc 4020000.sdmmc: No vd33sw regulator found
+[    2.773520] sunxi-mmc 4020000.sdmmc: No vd18sw regulator found
+[    2.780066] sunxi-mmc 4020000.sdmmc: No vq33sw regulator found
+[    2.786619] sunxi-mmc 4020000.sdmmc: No vq18sw regulator found
+[    2.794876] sunxi-mmc 4020000.sdmmc: Got CD GPIO
+[    2.800591] sunxi-mmc 4020000.sdmmc: set cd-gpios as 24M fail
+[    2.808092] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    2.819293] sunxi-mmc 4020000.sdmmc: no vqmmc,Check if there is regulator
+[    2.839459] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    2.864513] sunxi-mmc 4020000.sdmmc: detmode:gpio irq
+[    2.904150] usbcore: registered new interface driver usbhid
+[    2.910410] usbhid: USB HID core driver
+[    2.915120] exFAT: Version 1.3.0
+[    2.929927] NET: Registered protocol family 10
+[    2.945907] Segment Routing with IPv6
+[    2.950297] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.966793] NET: Registered protocol family 17
+[    2.971922] NET: Registered protocol family 15
+[    2.977095] Registering SWP/SWPB emulation handler
+[    3.071020] sunxi-mmc 4020000.sdmmc: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[    3.110800] vrm1-vbus: supplied by atx-vbus
+[    3.118717] vrm2-vbus: supplied by atx-vbus
+[    3.126495] vrm3-vbus: supplied by atx-vbus
+[    3.134390] vrm4-vbus: supplied by atx-vbus
+[    3.142032] usb-port-vbus GPIO handle specifies active low - ignored
+[    3.151968] otg-vbus GPIO handle specifies active low - ignored
+[    3.168867] at24 0-0050: 256 byte 24c02 EEPROM, writable, 16 bytes/write
+[    3.177601] i2c-gpio i2c@2: using lines 141 (SDA) and 140 (SCL)
+[    3.195537] get ehci0-controller wakeup-source is fail.
+[    3.201795] sunxi ehci0-controller don't init wakeup source
+[    3.208059] [sunxi-ehci0]: probe, pdev->name: 4101000.ehci0-controller, sunxi_ehci: 0xc095b388, 0x:c8a04000, irq_no:30
+[    3.220100] [sunxi-ehci0]: Not init ehci0
+[    3.225412] get ohci0-controller wakeup-source is fail.
+[    3.231696] sunxi ohci0-controller don't init wakeup source
+[    3.237955] [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xc095bb38
+[    3.247635] [sunxi-ohci0]: Not init ohci0
+[    3.254881] ubi0: attaching mtd1
+[    3.547486] random: crng init done
+[    4.612511] ubi0: scanning is finished
+[    4.671626] ubi0: attached mtd1 (name "ubi", size 127 MiB)
+[    4.677791] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    4.685534] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    4.693183] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    4.701044] ubi0: good PEBs: 1016, bad PEBs: 0, corrupted PEBs: 0
+[    4.707879] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[    4.716008] ubi0: max/mean erase counter: 3/1, WL threshold: 4096, image sequence number: 0
+[    4.725393] ubi0: available PEBs: 429, total reserved PEBs: 587, PEBs reserved for bad PEB handling: 40
+[    4.735960] ubi0: background thread "ubi_bgt0d" started, PID 956
+[    4.749358] block ubiblock0_1: created from ubi0:1(rootfs)
+[    4.756732] get det_vbus is fail, -84
+[    4.760846] get id is fail, -84
+[    4.769367] input: keys as /devices/platform/keys/input/input0
+[    4.792275] erofs: (device ubiblock0_1): mounted with opts: (null), root inode @ nid 36.
+[    4.801810] VFS: Mounted root (erofs filesystem) readonly on device 254:0.
+[    4.811736] devtmpfs: mounted
+[    4.816465] Freeing unused kernel memory: 1024K
+[    4.841318] Run /sbin/preinit as init process
+[    5.951700] UBIFS (ubi0:2): Mounting in unauthenticated mode
+[    5.958560] UBIFS (ubi0:2): background thread "ubifs_bgt0_2" started, PID 988
+[    6.049984] UBIFS (ubi0:2): recovery needed
+[    6.295711] UBIFS (ubi0:2): recovery completed
+[    6.301456] UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "overlay"
+[    6.309867] UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    6.321027] UBIFS (ubi0:2): FS size: 27934720 bytes (26 MiB, 220 LEBs), journal size 3936256 bytes (3 MiB, 31 LEBs)
+[    6.332766] UBIFS (ubi0:2): reserved for root: 0 bytes (0 KiB)
+[    6.339405] UBIFS (ubi0:2): media format: w4/r0 (latest is w5/r0), UUID 76C4B961-9FC7-4D2D-9560-F50C27D1280F, small LPT model
+[   10.384733] libphy: 4500000.eth: probed
+[   10.389703] sunxi-gmac 4500000.eth eth0: eth0: Type(7) PHY ID 001cc816 at 0 IRQ poll (4500000.eth-0:00)
+[   13.611127] sunxi-gmac 4500000.eth eth0: Link is Up - 100Mbps/Full - flow control off
+[   13.619951] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   35.050975] atx-vbus: disabling
+[   35.050988] vrm1-vbus: disabling
+[   35.050995] vrm2-vbus: disabling
+[   35.051001] vrm3-vbus: disabling
+[   35.051007] vrm4-vbus: disabling
+[   35.051015] usb-otg: disabling
+# halt
+
+Broadcast message from root@turingpi (ttyS3) (Thu Jan 18 19:04:03 2024):
+
+The system is going down for system halt NOW!
+INIT: Switching to runlevel: 0
+ÿINIT: No inittab.d directory found
+Stopping bmcd: OK
+Stopping collectd: OK
+Stopping sshd: OK
+Stopping chrony: OK
+2024-01-18T19:04:04.009Z INFO  [bmcd] exiting bmcd
+Stopping network: OK
+Seeding 2048 bits and crediting
+Saving 2048 bits of creditable seed for next boot
+Stopping mdev... OK
+Stopping klogd: OK
+Stopping syslogd: OK
+umount: tmpfs busy - remounted read-only
+umount: devtmpfs busy - remounted read-only
+[  584.903746] reboot: System halted

@@ -1,0 +1,1592 @@
+
+U-Boot SPL 2024.01-rc1 (Jan 18 2024 - 20:57:02 +0000)
+DRAM: 128 MiB
+Trying to boot from MMC1
+
+
+U-Boot 2024.01-rc1 (Jan 18 2024 - 20:57:02 +0000) Turing Machines, Inc.
+
+CPU:   Allwinner R528 (SUN8I)
+Model: Turing Machines Turing Pi 2 BMC
+DRAM:  128 MiB
+Core:  53 devices, 23 uclasses, devicetree: separate
+WDT:   Not starting watchdog@20500a0
+MMC:   mmc@4020000: 0
+Loading Environment from FAT... Unable to read "boot/uboot.env" from mmc0:1... 
+In:    serial@2500c00
+Out:   serial@2500c00
+Err:   serial@2500c00
+Net:   eth0: ethernet@4500000
+gpio: pin PG13 (gpio 205) value is 0
+gpio: pin PG13 (gpio 205) value is 0
+Setting bus to 0
+Button key1 state: off
+Hit any key to stop autoboot:  2  1  0 
+Boot device: mmc
+Boot mode: normalboot
+Saving Environment to FAT... OK
+This is the first boot
+Scanning mmc 0:1...
+Running U-Boot script: /boot/boot.scr.uimg
+1367 bytes read in 3 ms (444.3 KiB/s)
+## Executing script at 41900000
+Checking /install.txt...
+...exists: entering installer
+4008912 bytes read in 990 ms (3.9 MiB/s)
+1119607 bytes read in 188 ms (5.7 MiB/s)
+45830 bytes read in 7 ms (6.2 MiB/s)
+Working FDT set to 41800000
+Kernel image @ 0x42000000 [ 0x000000 - 0x3d2bd0 ]
+## Loading init Ramdisk from Legacy Image at 41c00000 ...
+   Image Name:   
+   Image Type:   ARM Linux RAMDisk Image (gzip compressed)
+   Data Size:    1119543 Bytes = 1.1 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 41800000
+   Booting using the fdt blob at 0x41800000
+Working FDT set to 41800000
+   Loading Ramdisk to 47c30000, end 47d41537 ... OK
+   Loading Device Tree to 47c21000, end 47c2f305 ... OK
+Working FDT set to 47c21000
+
+Starting kernel ...
+
+[    0.005880] /cpus/cpu@0 missing clock-frequency property
+[    0.005908] /cpus/cpu@1 missing clock-frequency property
+[    0.903762] uart uart1: get regulator failed
+[    0.908178] uart uart2: get regulator failed
+[    0.913196] uart uart3: get regulator failed
+[    0.944042] uart uart4: get regulator failed
+[    0.953321] uart uart5: get regulator failed
+
+ _____ _   _ ____  ___ _   _  ____ 
+|_   _| | | |  _ \|_ _| \ | |/ ___|
+  | | | | | | |_) || ||  \| | |  _ 
+  | | | |_| |  _ < | || |\  | |_| |
+  |_|  \___/|_| \_\___|_| \_|\____|
+
+This utility will perform a fresh installation of the Turing Pi 2 BMC firmware.
+
+Note that this will ERASE ALL USER DATA stored on the Turing Pi 2 BMC, thus
+restoring back to factory defaults. Do NOT proceed unless you have first backed
+up any files that you care about!
+
+If you wish to confirm the operation and proceed, either:
+1) Type 'CONFIRM' at the below prompt
+2) Press one of the front panel buttons (POWER or RESET), or the KEY1 button on
+   the Turing Pi 2 board itself, three times in a row
+
+If you are here in error, please remove the microSD card from the Turing Pi 2
+board and reset the BMC.
+
+Type "CONFIRM" to continue: CONFIRM
+ | Installing BMC firmware: 0                                                    | Installing BMC firmware: 0 Analyzing UBI partition                            | Installing BMC firmware: 0 Analyzing UBI partition                            | Installing BMC firmware: 0 Analyzing UBI partition                           
+ | Scanning blocks: 0                                                            | Installing BMC firmware: 0 Analyzing UBI partition                           
+ | Scanning blocks: 0                                                            | Installing BMC firmware: 0 Analyzing UBI partition                           
+ | Scanning blocks: 0                                                            | Installing BMC firmware: 0 Analyzing UBI partition                           
+ / Scanning blocks: 15                                                           / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks: 15                                                           / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [>                             ]   1% (15/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [>                             ]   1% (15/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [>                             ]   1% (15/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [>                             ]   3% (33/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [>                             ]   3% (33/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [>                             ]   3% (33/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [=>                            ]   5% (51/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [=>                            ]   5% (51/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [=>                            ]   5% (51/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [==>                           ]   7% (69/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [==>                           ]   7% (69/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [==>                           ]   7% (69/1016)                                 / Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (2s)
+ [==>                           ]   8% (86/1016)                                 - Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (2s)
+ [==>                           ]   8% (86/1016)                                 - Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (3s)
+ [==>                           ]   8% (86/1016)                                 - Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (3s)
+ [==>                           ]   8% (86/1016)                                 - Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (4s)
+ [==>                           ]   8% (86/1016)                                 \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (4s)
+ [===>                          ]  10% (104/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (4s)
+ [===>                          ]  10% (104/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (4s)
+ [===>                          ]  10% (104/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (4s)
+ [===>                          ]  10% (104/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (3s)
+ [=======>                      ]  24% (245/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (3s)
+ [=======>                      ]  24% (245/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (3s)
+ [=======>                      ]  24% (245/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (3s)
+ [=======>                      ]  26% (264/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (3s)
+ [=======>                      ]  26% (264/1016)                                \ Installing BMC firmware (0s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (3s)
+ [========>                     ]  28% (283/1016)                                | Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (2s)
+ [========>                     ]  30% (302/1016)                                | Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (2s)
+ [=========>                    ]  32% (321/1016)                                | Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (2s)
+ [==========>                   ]  33% (340/1016)                                | Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (2s)
+ [==========>                   ]  35% (359/1016)                                | Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (2s)
+ [===========>                  ]  37% (378/1016)                                / Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [===========>                  ]  39% (397/1016)                                / Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [============>                 ]  41% (416/1016)                                / Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [============>                 ]  43% (435/1016)                                / Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [=============>                ]  45% (453/1016)                                - Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (2s)
+ [=============>                ]  45% (453/1016)                                - Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (2s)
+ [=============>                ]  46% (471/1016)                                - Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (2s)
+ [==============>               ]  48% (486/1016)                                - Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (2s)
+ [==============>               ]  50% (503/1016)                                - Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (2s)
+ [===============>              ]  51% (521/1016)                                - Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (2s)
+ [===============>              ]  53% (538/1016)                                \ Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (1s)
+ [================>             ]  55% (556/1016)                                \ Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (1s)
+ [================>             ]  56% (573/1016)                                \ Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (1s)
+ [=================>            ]  58% (590/1016)                                \ Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (1s)
+ [=================>            ]  60% (607/1016)                                \ Installing BMC firmware (1s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (1s)
+ [==================>           ]  61% (624/1016)                                | Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (1s)
+ [==================>           ]  63% (641/1016)                                | Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (1s)
+ [===================>          ]  65% (658/1016)                                | Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (1s)
+ [===================>          ]  66% (675/1016)                                | Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (1s)
+ [====================>         ]  68% (692/1016)                                | Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (1s)
+ [====================>         ]  70% (709/1016)                                / Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (1s)
+ [=====================>        ]  71% (726/1016)                                / Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (1s)
+ [=====================>        ]  73% (743/1016)                                / Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (1s)
+ [======================>       ]  75% (761/1016)                                / Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (1s)
+ [=======================>      ]  77% (779/1016)                                - Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ / Scanning blocks (1s)
+ [=======================>      ]  77% (779/1016)                                - Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (1s)
+ [========================>     ]  80% (813/1016)                                - Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (1s)
+ [========================>     ]  82% (830/1016)                                - Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (1s)
+ [=========================>    ]  83% (848/1016)                                - Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ - Scanning blocks (0s)
+ [=========================>    ]  85% (866/1016)                                \ Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (0s)
+ [==========================>   ]  87% (884/1016)                                \ Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (0s)
+ [==========================>   ]  89% (902/1016)                                \ Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (0s)
+ [===========================>  ]  91% (920/1016)                                \ Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (0s)
+ [===========================>  ]  92% (938/1016)                                \ Installing BMC firmware (2s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ \ Scanning blocks (0s)
+ [============================> ]  94% (956/1016)                                | Installing BMC firmware (3s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (0s)
+ [============================> ]  96% (974/1016)                                | Installing BMC firmware (3s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (0s)
+ [=============================>]  98% (992/1016)                                | Installing BMC firmware (3s)
+ [============>                 ]  40% (2/5) Analyzing UBI partition            
+ | Scanning blocks (0s)
+ [=============================>]  98% (992/1016)                                | Installing BMC firmware (3s)
+ [============>                 ]  40% (2/5) Formatting UBI partition            | Installing BMC firmware (3s)
+ [============>                 ]  40% (2/5) Formatting UBI partition           
+ / Erasing blocks (0s)
+ [=>                            ]   5% (17/325)                                  | Installing BMC firmware (3s)
+ [============>                 ]  40% (2/5) Formatting UBI partition           
+ / Erasing blocks (0s)
+ [====>                         ]  14% (44/325)                                  / Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ / Erasing blocks (0s)
+ [======>                       ]  22% (71/325)                                  / Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ / Erasing blocks (0s)
+ [========>                     ]  30% (97/325)                                  / Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ - Erasing blocks (0s)
+ [===========>                  ]  38% (124/325)                                 / Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ - Erasing blocks (0s)
+ [=============>                ]  46% (151/325)                                 - Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ - Erasing blocks (0s)
+ [=============>                ]  46% (151/325)                                 - Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ - Erasing blocks (0s)
+ [================>             ]  55% (178/325)                                 - Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ - Erasing blocks (0s)
+ [==================>           ]  63% (205/325)                                 - Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ - Erasing blocks (0s)
+ [=====================>        ]  71% (231/325)                                 - Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ \ Erasing blocks (0s)
+ [=======================>      ]  79% (258/325)                                 - Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ \ Erasing blocks (0s)
+ [=======================>      ]  79% (258/325)                                 - Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ \ Erasing blocks (0s)
+ [==========================>   ]  88% (285/325)                                 \ Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ \ Erasing blocks (0s)
+ [==========================>   ]  88% (285/325)                                 \ Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Formatting UBI partition           
+ \ Erasing blocks (0s)
+ [==========================>   ]  88% (285/325)                                 \ Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Writing rootfs                      \ Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Writing rootfs                     
+ / Programming blocks (0s)
+ [                              ]   0% (0/331)                                   \ Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Writing rootfs                     
+ / Programming blocks (0s)
+ [                              ]   0% (0/331)                                   \ Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Writing rootfs                     
+ / Programming blocks (44s)
+ [>                             ]   0% (1/331)                                   \ Installing BMC firmware (2s)
+ [==================>           ]  60% (3/5) Writing rootfs                     
+ / Programming blocks (39s)
+ [>                             ]   1% (2/331)                                   | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (35s)
+ [>                             ]   1% (3/331)                                   | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (33s)
+ [>                             ]   1% (4/331)                                   | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (31s)
+ [>                             ]   2% (5/331)                                   | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (29s)
+ [>                             ]   2% (6/331)                                   / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (28s)
+ [>                             ]   2% (7/331)                                   / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (27s)
+ [>                             ]   2% (8/331)                                   / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (26s)
+ [>                             ]   3% (9/331)                                   / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (26s)
+ [>                             ]   3% (10/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (26s)
+ [>                             ]   3% (10/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (25s)
+ [>                             ]   3% (11/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (25s)
+ [=>                            ]   4% (12/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (25s)
+ [=>                            ]   4% (12/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (24s)
+ [=>                            ]   4% (13/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (24s)
+ [=>                            ]   4% (14/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (24s)
+ [=>                            ]   4% (14/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (24s)
+ [=>                            ]   5% (15/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (23s)
+ [=>                            ]   5% (16/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (23s)
+ [=>                            ]   5% (17/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (23s)
+ [=>                            ]   5% (18/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (23s)
+ [=>                            ]   5% (18/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (22s)
+ [=>                            ]   6% (20/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (22s)
+ [=>                            ]   6% (20/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (22s)
+ [=>                            ]   6% (21/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (22s)
+ [=>                            ]   6% (21/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (22s)
+ [=>                            ]   7% (22/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (22s)
+ [==>                           ]   7% (23/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (21s)
+ [==>                           ]   7% (24/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (21s)
+ [==>                           ]   8% (25/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (21s)
+ [==>                           ]   8% (25/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (21s)
+ [==>                           ]   8% (26/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (21s)
+ [==>                           ]   8% (27/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (21s)
+ [==>                           ]   8% (28/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (21s)
+ [==>                           ]   9% (29/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (21s)
+ [==>                           ]   9% (30/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (20s)
+ [==>                           ]   9% (31/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (20s)
+ [==>                           ]  10% (32/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (20s)
+ [==>                           ]  10% (33/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (20s)
+ [==>                           ]  10% (33/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (20s)
+ [===>                          ]  10% (34/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (20s)
+ [===>                          ]  10% (34/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (20s)
+ [===>                          ]  11% (35/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (20s)
+ [===>                          ]  11% (36/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (20s)
+ [===>                          ]  11% (36/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (20s)
+ [===>                          ]  11% (37/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (20s)
+ [===>                          ]  11% (37/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (20s)
+ [===>                          ]  11% (38/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (20s)
+ [===>                          ]  11% (38/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (20s)
+ [===>                          ]  11% (38/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (19s)
+ [===>                          ]  12% (39/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (19s)
+ [===>                          ]  12% (40/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (19s)
+ [===>                          ]  12% (41/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (19s)
+ [===>                          ]  12% (41/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (19s)
+ [===>                          ]  13% (42/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (19s)
+ [===>                          ]  13% (43/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (19s)
+ [===>                          ]  13% (44/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (19s)
+ [====>                         ]  14% (45/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (19s)
+ [====>                         ]  14% (45/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (19s)
+ [====>                         ]  14% (46/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (19s)
+ [====>                         ]  14% (47/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (19s)
+ [====>                         ]  15% (48/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (19s)
+ [====>                         ]  15% (49/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (19s)
+ [====>                         ]  15% (49/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (19s)
+ [====>                         ]  15% (49/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (19s)
+ [====>                         ]  15% (51/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (19s)
+ [====>                         ]  15% (51/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (18s)
+ [====>                         ]  16% (52/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (18s)
+ [====>                         ]  16% (52/331)                                  | Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (18s)
+ [====>                         ]  16% (53/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (18s)
+ [====>                         ]  16% (54/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (18s)
+ [====>                         ]  17% (55/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (18s)
+ [====>                         ]  17% (55/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (18s)
+ [=====>                        ]  17% (56/331)                                  / Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (18s)
+ [=====>                        ]  17% (56/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (18s)
+ [=====>                        ]  17% (56/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (18s)
+ [=====>                        ]  18% (58/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (18s)
+ [=====>                        ]  18% (58/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (18s)
+ [=====>                        ]  18% (59/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (18s)
+ [=====>                        ]  18% (59/331)                                  - Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (18s)
+ [=====>                        ]  18% (60/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (18s)
+ [=====>                        ]  18% (61/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (18s)
+ [=====>                        ]  19% (62/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (18s)
+ [=====>                        ]  19% (63/331)                                  \ Installing BMC firmware (1s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (18s)
+ [=====>                        ]  19% (64/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (18s)
+ [=====>                        ]  20% (65/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (17s)
+ [=====>                        ]  20% (66/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (17s)
+ [======>                       ]  20% (67/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (17s)
+ [======>                       ]  20% (67/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (17s)
+ [======>                       ]  21% (68/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (17s)
+ [======>                       ]  21% (68/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (17s)
+ [======>                       ]  21% (69/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (17s)
+ [======>                       ]  21% (70/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (17s)
+ [======>                       ]  21% (71/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (17s)
+ [======>                       ]  22% (72/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (17s)
+ [======>                       ]  22% (73/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (17s)
+ [======>                       ]  22% (74/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (17s)
+ [======>                       ]  22% (74/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (17s)
+ [======>                       ]  23% (75/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (17s)
+ [======>                       ]  23% (76/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (17s)
+ [======>                       ]  23% (76/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (17s)
+ [=======>                      ]  24% (78/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (17s)
+ [=======>                      ]  24% (79/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (17s)
+ [=======>                      ]  24% (79/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (17s)
+ [=======>                      ]  24% (80/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (17s)
+ [=======>                      ]  24% (80/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (16s)
+ [=======>                      ]  25% (82/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (16s)
+ [=======>                      ]  25% (83/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (16s)
+ [=======>                      ]  25% (84/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (16s)
+ [=======>                      ]  25% (84/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (16s)
+ [=======>                      ]  26% (86/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (16s)
+ [=======>                      ]  26% (87/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (16s)
+ [=======>                      ]  27% (88/331)                                  / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (16s)
+ [========>                     ]  27% (89/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (16s)
+ [========>                     ]  27% (90/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (16s)
+ [========>                     ]  27% (91/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (16s)
+ [========>                     ]  27% (91/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (16s)
+ [========>                     ]  28% (92/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (16s)
+ [========>                     ]  28% (93/331)                                  - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (16s)
+ [========>                     ]  28% (93/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (16s)
+ [========>                     ]  28% (93/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (15s)
+ [========>                     ]  28% (94/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (15s)
+ [========>                     ]  29% (95/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (15s)
+ [========>                     ]  29% (96/331)                                  \ Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (15s)
+ [========>                     ]  29% (97/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (15s)
+ [========>                     ]  29% (97/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (15s)
+ [========>                     ]  30% (99/331)                                  | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (15s)
+ [=========>                    ]  30% (100/331)                                 | Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (15s)
+ [=========>                    ]  31% (101/331)                                 / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (15s)
+ [=========>                    ]  31% (102/331)                                 / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (15s)
+ [=========>                    ]  31% (103/331)                                 / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (15s)
+ [=========>                    ]  31% (104/331)                                 / Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (15s)
+ [=========>                    ]  32% (105/331)                                 - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (15s)
+ [=========>                    ]  32% (105/331)                                 - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (15s)
+ [=========>                    ]  32% (107/331)                                 - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (15s)
+ [=========>                    ]  32% (107/331)                                 - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (14s)
+ [=========>                    ]  33% (108/331)                                 - Installing BMC firmware (2s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (14s)
+ [=========>                    ]  33% (109/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (14s)
+ [=========>                    ]  33% (109/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (14s)
+ [==========>                   ]  34% (111/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (14s)
+ [==========>                   ]  34% (111/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (14s)
+ [==========>                   ]  34% (112/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (14s)
+ [==========>                   ]  34% (113/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (14s)
+ [==========>                   ]  34% (114/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (14s)
+ [==========>                   ]  35% (115/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (14s)
+ [==========>                   ]  35% (116/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (14s)
+ [==========>                   ]  35% (116/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (14s)
+ [==========>                   ]  35% (117/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (14s)
+ [==========>                   ]  36% (118/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (14s)
+ [==========>                   ]  36% (119/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (14s)
+ [==========>                   ]  36% (119/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (14s)
+ [==========>                   ]  36% (120/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (14s)
+ [==========>                   ]  36% (120/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (14s)
+ [==========>                   ]  37% (121/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (14s)
+ [==========>                   ]  37% (121/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (13s)
+ [===========>                  ]  37% (123/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (13s)
+ [===========>                  ]  37% (124/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (13s)
+ [===========>                  ]  37% (124/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (13s)
+ [===========>                  ]  38% (125/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (13s)
+ [===========>                  ]  38% (125/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (13s)
+ [===========>                  ]  38% (125/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (13s)
+ [===========>                  ]  38% (127/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (13s)
+ [===========>                  ]  38% (127/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (13s)
+ [===========>                  ]  39% (128/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (13s)
+ [===========>                  ]  39% (129/331)                                 \ Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (13s)
+ [===========>                  ]  39% (129/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (13s)
+ [===========>                  ]  39% (130/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (13s)
+ [===========>                  ]  39% (130/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (13s)
+ [===========>                  ]  40% (131/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (13s)
+ [===========>                  ]  40% (132/331)                                 | Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (13s)
+ [===========>                  ]  40% (132/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (13s)
+ [===========>                  ]  40% (132/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (13s)
+ [============>                 ]  40% (133/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (13s)
+ [============>                 ]  40% (134/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (13s)
+ [============>                 ]  41% (135/331)                                 / Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (13s)
+ [============>                 ]  41% (136/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (12s)
+ [============>                 ]  41% (137/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (12s)
+ [============>                 ]  42% (138/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (12s)
+ [============>                 ]  42% (139/331)                                 - Installing BMC firmware (3s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (12s)
+ [============>                 ]  42% (140/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (12s)
+ [============>                 ]  43% (141/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (12s)
+ [============>                 ]  43% (142/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (12s)
+ [============>                 ]  43% (143/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (12s)
+ [============>                 ]  43% (143/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (12s)
+ [============>                 ]  43% (143/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (12s)
+ [=============>                ]  44% (145/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (12s)
+ [=============>                ]  44% (145/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (12s)
+ [=============>                ]  44% (146/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (12s)
+ [=============>                ]  44% (147/331)                                 / Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (12s)
+ [=============>                ]  44% (147/331)                                 / Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (12s)
+ [=============>                ]  45% (149/331)                                 / Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (12s)
+ [=============>                ]  45% (150/331)                                 / Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (12s)
+ [=============>                ]  46% (151/331)                                 / Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (12s)
+ [=============>                ]  46% (152/331)                                 - Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (11s)
+ [=============>                ]  46% (153/331)                                 - Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (11s)
+ [=============>                ]  47% (154/331)                                 - Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (11s)
+ [==============>               ]  47% (155/331)                                 - Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (11s)
+ [==============>               ]  47% (156/331)                                 - Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (11s)
+ [==============>               ]  47% (156/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (11s)
+ [==============>               ]  47% (157/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (11s)
+ [==============>               ]  48% (158/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (11s)
+ [==============>               ]  48% (159/331)                                 \ Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (11s)
+ [==============>               ]  48% (160/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (11s)
+ [==============>               ]  49% (161/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (11s)
+ [==============>               ]  49% (162/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (11s)
+ [==============>               ]  49% (163/331)                                 | Installing BMC firmware (4s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (11s)
+ [==============>               ]  50% (164/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (11s)
+ [==============>               ]  50% (165/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (11s)
+ [===============>              ]  50% (166/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (11s)
+ [===============>              ]  50% (167/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (10s)
+ [===============>              ]  51% (168/331)                                 - Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (10s)
+ [===============>              ]  51% (168/331)                                 - Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (10s)
+ [===============>              ]  51% (169/331)                                 - Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (10s)
+ [===============>              ]  51% (170/331)                                 - Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (10s)
+ [===============>              ]  52% (171/331)                                 - Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (10s)
+ [===============>              ]  52% (172/331)                                 \ Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (10s)
+ [===============>              ]  52% (173/331)                                 \ Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (10s)
+ [===============>              ]  53% (174/331)                                 \ Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (10s)
+ [===============>              ]  53% (175/331)                                 \ Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (10s)
+ [===============>              ]  53% (176/331)                                 | Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (10s)
+ [===============>              ]  53% (176/331)                                 | Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (10s)
+ [================>             ]  54% (178/331)                                 | Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (10s)
+ [================>             ]  54% (178/331)                                 | Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (10s)
+ [================>             ]  54% (179/331)                                 | Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (10s)
+ [================>             ]  54% (180/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (10s)
+ [================>             ]  55% (181/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (10s)
+ [================>             ]  55% (182/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (9s)
+ [================>             ]  55% (183/331)                                 / Installing BMC firmware (5s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (9s)
+ [================>             ]  56% (184/331)                                 - Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (9s)
+ [================>             ]  56% (184/331)                                 - Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (9s)
+ [================>             ]  56% (186/331)                                 - Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (9s)
+ [================>             ]  56% (186/331)                                 - Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (9s)
+ [================>             ]  56% (187/331)                                 - Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (9s)
+ [=================>            ]  57% (188/331)                                 - Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (9s)
+ [=================>            ]  57% (189/331)                                 \ Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (9s)
+ [=================>            ]  57% (190/331)                                 \ Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (9s)
+ [=================>            ]  58% (191/331)                                 \ Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (9s)
+ [=================>            ]  58% (192/331)                                 \ Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (9s)
+ [=================>            ]  58% (193/331)                                 | Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (9s)
+ [=================>            ]  59% (194/331)                                 | Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (9s)
+ [=================>            ]  59% (195/331)                                 | Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (9s)
+ [=================>            ]  59% (196/331)                                 | Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (9s)
+ [=================>            ]  60% (197/331)                                 | Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (9s)
+ [=================>            ]  60% (197/331)                                 / Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (8s)
+ [=================>            ]  60% (198/331)                                 / Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (8s)
+ [==================>           ]  60% (199/331)                                 / Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (8s)
+ [==================>           ]  60% (199/331)                                 / Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (8s)
+ [==================>           ]  60% (200/331)                                 / Installing BMC firmware (6s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (8s)
+ [==================>           ]  61% (201/331)                                 - Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (8s)
+ [==================>           ]  61% (202/331)                                 - Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (8s)
+ [==================>           ]  61% (203/331)                                 - Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (8s)
+ [==================>           ]  61% (203/331)                                 - Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (8s)
+ [==================>           ]  62% (204/331)                                 - Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (8s)
+ [==================>           ]  62% (205/331)                                 \ Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (8s)
+ [==================>           ]  62% (206/331)                                 \ Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (8s)
+ [==================>           ]  63% (207/331)                                 \ Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (8s)
+ [==================>           ]  63% (208/331)                                 \ Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (8s)
+ [==================>           ]  63% (208/331)                                 \ Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (8s)
+ [==================>           ]  63% (209/331)                                 | Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (8s)
+ [===================>          ]  63% (210/331)                                 | Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (8s)
+ [===================>          ]  64% (211/331)                                 | Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (8s)
+ [===================>          ]  64% (212/331)                                 | Installing BMC firmware (7s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (8s)
+ [===================>          ]  64% (213/331)                                 / Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (8s)
+ [===================>          ]  64% (213/331)                                 / Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (7s)
+ [===================>          ]  65% (214/331)                                 / Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (7s)
+ [===================>          ]  65% (215/331)                                 / Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (7s)
+ [===================>          ]  65% (216/331)                                 / Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (7s)
+ [===================>          ]  66% (217/331)                                 / Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (7s)
+ [===================>          ]  66% (218/331)                                 - Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (7s)
+ [===================>          ]  66% (219/331)                                 - Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (7s)
+ [===================>          ]  66% (220/331)                                 - Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (7s)
+ [====================>         ]  67% (221/331)                                 - Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (7s)
+ [====================>         ]  67% (222/331)                                 - Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (7s)
+ [====================>         ]  67% (222/331)                                 \ Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (7s)
+ [====================>         ]  67% (222/331)                                 \ Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (7s)
+ [====================>         ]  67% (223/331)                                 \ Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (7s)
+ [====================>         ]  68% (224/331)                                 \ Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (7s)
+ [====================>         ]  68% (225/331)                                 \ Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (7s)
+ [====================>         ]  68% (226/331)                                 | Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (7s)
+ [====================>         ]  68% (226/331)                                 | Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (7s)
+ [====================>         ]  69% (227/331)                                 | Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (7s)
+ [====================>         ]  69% (228/331)                                 | Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [====================>         ]  69% (229/331)                                 | Installing BMC firmware (8s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [====================>         ]  69% (229/331)                                 / Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [====================>         ]  69% (229/331)                                 / Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [====================>         ]  69% (230/331)                                 / Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (6s)
+ [====================>         ]  70% (231/331)                                 / Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (6s)
+ [=====================>        ]  70% (232/331)                                 / Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (6s)
+ [=====================>        ]  70% (232/331)                                 / Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (6s)
+ [=====================>        ]  70% (233/331)                                 - Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (6s)
+ [=====================>        ]  70% (233/331)                                 - Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (6s)
+ [=====================>        ]  71% (234/331)                                 - Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (6s)
+ [=====================>        ]  71% (235/331)                                 - Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (6s)
+ [=====================>        ]  71% (236/331)                                 - Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (6s)
+ [=====================>        ]  71% (236/331)                                 - Installing BMC firmware (9s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (6s)
+ [=====================>        ]  72% (237/331)                                 \ Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (6s)
+ [=====================>        ]  72% (238/331)                                 \ Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (6s)
+ [=====================>        ]  72% (239/331)                                 \ Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (6s)
+ [=====================>        ]  73% (240/331)                                 | Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (6s)
+ [=====================>        ]  73% (240/331)                                 | Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [=====================>        ]  73% (242/331)                                 | Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [=====================>        ]  73% (242/331)                                 | Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [======================>       ]  73% (243/331)                                 | Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [======================>       ]  73% (243/331)                                 | Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [======================>       ]  74% (244/331)                                 / Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (6s)
+ [======================>       ]  74% (244/331)                                 / Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (5s)
+ [======================>       ]  74% (245/331)                                 / Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (5s)
+ [======================>       ]  74% (246/331)                                 / Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (5s)
+ [======================>       ]  75% (247/331)                                 / Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (5s)
+ [======================>       ]  75% (248/331)                                 / Installing BMC firmware (10s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (5s)
+ [======================>       ]  75% (248/331)                                 - Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (5s)
+ [======================>       ]  75% (248/331)                                 - Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (5s)
+ [======================>       ]  75% (249/331)                                 - Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (5s)
+ [======================>       ]  76% (250/331)                                 - Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (5s)
+ [======================>       ]  76% (251/331)                                 \ Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (5s)
+ [======================>       ]  76% (251/331)                                 \ Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (5s)
+ [======================>       ]  76% (253/331)                                 \ Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (5s)
+ [=======================>      ]  77% (254/331)                                 \ Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (5s)
+ [=======================>      ]  77% (254/331)                                 \ Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (5s)
+ [=======================>      ]  77% (255/331)                                 \ Installing BMC firmware (11s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (5s)
+ [=======================>      ]  77% (255/331)                                 | Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (5s)
+ [=======================>      ]  77% (255/331)                                 | Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (5s)
+ [=======================>      ]  77% (256/331)                                 | Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (5s)
+ [=======================>      ]  78% (257/331)                                 | Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (5s)
+ [=======================>      ]  78% (258/331)                                 | Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (5s)
+ [=======================>      ]  78% (259/331)                                 / Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (4s)
+ [=======================>      ]  79% (260/331)                                 / Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (4s)
+ [=======================>      ]  79% (261/331)                                 / Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (4s)
+ [=======================>      ]  79% (261/331)                                 / Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (4s)
+ [=======================>      ]  79% (262/331)                                 / Installing BMC firmware (12s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (4s)
+ [=======================>      ]  79% (263/331)                                 - Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (4s)
+ [=======================>      ]  80% (264/331)                                 - Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (4s)
+ [========================>     ]  80% (265/331)                                 - Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (4s)
+ [========================>     ]  80% (266/331)                                 \ Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (4s)
+ [========================>     ]  81% (267/331)                                 \ Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (4s)
+ [========================>     ]  81% (268/331)                                 \ Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (4s)
+ [========================>     ]  81% (269/331)                                 \ Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (4s)
+ [========================>     ]  81% (269/331)                                 \ Installing BMC firmware (13s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (4s)
+ [========================>     ]  82% (270/331)                                 | Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (4s)
+ [========================>     ]  82% (271/331)                                 | Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (4s)
+ [========================>     ]  82% (272/331)                                 | Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (4s)
+ [========================>     ]  82% (273/331)                                 | Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (4s)
+ [========================>     ]  83% (274/331)                                 | Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (4s)
+ [========================>     ]  83% (274/331)                                 / Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (4s)
+ [========================>     ]  83% (275/331)                                 / Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (3s)
+ [=========================>    ]  83% (276/331)                                 / Installing BMC firmware (14s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (3s)
+ [=========================>    ]  84% (277/331)                                 - Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (3s)
+ [=========================>    ]  84% (277/331)                                 - Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (3s)
+ [=========================>    ]  84% (278/331)                                 - Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (3s)
+ [=========================>    ]  84% (279/331)                                 - Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (3s)
+ [=========================>    ]  85% (280/331)                                 - Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (3s)
+ [=========================>    ]  85% (280/331)                                 - Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (3s)
+ [=========================>    ]  85% (281/331)                                 \ Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (3s)
+ [=========================>    ]  85% (282/331)                                 \ Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (3s)
+ [=========================>    ]  85% (283/331)                                 \ Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (3s)
+ [=========================>    ]  85% (283/331)                                 \ Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (3s)
+ [=========================>    ]  86% (284/331)                                 \ Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (3s)
+ [=========================>    ]  86% (284/331)                                 \ Installing BMC firmware (15s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (3s)
+ [=========================>    ]  86% (285/331)                                 | Installing BMC firmware (16s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (3s)
+ [=========================>    ]  86% (286/331)                                 | Installing BMC firmware (16s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (3s)
+ [==========================>   ]  87% (287/331)                                 | Installing BMC firmware (16s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (3s)
+ [==========================>   ]  87% (287/331)                                 | Installing BMC firmware (16s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (3s)
+ [==========================>   ]  87% (288/331)                                 | Installing BMC firmware (16s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (3s)
+ [==========================>   ]  87% (288/331)                                 / Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (3s)
+ [==========================>   ]  87% (288/331)                                 / Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (3s)
+ [==========================>   ]  88% (290/331)                                 / Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (3s)
+ [==========================>   ]  88% (291/331)                                 / Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (3s)
+ [==========================>   ]  88% (291/331)                                 / Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (2s)
+ [==========================>   ]  88% (292/331)                                 - Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (2s)
+ [==========================>   ]  88% (292/331)                                 - Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (2s)
+ [==========================>   ]  89% (293/331)                                 - Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (2s)
+ [==========================>   ]  89% (294/331)                                 - Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (2s)
+ [==========================>   ]  89% (295/331)                                 - Installing BMC firmware (17s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (2s)
+ [==========================>   ]  89% (296/331)                                 \ Installing BMC firmware (18s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (2s)
+ [==========================>   ]  90% (297/331)                                 \ Installing BMC firmware (18s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (2s)
+ [===========================>  ]  90% (298/331)                                 \ Installing BMC firmware (18s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (2s)
+ [===========================>  ]  90% (298/331)                                 \ Installing BMC firmware (18s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (2s)
+ [===========================>  ]  90% (299/331)                                 | Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (2s)
+ [===========================>  ]  91% (300/331)                                 | Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (2s)
+ [===========================>  ]  91% (301/331)                                 | Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (2s)
+ [===========================>  ]  91% (302/331)                                 | Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (2s)
+ [===========================>  ]  92% (303/331)                                 / Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (2s)
+ [===========================>  ]  92% (304/331)                                 / Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (2s)
+ [===========================>  ]  92% (305/331)                                 / Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (2s)
+ [===========================>  ]  92% (306/331)                                 / Installing BMC firmware (19s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (2s)
+ [===========================>  ]  93% (307/331)                                 - Installing BMC firmware (20s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (1s)
+ [===========================>  ]  93% (308/331)                                 - Installing BMC firmware (20s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (1s)
+ [============================> ]  93% (309/331)                                 - Installing BMC firmware (20s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (1s)
+ [============================> ]  94% (310/331)                                 \ Installing BMC firmware (21s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (1s)
+ [============================> ]  94% (310/331)                                 \ Installing BMC firmware (21s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (1s)
+ [============================> ]  94% (312/331)                                 \ Installing BMC firmware (21s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (1s)
+ [============================> ]  95% (313/331)                                 \ Installing BMC firmware (21s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (1s)
+ [============================> ]  95% (313/331)                                 \ Installing BMC firmware (21s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (1s)
+ [============================> ]  95% (314/331)                                 \ Installing BMC firmware (21s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (1s)
+ [============================> ]  95% (314/331)                                 | Installing BMC firmware (22s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (1s)
+ [============================> ]  95% (315/331)                                 | Installing BMC firmware (22s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (1s)
+ [============================> ]  95% (316/331)                                 | Installing BMC firmware (22s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (1s)
+ [============================> ]  95% (316/331)                                 | Installing BMC firmware (22s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (1s)
+ [============================> ]  96% (317/331)                                 | Installing BMC firmware (22s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ - Programming blocks (1s)
+ [============================> ]  96% (318/331)                                 / Installing BMC firmware (23s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (1s)
+ [============================> ]  96% (319/331)                                 / Installing BMC firmware (23s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (1s)
+ [=============================>]  97% (320/331)                                 / Installing BMC firmware (23s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (1s)
+ [=============================>]  97% (320/331)                                 / Installing BMC firmware (23s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (1s)
+ [=============================>]  97% (321/331)                                 / Installing BMC firmware (23s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (1s)
+ [=============================>]  97% (321/331)                                 - Installing BMC firmware (24s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ \ Programming blocks (1s)
+ [=============================>]  97% (321/331)                                 - Installing BMC firmware (24s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (1s)
+ [=============================>]  98% (323/331)                                 - Installing BMC firmware (24s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (1s)
+ [=============================>]  98% (323/331)                                 - Installing BMC firmware (24s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (0s)
+ [=============================>]  98% (324/331)                                 - Installing BMC firmware (24s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (0s)
+ [=============================>]  98% (325/331)                                 \ Installing BMC firmware (25s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ | Programming blocks (0s)
+ [=============================>]  98% (325/331)                                 \ Installing BMC firmware (25s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (0s)
+ [=============================>]  98% (326/331)                                 \ Installing BMC firmware (25s)
+ [========================>     ]  80% (4/5) Writing rootfs                     
+ / Programming blocks (0s)
+ [=============================>]  98% (326/331)                                 \ Installing BMC firmware (25s)
+ [========================>     ]  80% (4/5) Updating bootloader                 | Installing BMC firmware (0s)
+ [==============================] 100% (5/5) Updating bootloader                [+] DONE: Please remove the microSD card and reset the BMC.
