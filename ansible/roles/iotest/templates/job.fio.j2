@@ -1,0 +1,25 @@
+[global]
+blocksize=32KiB
+; buffered=0
+directory={{k3s_server_location}}
+ioengine=libaio
+numjobs=1
+size=10GiB
+
+[sequential-read]
+rw=read
+
+[sequential-write]
+rw=write
+
+[sequential-read-write]
+rw=rw
+
+[random-read]
+rw=randread
+
+[random-write]
+rw=randwrite
+
+[random-read-write]
+rw=randrw

@@ -57,9 +57,34 @@ Connect the USB-A slopt of the Turing Pi 2 biard to the USB-C slot of the CalDig
 
 Make sure you run as `root` on the host:
 
-    # echo -1 > /sys/module/usbcore/parameters/autosuspend
+    host# echo -1 > /sys/module/usbcore/parameters/autosuspend
 
 (Found in https://forum.radxa.com/t/rockpi-s-rkdeveloptool-creating-comm-object-failed/6746/4)
+
+Now follow the instructions from
+https://docs.turingpi.com/docs/turing-rk1-flashing-os#flashing-using-usb-cable
+
+First, on the BMC (in this example we're flashing node 4):
+
+    bmc# # tpi power -n 4 off
+    ok
+    # tpi usb -n 4 flash
+    ok
+    # tpi power -n 4 on
+    ok
+
+Then on the host check that `rkdeveloptool` sees the board:
+
+    host$ sudo rkdeveloptool ld
+    DevNo=1 Vid=0x2207,Pid=0x350b,LocationID=504    Maskrom
+    
+Now flash:
+
+    host$ sudo rkdeveloptool db /home/carlos/Downloads/turing-pi-2/rk1/MiniLoaderAll.bin 
+    Downloading bootloader succeeded.
+
+    host$ sudo rkdeveloptool wl 0x0 /home/carlos/Downloads/turing-pi-2/rk1/ubuntu-22.04.3-preinstalled-server-arm64-turing-rk1_v1.33.img
+    Write LBA from file (100%)
 
 
 ## MAC addresses
@@ -68,7 +93,8 @@ Turing Pi 2 BMC: 02:00:63:1d:d0:cb
 
 Set to 192.168.0.2 on my home router.
 
-Turing RK1: They seem to change after every flash!
+Turing RK1: They seem to change after first flash. Subsequent flashings do
+not seem to alter the MACs.
 
 Values after first flash:
 * 9a:06:f1:b4:ff:c1
@@ -80,7 +106,8 @@ Values after first flash:
 ## Kubernetes setup.
 
 Using k3s with:
-* Node `turingpi-node1` running as Kubernetes controller and worker, all pother nodes running as workers.
+* Node `turingpi-node1` running as Kubernetes controller and worker, all
+  other nodes running as workers.
 * Embedded SQLite hosted on the single controller node.
 * Flannel CNI with VXLAN backend.all
 * Cluster CIDR: 10.42.0.0/16 (the default one for k3s)

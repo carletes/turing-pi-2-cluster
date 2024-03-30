@@ -1,0 +1,17 @@
+---
+- name: Copy `fio` job
+  ansible.builtin.template:
+    src: job.fio.j2
+    dest: "{{ k3s_server_location }}/job.fio"
+
+- name: Run `fio`
+  ansible.builtin.command:
+    cmd: fio "{{ k3s_server_location }}/job.fio"
+  register: fio_result
+
+- name: Save test results
+  ansible.builtin.copy:
+    content: "{{ fio_result.stdout }}"
+    dest: "{{ inventory_hostname }}-fio-result.txt"
+  delegate_to: 127.0.0.1
+  become: false

@@ -34,6 +34,8 @@
     name: "{{ item }}"
     state: present
   loop:
+    - aptitude
+    - fio
     - lvm2
     - parted
     - strace
