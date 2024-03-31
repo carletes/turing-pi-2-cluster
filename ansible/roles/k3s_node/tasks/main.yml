@@ -3,6 +3,13 @@
   ansible.builtin.hostname:
     name: '{{ ansible_host }}'
 
+- name: Add cluster node entries in `/etc/hosts`
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    create: true
+    line: "{{ hostvars[item]['ansible_default_ipv4']['address'] }} {{ hostvars[item]['inventory_hostname'] }}"
+  loop: "{{ query('inventory_hostnames', 'all') }}"
+
 - name: Set up time synchronisation
   block:
     - name: Ensure systemd-timesyncd is installed

@@ -1,0 +1,4 @@
+---
+data-dir: {{ k3s_data_dir }}
+protect-kernel-defaults: {{ "true" if k3s_protect_kernel_defaults else "false" }}
+server: https://{{ api_endpoint_host }}:{{ api_endpoint_port }}

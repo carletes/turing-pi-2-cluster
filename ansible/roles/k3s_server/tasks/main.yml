@@ -47,9 +47,9 @@
         INSTALL_K3S_SKIP_START: "true"
         INSTALL_K3S_VERSION: "{{ k3s_version }}"
 
-- name: Initiialise server
+- name: Initiialise k3s server
   block:
-    - name: Copy system k3s server unit file
+    - name: Copy systemd k3s server unit file
       ansible.builtin.template:
         src: "k3s.service.j2"
         dest: "/etc/systemd/system/k3s.service"
@@ -57,7 +57,7 @@
         group: root
         mode: 0644
 
-    - name: Copy system k3s server env file
+    - name: Copy systemd k3s server env file
       ansible.builtin.template:
         src: "k3s.service.env.j2"
         dest: "/etc/systemd/system/k3s.service.env"
@@ -82,6 +82,6 @@
 
     - name: Change server address in kubeconfig on control node
       ansible.builtin.shell: |
-        KUBECONFIG={{ local_kubeconfig_path }} kubectl config set-cluster default --server=https://{{ inventory_hostname }}:6443
+        KUBECONFIG={{ local_kubeconfig_path }} kubectl config set-cluster default --server=https://{{ api_endpoint_host }}:{{ api_endpoint_port }}
       delegate_to: 127.0.0.1
       become: false
