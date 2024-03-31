@@ -2,11 +2,11 @@
 - name: Copy `fio` job
   ansible.builtin.template:
     src: job.fio.j2
-    dest: "{{ k3s_server_location }}/job.fio"
+    dest: "{{ k3s_data_dir }}/job.fio"
 
 - name: Run `fio`
   ansible.builtin.command:
-    cmd: fio "{{ k3s_server_location }}/job.fio"
+    cmd: fio "{{ k3s_data_dir }}/job.fio"
   register: fio_result
 
 - name: Save test results

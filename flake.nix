@@ -15,6 +15,7 @@
             ansible
             kubectl
             minicom
+            openssl
             python3
             rkdeveloptool
 

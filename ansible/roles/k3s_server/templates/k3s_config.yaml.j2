@@ -1,0 +1,10 @@
+---
+cluster-cidr: {{ k3s_cluster_cidr }}
+data-dir: {{ k3s_data_dir }}
+egress-selector-mode: {{ k3s_egress_selector_mode }}
+flannel_backend: {{ k3s_flannel_backend }}
+prefer-bundled-bin: {{ "true" if k3s_prefer_bundled_bin else "false" }}
+protect-kernel-defaults: {{ "true" if k3s_protect_kernel_defaults else "false" }}
+secrets-encryption: {{ "true" if k3s_secrets_encryption else "false" }}
+service-cidr: {{ k3s_service_cidr }}
+servicelb-namespace: {{ k3s_servicelb_namespace }}

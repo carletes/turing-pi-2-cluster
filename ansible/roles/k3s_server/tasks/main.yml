@@ -1,0 +1,87 @@
+---
+- name: Install k3s config file
+  block:
+    - name: Create config dir
+      ansible.builtin.file:
+        path: "{{ k3s_config_file | dirname }}"
+        mode: 0755
+        owner: root
+        group: root
+        state: directory
+
+    - name: Copy file
+      ansible.builtin.template:
+        src: k3s_config.yaml.j2
+        dest: "{{ k3s_config_file }}"
+        owner: root
+        group: root
+        mode: 0644
+
+- name: Get k3s installed version
+  ansible.builtin.command: k3s --version
+  register: k3s_version_output
+  changed_when: false
+  ignore_errors: true
+
+- name: Set k3s installed version
+  when: k3s_version_output.rc == 0
+  ansible.builtin.set_fact:
+    installed_k3s_version: "{{ k3s_version_output.stdout_lines[0].split(' ')[2] }}"
+
+- name: Download artefact only if needed
+  when: k3s_version_output.rc != 0 or installed_k3s_version is version(k3s_version, '<')
+  block:
+    - name: Download k3s install script
+      ansible.builtin.get_url:
+        url: https://get.k3s.io/
+        timeout: 120
+        dest: /usr/local/bin/k3s-install.sh
+        owner: root
+        group: root
+        mode: 0755
+
+    - name: Download k3s binary
+      ansible.builtin.command:
+        cmd: /usr/local/bin/k3s-install.sh
+      environment:
+        INSTALL_K3S_SKIP_START: "true"
+        INSTALL_K3S_VERSION: "{{ k3s_version }}"
+
+- name: Initiialise server
+  block:
+    - name: Copy system k3s server unit file
+      ansible.builtin.template:
+        src: "k3s.service.j2"
+        dest: "/etc/systemd/system/k3s.service"
+        owner: root
+        group: root
+        mode: 0644
+
+    - name: Copy system k3s server env file
+      ansible.builtin.template:
+        src: "k3s.service.env.j2"
+        dest: "/etc/systemd/system/k3s.service.env"
+        owner: root
+        group: root
+        mode: 0644
+
+    - name: Enable and check k3s service
+      ansible.builtin.systemd:
+        name: k3s
+        daemon_reload: true
+        state: started
+        enabled: true
+
+- name: Apply k3s kubeconfig to control node
+  block:
+    - name: Fetch kubeconfig to control node
+      ansible.builtin.fetch:
+        src: /etc/rancher/k3s/k3s.yaml
+        dest: "{{ local_kubeconfig_path }}"
+        flat: true
+
+    - name: Change server address in kubeconfig on control node
+      ansible.builtin.shell: |
+        KUBECONFIG={{ local_kubeconfig_path }} kubectl config set-cluster default --server=https://{{ inventory_hostname }}:6443
+      delegate_to: 127.0.0.1
+      become: false

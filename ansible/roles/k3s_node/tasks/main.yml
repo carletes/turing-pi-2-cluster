@@ -29,15 +29,24 @@
       vm.overcommit_memory: 1
       vm.panic_on_oom: 0
 
+- name: Enable IPv4 forwarding
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    value: "1"
+    state: present
+    reload: true
+
 - name: Install system packages
   ansible.builtin.package:
     name: "{{ item }}"
     state: present
   loop:
     - aptitude
+    - file
     - fio
     - lvm2
     - parted
+    - policycoreutils
     - strace
     - tcpdump
 
@@ -75,7 +84,7 @@
     - name: Mount k3s state filesystem
       ansible.posix.mount:
         src: /dev/k3s/lib
-        path: "{{ k3s_server_location }}"
+        path: "{{ k3s_data_dir }}"
         fstype: xfs
         opts: noatime
         state: mounted

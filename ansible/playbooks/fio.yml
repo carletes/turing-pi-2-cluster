@@ -4,5 +4,5 @@
   gather_facts: true
   become: true
   roles:
-    - role: node
+    - role: k3s_node
     - role: iotest
