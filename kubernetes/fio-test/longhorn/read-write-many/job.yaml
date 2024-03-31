@@ -1,0 +1,5 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fio-test-read-write-many-template

@@ -1,0 +1,38 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fio-test-template
+spec:
+  suspend: true
+  completions: 1
+  parallelism: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: fio
+          image: carletes/fio-aarch64-linux:l5kcz5q7w09r0wnap0m9f6bc1rh787l5
+          command:
+            - /bin/fio
+            - /etc/fio/job.fio
+
+          volumeMounts:
+            - name: data
+              mountPath: /data
+
+            - name: jobs
+              mountPath: /etc/fio
+              readOnly: true
+
+          securityContext:
+            readOnlyRootFilesystem: true
+
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: fio-test
+
+        - name: jobs
+          configMap:
+            name: fio-jobs

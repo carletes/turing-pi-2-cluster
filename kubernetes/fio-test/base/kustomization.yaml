@@ -1,0 +1,12 @@
+---
+resources:
+  - job.yaml
+  - pvc.yaml
+
+configMapGenerator:
+  - name: fio-jobs
+    files:
+      - job.fio
+
+commonLabels:
+  app: fio-tests

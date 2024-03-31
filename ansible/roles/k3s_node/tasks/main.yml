@@ -51,11 +51,14 @@
     - aptitude
     - file
     - fio
+    - jq
     - lvm2
     - parted
     - policycoreutils
     - strace
     - tcpdump
+    - open-iscsi
+    - nfs-common
 
 - name: Initlialise storage disk
   block:
@@ -66,6 +69,18 @@
         label: gpt
         number: 1
         part_end: 100GiB
+        flags:
+          - lvm
+        state: present
+
+    - name: Create storage PV
+      community.general.parted:
+        name: storage
+        device: "{{ storage_device }}"
+        label: gpt
+        number: 2
+        part_start: 100GiB
+        part_end: 100%
         flags:
           - lvm
         state: present
@@ -92,6 +107,32 @@
       ansible.posix.mount:
         src: /dev/k3s/lib
         path: "{{ k3s_data_dir }}"
+        fstype: xfs
+        opts: noatime
+        state: mounted
+
+    - name: Create storage VG
+      community.general.lvg:
+        vg: storage
+        pvs: "{{ storage_device }}p2"
+        pvresize: true
+        state: active
+
+    - name: Create Longhorm LV
+      community.general.lvol:
+        lv: longhorn
+        vg: storage
+        size: 50%VG
+
+    - name: Create Longhorn filesystem
+      community.general.filesystem:
+        dev: /dev/storage/longhorn
+        fstype: xfs
+
+    - name: Mount Longhorn filesystem
+      ansible.posix.mount:
+        src: /dev/storage/longhorn
+        path: /var/lib/longhorn
         fstype: xfs
         opts: noatime
         state: mounted

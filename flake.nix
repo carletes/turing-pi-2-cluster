@@ -15,6 +15,7 @@
             ansible
             kubectl
             kubernetes-helm
+            kustomize
             minicom
             openssl
             python3
@@ -25,7 +26,38 @@
           ];
 
           shellHook = ''
+            export KUBECONFIG=~/.kube/turingpi.yaml
           '';
         };
-      });
+
+        packages =
+          let
+            buildFio = (arch:
+              let
+                pkgs = import nixpkgs { inherit system; crossSystem = arch; };
+              in
+              pkgs.dockerTools.buildLayeredImage {
+                name = "docker.io/carletes/fio-${arch}";
+
+                contents = [
+                  pkgs.bash
+                  pkgs.coreutils
+                  pkgs.fio
+                ];
+
+                config = {
+                  Cmd = [
+                    "${pkgs.bash}/bin/bash"
+                  ];
+                  WorkingDir = "/";
+                };
+              }
+            );
+          in
+          {
+            fio-image = buildFio "aarch64-linux";
+            fio-image-native = buildFio system;
+          };
+      }
+    );
 }

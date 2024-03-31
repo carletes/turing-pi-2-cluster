@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+
+import argparse
+import json
+import subprocess
+import sys
+
+
+def run(*args, **kwargs):
+    cmdline = " ".join(str(a) for a in args)
+    print("+ {}".format(cmdline), file=sys.stderr)
+
+    popen_kwargs = dict(kwargs)
+    popen_kwargs["shell"] = True
+    popen_kwargs["stdout"] = subprocess.PIPE
+    popen_kwargs["input"] = kwargs.get("input")
+    p = subprocess.run(cmdline, **popen_kwargs)
+    return p.returncode, p.stdout.decode("utf-8").strip()
+
+
+def fio_test(job_template, namespace):
+    job_name = "fio-test"
+    run("kubectl -n", namespace, "delete job", job_name)
+
+    rc, job = run("kubectl -n", namespace, "get job", job_template, "-o json")
+    if rc:
+        return rc
+
+    job = json.loads(job)
+    for k in (
+        "annotations",
+        "creationTimestamp",
+        "generation",
+        "resourceVersion",
+        "uid",
+    ):
+        del job["metadata"][k]
+
+    for k in ("selector", "suspend"):
+        del job["spec"][k]
+
+    del job["spec"]["template"]["metadata"]
+
+    del job["status"]
+    job["metadata"]["name"] = job_name
+    job = json.dumps(job, indent=2)
+
+    rc, output = run("kubectl -n", namespace, "apply -f -", input=job.encode("utf-8"))
+    if rc:
+        print(job, file=sys.stderr)
+        return rc
+
+    print(output)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("template")
+    p.add_argument("--namespace", default="fio-tests")
+    args = p.parse_args()
+    return fio_test(args.template, args.namespace)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

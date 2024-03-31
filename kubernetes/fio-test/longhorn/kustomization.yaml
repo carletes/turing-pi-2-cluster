@@ -1,0 +1,88 @@
+---
+resources:
+  - ../base
+  - read-write-many
+  - local
+
+namespace: fio-tests
+
+patches:
+  - target:
+      kind: PersistentVolumeClaim
+      name: fio-test
+    patch: |
+      - op: add
+        path: /spec/storageClassName
+        value: longhorn-default
+
+      - op: add
+        path: /spec/accessModes
+        value:
+          - ReadWriteOnce
+
+replacements:
+  - source:
+      kind: PersistentVolumeClaim
+      name: fio-test
+      fieldPath: spec.resources
+    targets:
+      - select:
+          kind: PersistentVolumeClaim
+          name: fio-test-read-write-many
+        fieldPaths:
+          - spec.resources
+        options:
+          create: true
+
+      - select:
+          kind: PersistentVolumeClaim
+          name: fio-test-local
+        fieldPaths:
+          - spec.resources
+        options:
+          create: true
+
+  - source:
+      kind: Job
+      name: fio-test-template
+      fieldPath: spec
+    targets:
+      - select:
+          kind: Job
+          name: fio-test-read-write-many-template
+        fieldPaths:
+          - spec
+        options:
+          create: true
+
+      - select:
+          kind: Job
+          name: fio-test-local-template
+        fieldPaths:
+          - spec
+        options:
+          create: true
+
+  - source:
+      kind: PersistentVolumeClaim
+      name: fio-test-read-write-many
+    targets:
+      - select:
+          kind: Job
+          name: fio-test-read-write-many-template
+        fieldPaths:
+          - spec.template.spec.volumes.[name=data].persistentVolumeClaim.claimName
+        options:
+          create: true
+
+  - source:
+      kind: PersistentVolumeClaim
+      name: fio-test-local
+    targets:
+      - select:
+          kind: Job
+          name: fio-test-local-template
+        fieldPaths:
+          - spec.template.spec.volumes.[name=data].persistentVolumeClaim.claimName
+        options:
+          create: true
