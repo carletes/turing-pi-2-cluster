@@ -8,3 +8,18 @@ protect-kernel-defaults: {{ "true" if k3s_protect_kernel_defaults else "false" }
 secrets-encryption: {{ "true" if k3s_secrets_encryption else "false" }}
 service-cidr: {{ k3s_service_cidr }}
 servicelb-namespace: {{ k3s_servicelb_namespace }}
+kube-apiserver-arg:
+  - 'admission-control-config-file={{ kube_apiserver_pod_security_admission_file }}'
+  - 'audit-log-maxage=30'
+  - 'audit-log-maxbackup=10'
+  - 'audit-log-maxsize=100'
+  - 'audit-log-path={{ kube_apiserver_audit_log_file }}'
+  - 'audit-policy-file={{ kube_apiserver_audit_policy_file }}'
+  - 'request-timeout=300s'
+  - 'service-account-lookup=true'
+kube-controller-manager-arg:
+  - 'terminated-pod-gc-threshold=10'
+  - 'use-service-account-credentials=true'
+kubelet-arg:
+  - 'streaming-connection-idle-timeout=5m'
+  - 'make-iptables-util-chains=true'

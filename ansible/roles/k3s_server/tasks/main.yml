@@ -1,4 +1,24 @@
 ---
+- name: Configure Kubernetes API
+  block:
+    - name: Create kube-apiserver audit directory
+      ansible.builtin.file:
+        path: "{{ kube_apiserver_audit_log_file | dirname }}"
+        mode: 0700
+        owner: root
+        group: root
+        state: directory
+
+    - name: Install kube-apiserver audit policy
+      ansible.builtin.copy:
+        src: audit-policy.yaml
+        dest: "{{ kube_apiserver_audit_policy_file }}"
+
+    - name: Install kube-apiserver pod security admission
+      ansible.builtin.copy:
+        src: pod-security-admission.yaml
+        dest: "{{ kube_apiserver_pod_security_admission_file }}"
+
 - name: Install k3s config file
   block:
     - name: Create config dir

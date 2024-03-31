@@ -25,6 +25,8 @@ k3s_cluster:
     k3s_servicelb_namespace: servicelb
     k3s_token: 43c531a841dde92ae654ab426fe2a832
     k3s_version: v1.29.3+k3s1
-
-    storage_device: /dev/nvme0n1
+    kube_apiserver_audit_log_file: /var/lib/rancher/k3s/server/logs/audit.log
+    kube_apiserver_audit_policy_file: /var/lib/rancher/k3s/server/audit-policy.yaml
+    kube_apiserver_pod_security_admission_file: /var/lib/rancher/k3s/server/pod-security-admisson.yaml
     local_kubeconfig_path: ~/.kube/turingpi.yaml
+    storage_device: /dev/nvme0n1
