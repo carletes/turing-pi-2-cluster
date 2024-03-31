@@ -14,6 +14,7 @@
           buildInputs = with pkgs; [
             ansible
             kubectl
+            kubernetes-helm
             minicom
             openssl
             python3
