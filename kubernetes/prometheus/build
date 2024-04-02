@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+set -eu -o pipefail
+
+prometheus_jsonnet="${1:-}"
+
+here=$(cd "$(dirname "$0")" && pwd)
+manifests="${here}/manifests"
+vendor="${here}/vendor"
+if [ "$prometheus_jsonnet" = "" ] ; then
+  prometheus_jsonnet="${here}/prometheus.jsonnet"
+fi
+
+# Make sure to start with a clean 'manifests' dir
+rm -rf "$manifests"
+mkdir -p "${manifests}/setup"
+
+jsonnet \
+  --jpath "$vendor" \
+  --multi "$manifests"  \
+  "$prometheus_jsonnet" | \
+  xargs -I{} sh -c 'cat {} | \
+  gojsontoyaml > {}.yaml; rm -f {}' -- {}

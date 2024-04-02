@@ -19,4 +19,5 @@ plugins:
         namespaces:
           - kube-system
           - longhorn-system
+          - monitoring
           - servicelb

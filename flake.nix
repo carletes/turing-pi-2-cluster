@@ -13,6 +13,10 @@
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             ansible
+            go-jsonnet
+            gojsontoyaml
+            jsonnet-bundler
+            jsonnet-language-server
             kubectl
             kubernetes-helm
             kustomize

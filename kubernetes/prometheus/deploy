@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+set -eux
+
+here=$(cd "$(dirname "$0")" && pwd)
+manifests=$(cd "${here}/manifests" && pwd)
+namespace=$(awk '/name:/{print $2}' < "${manifests}/setup/0namespace-namespace.yaml")
+
+kubectl apply --server-side -f "${manifests}/setup"
+kubectl wait \
+  --for condition=Established \
+  --all CustomResourceDefinition \
+  "--namespace=$namespace"
+kubectl apply -f "$manifests"
