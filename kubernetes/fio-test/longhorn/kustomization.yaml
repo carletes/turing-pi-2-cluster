@@ -3,6 +3,7 @@ resources:
   - ../base
   - read-write-many
   - local
+  - unreplicated
 
 namespace: fio-tests
 
@@ -42,6 +43,14 @@ replacements:
         options:
           create: true
 
+      - select:
+          kind: PersistentVolumeClaim
+          name: fio-test-unreplicated
+        fieldPaths:
+          - spec.resources
+        options:
+          create: true
+
   - source:
       kind: Job
       name: fio-test-template
@@ -50,6 +59,14 @@ replacements:
       - select:
           kind: Job
           name: fio-test-read-write-many-template
+        fieldPaths:
+          - spec
+        options:
+          create: true
+
+      - select:
+          kind: Job
+          name: fio-test-unreplicated-template
         fieldPaths:
           - spec
         options:
@@ -82,6 +99,18 @@ replacements:
       - select:
           kind: Job
           name: fio-test-local-template
+        fieldPaths:
+          - spec.template.spec.volumes.[name=data].persistentVolumeClaim.claimName
+        options:
+          create: true
+
+  - source:
+      kind: PersistentVolumeClaim
+      name: fio-test-unreplicated
+    targets:
+      - select:
+          kind: Job
+          name: fio-test-unreplicated-template
         fieldPaths:
           - spec.template.spec.volumes.[name=data].persistentVolumeClaim.claimName
         options:

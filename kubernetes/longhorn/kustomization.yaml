@@ -3,3 +3,4 @@ resources:
   - https://github.com/longhorn/longhorn/releases/download/v1.6.1/longhorn.yaml
   - sc-default.yaml
   - sc-local.yaml
+  - sc-unreplicated.yaml
