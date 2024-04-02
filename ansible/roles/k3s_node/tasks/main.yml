@@ -136,3 +136,17 @@
         fstype: xfs
         opts: noatime
         state: mounted
+
+    - name: Create Ceph LV
+      community.general.lvol:
+        lv: ceph
+        vg: storage
+        size: 50%VG
+
+    - name: Create Rook state dir
+      ansible.builtin.file:
+        path: /var/lib/rook
+        owner: root
+        group: root
+        mode: 0755
+        state: directory

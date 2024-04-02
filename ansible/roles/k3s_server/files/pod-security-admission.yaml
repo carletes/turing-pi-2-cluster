@@ -20,4 +20,5 @@ plugins:
           - kube-system
           - longhorn-system
           - monitoring
+          - rook-ceph
           - servicelb

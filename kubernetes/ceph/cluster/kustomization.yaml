@@ -1,0 +1,39 @@
+---
+resources:
+  - https://github.com/rook/rook/raw/v1.13.7/deploy/examples/csi/rbd/storageclass-ec.yaml
+  - https://github.com/rook/rook/raw/v1.13.7/deploy/examples/cluster.yaml
+
+namespace: rook-ceph
+
+# patches:
+#   - target:
+#       kind: StorageClass
+#       name: rook-ceph-block
+#     patch: |
+#       - op: replace
+#         path: /parameters/imageFeatures
+#         value: layering,fast-diff,object-map,deep-flatten,exclusive-lock
+#
+# - target:
+#     kind: CephCluster
+#     name: rook-ceph
+#   patch: |
+#     - op: replace
+#       path: /spec/csi/readAffinity/enabled
+#       value: true
+#
+#     - op: replace
+#       path: /spec/monitoring/enabled
+#       value: false
+#
+#     - op: replace
+#       path: /spec/storage/useAllDevices
+#       value: false
+#
+#     - op: replace
+#       path: /spec/storage/useAllNodes
+#       value: false
+#
+#     - op: add
+#       path: /spec/storage/deviceFilter
+#       value: /dev/storage/ceph

@@ -1,0 +1,16 @@
+---
+resources:
+  - https://github.com/rook/rook/raw/v1.13.7/deploy/examples/crds.yaml
+  - https://github.com/rook/rook/raw/v1.13.7/deploy/examples/common.yaml
+  - https://github.com/rook/rook/raw/v1.13.7/deploy/examples/operator.yaml
+
+namespace: rook-ceph
+
+patches:
+  - target:
+      kind: ConfigMap
+      name: rook-ceph-operator-config
+    patch: |
+      - op: replace
+        path: /data/ROOK_LOG_LEVEL
+        value: DEBUG
