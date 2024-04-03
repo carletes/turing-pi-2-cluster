@@ -1,0 +1,12 @@
+{
+	"CN": "Turing Pi cluster CA",
+	"key": {
+		"algo": "rsa",
+		"size": 2048
+	},
+	"names": [
+		{
+			"O": "Turing Pi cluster"
+		}
+	]
+}

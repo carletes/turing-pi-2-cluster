@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -eux -o pipefail
+
+cilium install \
+  --values /etc/cilium/cilium-install-helm-values.yaml \
+  "$@"

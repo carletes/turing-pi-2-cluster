@@ -1,0 +1,40 @@
+---
+# Ansible template file generated with:
+#
+#     cilium install \
+#       --helm-set ipam.mode=kubernetes \
+#       --helm-set routingMode=native \
+#       --helm-set autoDirectNodeRoutes=true \
+#       --helm-set bpf.masquerade=true \
+#       --helm-set ipv4NativeRoutingCIDR=10.42.0.0/16 \
+#       --helm-set l2announcements.enabled=true \
+#       --helm-set k8sClientRateLimit.qps=10 \
+#       --helm-set k8sClientRateLimit.burst=20 \
+#       --helm-set l2announcements.leaseDuration=3s \
+#       --helm-set l2announcements.leaseRenewDeadline=1s \
+#       --helm-set l2announcements.leaseRetryPeriod=200ms \
+#       --dry-run-helm-values
+#
+# on node `turingpi-node1` as user `root`.
+autoDirectNodeRoutes: true
+bpf:
+  masquerade: true
+cluster:
+  name: kubernetes
+ipam:
+  mode: kubernetes
+ipv4NativeRoutingCIDR: {{ kubeadm_pods_subnet }}
+k8sClientRateLimit:
+  burst: 20
+  qps: 10
+k8sServiceHost: {{ api_endpoint_address }}
+k8sServicePort: {{ api_endpoint_port }}
+kubeProxyReplacement: true
+l2announcements:
+  enabled: true
+  leaseDuration: 3s
+  leaseRenewDeadline: 1s
+  leaseRetryPeriod: 200ms
+operator:
+  replicas: 1
+routingMode: native

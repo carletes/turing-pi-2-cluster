@@ -1,0 +1,6 @@
+---
+- name: Set up kubeadm
+  import_tasks: kubeadm.yml
+
+- name: Set up Cilium install
+  import_tasks: cilium.yml

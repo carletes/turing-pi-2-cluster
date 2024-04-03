@@ -105,18 +105,52 @@ Values after first flash:
 
 ## Kubernetes setup.
 
-Using k3s with:
-* Node `turingpi-node1` running as Kubernetes controller and worker, all
-  other nodes running as workers.
-* Embedded SQLite hosted on the single controller node.
-* Flannel CNI with VXLAN backend.all
-* Cluster CIDR: 10.42.0.0/16 (the default one for k3s)
-* Service CIDR: 10.43.0.0/16 (the default one for k3s)
+Using stock Kubernetes 1.29 installed with `kubeadm`. Container runtime:
+`containerd`, with `systemd` cgroups driver.
 
-The following k3s add-ons are enabled:
-* ServiceLB load balancer
-* Traeffik ingress controller.
-* Default cloud controller manager
-* kube-proxy
-* Network policy controller
-* Helm controller (needed to tweak Traeffik)
+
+### kubeadm
+
+Since we'll be installing Cilium as our CNI, we'll skip the installatin of
+Kubernetes' `kube-proxy` (see helper script `/usr/local/bin/kubeadm-init`
+in the controller node).
+
+The installation is still a manual process. In the controller node, run the
+`/usr/local/bin/kubeadm-init` script:
+
+    # /usr/local/bin/kubeadm-init
+    + kubeadm init --config /etc/kubernetes/kubeadm-config.yaml --skip-phases=addon/kube-proxy
+    [..]
+    Then you can join any number of worker nodes by running the following on each as root:
+
+    kubeadm join 192.168.0.11:6443 --token 0iamox.8kg9e3zdfmaaoujr \
+            --discovery-token-ca-cert-hash sha256:3fa60d386a2f8d338c01733c2249039b9689fa4b6b92753acc01c43238b087c7
+
+
+Then run `kubeadm join` as instructed by the output of the `kubeadm-init`
+script execution.
+
+Once all nodes are created, remove the `NoSchedule` taint from the controller
+node:
+
+    # kubectl taint node turingpi-node1 node-role.kubernetes.io/control-plane=:NoSchedule-
+
+
+### Cilium
+
+Using Cilium with the following features:
+* native routing (no encapsulation),
+* Kubernetes IPAM mode,
+* eBPF-based masquerading,
+* L2 announcements,
+* LoadBalancer IPAM
+
+Run the `/usr/local/bin/cilium-install` helper script on the Kubernetes
+controller node to install Cilium:
+
+    # /usr/local/bin/cilium-install
+
+Once Cilium has been installed and it's running, configure the L2 announcement
+and LB IPAM:
+
+    $ kustomize build ./kubernetes/cilium | kubectl apply -f -

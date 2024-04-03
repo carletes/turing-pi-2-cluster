@@ -1,0 +1,81 @@
+---
+- name: Install containerd configuration
+  block:
+    - name: Create containerd configuration directory
+      ansible.builtin.file:
+        path: /etc/containerd
+        owner: root
+        group: root
+        mode: 0755
+        state: directory
+
+    - name: Copy containerd configuration file
+      ansible.builtin.copy:
+        src: containerd/config.toml
+        dest: /etc/containerd/config.toml
+
+- name: Install containerd
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - containerd
+
+- name: Set up Kubernetes package repository
+  block:
+    - name: Install dependent packages
+      ansible.builtin.package:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - apt-transport-https
+        - ca-certificates
+        - curl
+        - ebtables
+        - ethtool
+        - gpg
+
+    - name: Create /etc/apt/keyrings
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        owner: root
+        group: root
+        mode: 0755
+        state: directory
+
+    - name: Fetch package repository key
+      ansible.builtin.shell:
+        cmd: |
+          if [ ! -r /etc/apt/keyrings/kubernetes-apt-keyring.gpg ] ; then
+            curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key |
+            gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+          fi
+
+    - name: Copy APT source file
+      ansible.builtin.copy:
+        src: apt-sources/kubernetes.list
+        dest: /etc/apt/sources.list.d/kubernetes.list
+
+    - name: Update APT repositories
+      ansible.builtin.apt:
+        update_cache: true
+
+- name: Install Kubernetes packages
+  block:
+    - name: Install packages
+      ansible.builtin.package:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - kubeadm
+        - kubectl
+        - kubelet
+
+    - name: Hold packages
+      ansible.builtin.dpkg_selections:
+        name: "{{ item }}"
+        selection: hold
+      loop:
+        - kubeadm
+        - kubectl
+        - kubelet

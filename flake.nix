@@ -13,6 +13,7 @@
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             ansible
+            cfssl
             go-jsonnet
             gojsontoyaml
             jsonnet-bundler

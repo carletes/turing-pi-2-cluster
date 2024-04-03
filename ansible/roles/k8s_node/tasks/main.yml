@@ -1,0 +1,9 @@
+---
+- name: System-level setup
+  import_tasks: system.yml
+
+- name: Prepare Kubernetes installation
+  import_tasks: kubernetes.yml
+
+- name: Prepare Cilium installation
+  import_tasks: cilium.yml

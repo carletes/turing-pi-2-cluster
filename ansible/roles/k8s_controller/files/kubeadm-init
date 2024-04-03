@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+set -eux -o pipefail
+
+kubeadm init \
+  --config /etc/kubernetes/kubeadm-config.yaml \
+  --skip-phases=addon/kube-proxy \
+  "$@"

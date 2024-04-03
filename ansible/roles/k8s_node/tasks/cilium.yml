@@ -1,0 +1,20 @@
+---
+- name: Download Cilium CLI archive
+  ansible.builtin.get_url:
+    url: https://github.com/cilium/cilium-cli/releases/download/v0.16.4/cilium-linux-arm64.tar.gz
+    dest: /tmp/cilium.tar.gz
+
+- name: Untar Cilium CLI archive
+  ansible.builtin.unarchive:
+    src: /tmp/cilium.tar.gz
+    dest: /tmp
+    remote_src: true
+
+- name: Copy Cilium CLI binary
+  ansible.builtin.copy:
+    src: /tmp/cilium
+    dest: /usr/local/bin/cilium
+    owner: root
+    group: root
+    mode: 0755
+    remote_src: true

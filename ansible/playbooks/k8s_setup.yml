@@ -1,0 +1,19 @@
+---
+- name: Cluster preparation
+  hosts: all
+  gather_facts: true
+  become: true
+  roles:
+    - role: k8s_node
+
+- name: Set up Kubernetes controller.
+  hosts: controllers
+  become: true
+  roles:
+    - role: k8s_controller
+
+# - name: Set up Kubernetes workers
+#   hosts: workers
+#   become: true
+#   roles:
+#     - role: k8s_controller

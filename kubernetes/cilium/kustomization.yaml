@@ -1,0 +1,6 @@
+---
+resources:
+  - ip-pool.yaml
+  - l2-announcement-policy.yaml
+
+namespace: kube-system

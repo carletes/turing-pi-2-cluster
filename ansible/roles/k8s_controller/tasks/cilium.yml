@@ -1,0 +1,23 @@
+---
+- name: Install Cilium configuration
+  block:
+    - name: Create Cilium configuration directory
+      ansible.builtin.file:
+        path: /etc/cilium
+        owner: root
+        group: root
+        mode: 0755
+        state: directory
+
+    - name: Copy Cilium Helm values file
+      ansible.builtin.template:
+        src: cilium-install-helm-values.yaml.j2
+        dest: /etc/cilium/cilium-install-helm-values.yaml
+
+- name: Copy Cilium install wrapper
+  ansible.builtin.copy:
+    src: cilium-install
+    dest: /usr/local/bin/cilium-install
+    owner: root
+    group: root
+    mode: 0755

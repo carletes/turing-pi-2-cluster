@@ -1,0 +1,17 @@
+{
+	"CN": "turingpi-cluster",
+	"hosts": [
+		"alerts.turingpi",
+		"monitoring.turingpi",
+		"prometheus.turingpi"
+	],
+	"key": {
+		"algo": "rsa",
+		"size": 2048
+	},
+	"names": [
+		{
+			"O": "Turing Pi cluster"
+		}
+	]
+}

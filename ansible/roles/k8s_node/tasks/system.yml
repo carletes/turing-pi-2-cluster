@@ -1,0 +1,158 @@
+---
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: '{{ ansible_host }}'
+
+- name: Add cluster node entries in `/etc/hosts`
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    create: true
+    line: "{{ hostvars[item]['ansible_default_ipv4']['address'] }} {{ hostvars[item]['inventory_hostname'] }}"
+  loop: "{{ query('inventory_hostnames', 'all') }}"
+
+- name: Set up time synchronisation
+  block:
+    - name: Ensure systemd-timesyncd is installed
+      ansible.builtin.package:
+        name: systemd-timesyncd
+        state: present
+
+    - name: Run systemd-timesyncd
+      ansible.builtin.systemd_service:
+        name: systemd-timesyncd
+        enabled: true
+
+- name: Disable swap
+  ansible.builtin.systemd_service:
+    name: swapfile.swap
+    enabled: false
+    masked: true
+    state: stopped
+
+- name: Enable required kernel modules
+  community.general.modprobe:
+    name: "{{ item }}"
+    persistent: present
+    state: present
+  loop:
+    - br_netfilter
+    - overlay
+
+- name: Set required sysctl params.
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+  loop: "{{ entries | dict2items }}"
+  vars:
+    entries:
+      net.bridge.bridge-nf-call-ip6tables: 1
+      net.bridge.bridge-nf-call-iptables: 1
+      net.ipv4.ip_forward: 1
+
+
+- name: Set safe sysctl defaults (https://docs.k3s.io/security/hardening-guide#ensure-protect-kernel-defaults-is-set)
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+  loop: "{{ entries | dict2items }}"
+  vars:
+    entries:
+      kernel.panic: 10
+      kernel.panic_on_oops: 1
+      vm.overcommit_memory: 1
+      vm.panic_on_oom: 0
+
+- name: Install system packages
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - aptitude
+    - file
+    - fio
+    - jq
+    - lvm2
+    - parted
+    - strace
+    - tcpdump
+
+- name: Initlialise storage disk
+  block:
+    - name: Create k8s PV
+      community.general.parted:
+        name: k3s
+        device: "{{ storage_device }}"
+        label: gpt
+        number: 1
+        part_end: 100GiB
+        flags:
+          - lvm
+        state: present
+
+    - name: Create storage PV
+      community.general.parted:
+        name: storage
+        device: "{{ storage_device }}"
+        label: gpt
+        number: 2
+        part_start: 100GiB
+        part_end: 100%
+        flags:
+          - lvm
+        state: present
+
+    - name: Create k8s VG
+      community.general.lvg:
+        vg: k8s
+        pvs: "{{ storage_device }}p1"
+        pvresize: true
+        state: active
+
+    - name: Create containerd root LV
+      community.general.lvol:
+        lv: containerd
+        vg: k8s
+        size: 100%VG
+
+    - name: Create containerd root filesystem
+      community.general.filesystem:
+        dev: /dev/k8s/containerd
+        fstype: xfs
+
+    - name: Mount containerd root filesystem
+      ansible.posix.mount:
+        src: /dev/k8s/containerd
+        path: /var/lib/containerd
+        fstype: xfs
+        opts: noatime
+        state: mounted
+
+  # - name: Create storage VG
+  #   community.general.lvg:
+  #     vg: storage
+  #     pvs: "{{ storage_device }}p2"
+  #     pvresize: true
+  #     state: active
+  #
+  # - name: Create Longhorm LV
+  #   community.general.lvol:
+  #     lv: longhorn
+  #     vg: storage
+  #     size: 50%VG
+  #
+  # - name: Create Longhorn filesystem
+  #   community.general.filesystem:
+  #     dev: /dev/storage/longhorn
+  #     fstype: xfs
+  #
+  # - name: Mount Longhorn filesystem
+  #   ansible.posix.mount:
+  #     src: /dev/storage/longhorn
+  #     path: /var/lib/longhorn
+  #     fstype: xfs
+  #     opts: noatime
+  #     state: mounted

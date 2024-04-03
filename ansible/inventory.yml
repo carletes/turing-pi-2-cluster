@@ -1,32 +1,35 @@
 ---
-k3s_cluster:
+k8s_cluster:
   children:
-    servers:
+    controllers:
       hosts:
         turingpi-node1:
 
 
-    agents:
+    workers:
       hosts:
         turingpi-node[2:4]:
 
   vars:
+    api_endpoint_address: 192.168.0.11
     api_endpoint_host: turingpi-node1
     api_endpoint_port: 6443
-    k3s_cluster_cidr: 10.42.0.0/16
-    k3s_config_file: /etc/rancher/k3s/config.yaml
-    k3s_data_dir: /var/lib/rancher/k3s
-    k3s_egress_selector_mode: agent
-    k3s_flannel_backend: vxlan
-    k3s_prefer_bundled_bin: true
-    k3s_protect_kernel_defaults: true
-    k3s_secrets_encryption: true
-    k3s_service_cidr: 10.43.0.0/16
-    k3s_servicelb_namespace: servicelb
-    k3s_token: 43c531a841dde92ae654ab426fe2a832
-    k3s_version: v1.29.3+k3s1
-    kube_apiserver_audit_log_file: /var/lib/rancher/k3s/server/logs/audit.log
-    kube_apiserver_audit_policy_file: /var/lib/rancher/k3s/server/audit-policy.yaml
-    kube_apiserver_pod_security_admission_file: /var/lib/rancher/k3s/server/pod-security-admisson.yaml
-    local_kubeconfig_path: ~/.kube/turingpi.yaml
+    # k3s_cluster_cidr: 10.42.0.0/16
+    # k3s_config_file: /etc/rancher/k3s/config.yaml
+    # k3s_data_dir: /var/lib/rancher/k3s
+    # k3s_egress_selector_mode: agent
+    # k3s_flannel_backend: vxlan
+    # k3s_prefer_bundled_bin: true
+    # k3s_protect_kernel_defaults: true
+    # k3s_secrets_encryption: true
+    # k3s_service_cidr: 10.43.0.0/16
+    # k3s_servicelb_namespace: servicelb
+    # k3s_token: 43c531a841dde92ae654ab426fe2a832
+    # k3s_version: v1.29.3+k3s1
+    # kube_apiserver_audit_log_file: /var/lib/rancher/k3s/server/logs/audit.log
+    # kube_apiserver_audit_policy_file: /var/lib/rancher/k3s/server/audit-policy.yaml
+    # kube_apiserver_pod_security_admission_file: /var/lib/rancher/k3s/server/pod-security-admisson.yaml
+    # local_kubeconfig_path: ~/.kube/turingpi.yaml
+    kubeadm_pods_subnet: 10.42.0.0/16
+    kubeadm_service_subnet: 10.96.0.0/12
     storage_device: /dev/nvme0n1

@@ -1,0 +1,23 @@
+---
+- name: Install kubeadm configuration
+  block:
+    - name: Create kubeadm configuration directory
+      ansible.builtin.file:
+        path: /etc/kubernetes
+        owner: root
+        group: root
+        mode: 0755
+        state: directory
+
+    - name: Copy containerd configuration file
+      ansible.builtin.template:
+        src: kubeadm-config.yaml.j2
+        dest: /etc/kubernetes/kubeadm-config.yaml
+
+- name: Copy kubeadm wrapper
+  ansible.builtin.copy:
+    src: kubeadm-init
+    dest: /usr/local/bin/kubeadm-init
+    owner: root
+    group: root
+    mode: 0755
