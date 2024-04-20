@@ -131,28 +131,15 @@
         opts: noatime
         state: mounted
 
-  # - name: Create storage VG
-  #   community.general.lvg:
-  #     vg: storage
-  #     pvs: "{{ storage_device }}p2"
-  #     pvresize: true
-  #     state: active
-  #
-  # - name: Create Longhorm LV
-  #   community.general.lvol:
-  #     lv: longhorn
-  #     vg: storage
-  #     size: 50%VG
-  #
-  # - name: Create Longhorn filesystem
-  #   community.general.filesystem:
-  #     dev: /dev/storage/longhorn
-  #     fstype: xfs
-  #
-  # - name: Mount Longhorn filesystem
-  #   ansible.posix.mount:
-  #     src: /dev/storage/longhorn
-  #     path: /var/lib/longhorn
-  #     fstype: xfs
-  #     opts: noatime
-  #     state: mounted
+    - name: Create storage VG
+      community.general.lvg:
+        vg: storage
+        pvs: "{{ storage_device }}p2"
+        pvresize: true
+        state: active
+
+    - name: Create Ceph LV
+      community.general.lvol:
+        lv: ceph
+        vg: storage
+        size: 100%VG

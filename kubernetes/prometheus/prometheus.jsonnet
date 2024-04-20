@@ -6,7 +6,7 @@ local ingress(name, host, service, port) = {
     namespace: 'monitoring',
   },
   spec: {
-    ingressClassName: 'traefik',
+    ingressClassName: 'nginx',
     rules: [
       {
         host: host,
@@ -95,7 +95,7 @@ local kp =
               spec: {
                 accessModes: ['ReadWriteOnce'],
                 resources: { requests: { storage: '100Gi' } },
-                storageClassName: 'longhorn-unreplicated',
+                storageClassName: 'rook-ceph-block',
               },
             },
           },

@@ -1,0 +1,57 @@
+---
+resources:
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/crds.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/common.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/operator.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/cluster.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/csi/rbd/storageclass-ec.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/monitoring/service-monitor.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/monitoring/exporter-service-monitor.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.14.2/deploy/examples/monitoring/localrules.yaml
+  - ingress.yaml
+
+namespace: rook-ceph
+
+patches:
+  - target:
+      kind: ConfigMap
+      name: rook-ceph-operator-config
+    patch: |
+      - op: replace
+        path: /data/ROOK_ENABLE_DISCOVERY_DAEMON
+        value: "true"
+
+  - target:
+      kind: CephCluster
+      name: rook-ceph
+    patch: |
+      - op: replace
+        path: /spec/dashboard
+        value:
+          enabled: true
+          ssl: false
+
+      - op: replace
+        path: /spec/monitoring/enabled
+        value: true
+
+      - op: replace
+        path: /spec/storage
+        value:
+          devices:
+            - name: /dev/storage/ceph
+              config:
+                metadataDevice: ""
+                osdsPerDevice: "1"
+                encryptedDevice: "false"
+          onlyApplyOSDPlacement: false
+          useAllDevices: false
+          useAllNodes: true
+
+  - target:
+      kind: StorageClass
+      name: rook-ceph-block
+    patch: |
+      - op: replace
+        path: /parameters/imageFeatures
+        value: layering,fast-diff,object-map,deep-flatten,exclusive-lock
