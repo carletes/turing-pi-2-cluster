@@ -139,10 +139,10 @@ node:
 ### Cilium
 
 Using Cilium with the following features:
-* native routing (no encapsulation),
-* Kubernetes IPAM mode,
-* eBPF-based masquerading,
-* L2 announcements,
+* Native routing (no encapsulation)
+* Kubernetes IPAM mode
+* eBPF-based masquerading
+* L2 announcements
 * LoadBalancer IPAM
 
 Run the `/usr/local/bin/cilium-install` helper script on the Kubernetes

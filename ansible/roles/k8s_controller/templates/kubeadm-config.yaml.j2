@@ -25,6 +25,7 @@ clusterName: kubernetes
 controllerManager:
   extraArgs:
     allocate-node-cidrs: "true"
+    bind-address: "0.0.0.0"
 dns: {}
 etcd:
   local:
@@ -35,4 +36,6 @@ networking:
   dnsDomain: cluster.local
   podSubnet: {{ kubeadm_pods_subnet }}
   serviceSubnet: {{ kubeadm_service_subnet }}
-scheduler: {}
+scheduler:
+  extraArgs:
+    bind-address: "0.0.0.0"

@@ -1,3 +1,52 @@
 ---
 resources:
   - https://github.com/kubernetes/ingress-nginx/raw/controller-v1.10.0/deploy/static/provider/cloud/deploy.yaml
+  - service-monitor.yaml
+
+namespace: ingress-nginx
+
+secretGenerator:
+  - name: default-tls
+    type: kubernetes.io/tls
+    files:
+      - tls.crt=host.pem
+      - tls.key=host-key.pem
+    options:
+      disableNameSuffixHash: true
+
+patches:
+  - target:
+      kind: Service
+      name: ingress-nginx-controller
+    patch: |
+      - op: add
+        path: /spec/ports/-
+        value:
+          name: prometheus
+          port: 10254
+          targetPort: prometheus
+
+
+  - target:
+      kind: Deployment
+      name: ingress-nginx-controller
+    patch: |
+      - op: add
+        path: /spec/template/metadata/annotations
+        value:
+          prometheus.io/scrape: "true"
+          prometheus.io/port: "10254"
+
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --default-ssl-certificate=ingress-nginx/default-tls
+
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --enable-metrics
+
+      - op: add
+        path: /spec/template/spec/containers/0/ports/-
+        value:
+          name: prometheus
+          containerPort: 10254

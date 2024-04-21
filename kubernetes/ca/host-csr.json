@@ -2,6 +2,7 @@
 	"CN": "turingpi-cluster",
 	"hosts": [
 		"alerts.turingpi",
+		"ceph.turingpi",
 		"monitoring.turingpi",
 		"prometheus.turingpi"
 	],

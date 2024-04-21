@@ -35,7 +35,6 @@ local kp =
   (import 'kube-prometheus/main.libsonnet') +
   (import 'kube-prometheus/addons/anti-affinity.libsonnet') +
   (import 'kube-prometheus/addons/all-namespaces.libsonnet') +
-  (import 'kube-prometheus/addons/managed-cluster.libsonnet') +
   (import 'kube-prometheus/addons/networkpolicies-disabled.libsonnet') +
   (import 'kube-prometheus/addons/strip-limits.libsonnet') +
   {
@@ -68,7 +67,12 @@ local kp =
             },
           },
         },
-        // dashboards+:: customMixin.grafanaDashboards,
+        dashboards+:: {
+          'ceph-cluster.json': (import 'custom/ceph/ceph-cluster.json'),
+          'ceph-osd.json': (import 'custom/ceph/ceph-osd.json'),
+          'ceph-pools.json': (import 'custom/ceph/ceph-pools.json'),
+          'ingess-nginx.json': (import 'custom/ingress-nginx/nginx.json'),
+        },
       },
     },
     alertmanager+:: {
