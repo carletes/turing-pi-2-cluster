@@ -91,16 +91,16 @@ Now flash:
 
 Turing Pi 2 BMC: 02:00:63:1d:d0:cb
 
-Set to 192.168.0.2 on my home router.
+Set to 192.168.0.10 on my home router.
 
 Turing RK1: They seem to change after first flash. Subsequent flashings do
 not seem to alter the MACs.
 
 Values after first flash:
-* 9a:06:f1:b4:ff:c1
-* de:41:35:63:14:48
-* fa:d0:9c:52:ec:5d
-* b2:ee:48:f0:af:a0
+* 9a:06:f1:b4:ff:c1 (set to `turingpi-node1`, 192.168.0.11)
+* de:41:35:63:14:48 (set to `turingpi-node2`, 192.168.0.12)
+* fa:d0:9c:52:ec:5d (set to `turingpi-node3`, 192.168.0.13)
+* b2:ee:48:f0:af:a0 (set to `turingpi-node4`, 192.168.0.14)
 
 
 ## Kubernetes setup.
