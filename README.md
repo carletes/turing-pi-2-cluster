@@ -48,7 +48,7 @@ root@rk3588:~# free -wh
               total        used        free      shared     buffers       cache   available
 Mem:           31Gi       146Mi        30Gi       8.0Mi       5.0Mi       108Mi        30Gi
 Swap:            0B          0B          0B
-root@rk3588:~# 
+root@rk3588:~#
 ```
 
 ### Flashing the RK1
@@ -77,10 +77,10 @@ Then on the host check that `rkdeveloptool` sees the board:
 
     host$ sudo rkdeveloptool ld
     DevNo=1 Vid=0x2207,Pid=0x350b,LocationID=504    Maskrom
-    
+
 Now flash:
 
-    host$ sudo rkdeveloptool db /home/carlos/Downloads/turing-pi-2/rk1/MiniLoaderAll.bin 
+    host$ sudo rkdeveloptool db /home/carlos/Downloads/turing-pi-2/rk1/MiniLoaderAll.bin
     Downloading bootloader succeeded.
 
     host$ sudo rkdeveloptool wl 0x0 /home/carlos/Downloads/turing-pi-2/rk1/ubuntu-22.04.3-preinstalled-server-arm64-turing-rk1_v1.33.img
