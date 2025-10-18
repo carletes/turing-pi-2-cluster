@@ -53,7 +53,7 @@ root@rk3588:~#
 
 ### Flashing the RK1
 
-Connect the USB-A slopt of the Turing Pi 2 biard to the USB-C slot of the CalDigit Hub.
+Connect the USB-A slot of the Turing Pi 2 board to the USB-C slot of the CalDigit Hub.
 
 Make sure you run as `root` on the host:
 
