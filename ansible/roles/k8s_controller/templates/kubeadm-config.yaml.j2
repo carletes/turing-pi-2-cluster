@@ -1,5 +1,5 @@
 ---
-apiVersion: kubeadm.k8s.io/v1beta3
+apiVersion: kubeadm.k8s.io/v1beta4
 kind: InitConfiguration
 bootstrapTokens:
   - groups:
@@ -16,7 +16,7 @@ nodeRegistration:
   imagePullPolicy: IfNotPresent
   taints: null
 ---
-apiVersion: kubeadm.k8s.io/v1beta3
+apiVersion: kubeadm.k8s.io/v1beta4
 kind: ClusterConfiguration
 apiServer:
   timeoutForControlPlane: 4m0s
@@ -24,18 +24,23 @@ certificatesDir: /etc/kubernetes/pki
 clusterName: kubernetes
 controllerManager:
   extraArgs:
-    allocate-node-cidrs: "true"
-    bind-address: "0.0.0.0"
+    - name: allocate-node-cidrs
+      value: "true"
+    - name: bind-address
+      value: "0.0.0.0"
 dns: {}
 etcd:
   local:
     dataDir: /var/lib/etcd
 imageRepository: registry.k8s.io
-kubernetesVersion: 1.29.0
+kubernetesVersion: 1.34.1
 networking:
   dnsDomain: cluster.local
   podSubnet: {{ kubeadm_pods_subnet }}
   serviceSubnet: {{ kubeadm_service_subnet }}
+proxy:
+  disabled: true
 scheduler:
   extraArgs:
-    bind-address: "0.0.0.0"
+    - name: bind-address
+      value: "0.0.0.0"

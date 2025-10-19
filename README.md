@@ -105,7 +105,7 @@ Values after first flash:
 
 ## Kubernetes setup.
 
-Using stock Kubernetes 1.29 installed with `kubeadm`. Container runtime:
+Using stock Kubernetes 1.34 installed with `kubeadm`. Container runtime:
 `containerd`, with `systemd` cgroups driver.
 
 
