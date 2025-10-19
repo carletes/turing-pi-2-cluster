@@ -5,10 +5,12 @@ resources:
   - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/csi-operator.yaml
   - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/operator.yaml
   - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/cluster.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/csi/cephfs/storageclass-ec.yaml
   - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/csi/rbd/storageclass-ec.yaml
-  - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/monitoring/service-monitor.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/filesystem-ec.yaml
   - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/monitoring/exporter-service-monitor.yaml
   - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/monitoring/localrules.yaml
+  - https://raw.githubusercontent.com/rook/rook/v1.18.4/deploy/examples/monitoring/service-monitor.yaml
   - ingress.yaml
 
 namespace: rook-ceph
