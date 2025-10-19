@@ -142,8 +142,8 @@ Using Cilium with the following features:
 * Native routing (no encapsulation)
 * Kubernetes IPAM mode
 * eBPF-based masquerading
+* eBPF kube-proxy replacement in DSR mode
 * L2 announcements
-* LoadBalancer IPAM
 
 Run the `/usr/local/bin/cilium-install` helper script on the Kubernetes
 controller node to install Cilium:

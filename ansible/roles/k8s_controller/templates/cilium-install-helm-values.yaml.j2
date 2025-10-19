@@ -6,6 +6,7 @@
 #       --helm-set routingMode=native \
 #       --helm-set autoDirectNodeRoutes=true \
 #       --helm-set bpf.masquerade=true \
+#       --helm-set bpf.lbModeAnnotation=true \
 #       --helm-set ipv4NativeRoutingCIDR=10.42.0.0/16 \
 #       --helm-set l2announcements.enabled=true \
 #       --helm-set k8sClientRateLimit.qps=10 \
@@ -13,11 +14,14 @@
 #       --helm-set l2announcements.leaseDuration=3s \
 #       --helm-set l2announcements.leaseRenewDeadline=1s \
 #       --helm-set l2announcements.leaseRetryPeriod=200ms \
+#       --helm-set loadBalancer.mode=dsr \
+#       --helm-set loadBalancer.dsrDispatch=opt \
 #       --dry-run-helm-values
 #
 # on node `turingpi-node1` as user `root`.
 autoDirectNodeRoutes: true
 bpf:
+  lbModeAnnotation: true
   masquerade: true
 cluster:
   name: kubernetes
@@ -35,6 +39,9 @@ l2announcements:
   leaseDuration: 3s
   leaseRenewDeadline: 1s
   leaseRetryPeriod: 200ms
+loadBalancer:
+  dsrDispatch: opt
+  mode: dsr
 operator:
   replicas: 1
 routingMode: native
