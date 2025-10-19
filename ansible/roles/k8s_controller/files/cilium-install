@@ -2,6 +2,14 @@
 
 set -eux -o pipefail
 
+KUBECONFIG="${KUBECONFIG:-/etc/kubernetes/admin.conf}"
+if [ ! -r "$KUBECONFIG" ]; then
+  echo "Kuberbetes credentials not readable: $KUBECONFIG"
+  exit 1
+fi
+
+export KUBECONFIG
+
 cilium install \
   --values /etc/cilium/cilium-install-helm-values.yaml \
   "$@"
