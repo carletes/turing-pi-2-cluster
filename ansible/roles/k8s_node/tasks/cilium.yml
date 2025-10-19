@@ -1,7 +1,7 @@
 ---
 - name: Download Cilium CLI archive
   ansible.builtin.get_url:
-    url: https://github.com/cilium/cilium-cli/releases/download/v0.16.4/cilium-linux-arm64.tar.gz
+    url: https://github.com/cilium/cilium-cli/releases/download/v0.18.7/cilium-linux-arm64.tar.gz
     dest: /tmp/cilium.tar.gz
 
 - name: Untar Cilium CLI archive
