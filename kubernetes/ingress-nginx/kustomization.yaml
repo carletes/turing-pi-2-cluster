@@ -19,6 +19,10 @@ patches:
       kind: Service
       name: ingress-nginx-controller
     patch: |
+      - op: replace
+        path: /spec/externalTrafficPolicy
+        value: Cluster
+
       - op: add
         path: /spec/ports/-
         value:
