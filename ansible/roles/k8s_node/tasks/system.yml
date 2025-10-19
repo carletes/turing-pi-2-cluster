@@ -133,13 +133,21 @@
 
     - name: Create storage VG
       community.general.lvg:
-        vg: storage
+        vg: "{{ ceph_vg_name }}"
         pvs: "{{ storage_device }}p2"
         pvresize: true
         state: active
 
     - name: Create Ceph LV
       community.general.lvol:
-        lv: ceph
-        vg: storage
+        lv: "{{ ceph_lv_name }}"
+        vg: "{{ ceph_vg_name }}"
         size: 100%VG
+
+    - name: Create Ceph cleanup script
+      ansible.builtin.template:
+        src: ceph-storage-cleanup.j2
+        dest: /usr/local/bin/ceph-storage-cleanup
+        owner: root
+        group: root
+        mode: 0700
