@@ -154,3 +154,27 @@ Once Cilium has been installed and it's running, configure the L2 announcement
 and LB IPAM:
 
     $ kustomize build ./kubernetes/cilium | kubectl apply -f -
+
+
+### Prometheus
+
+Run the deployment script:
+
+    $ ./kubernetes/prometheus/deploy
+
+The setup will not be available until Rook (see below) is operative, because
+it needs the storage class defined by Rook.
+
+
+### Ingress controller
+
+Plain kustomize setup:
+
+    $ kustomize build ./kubernetes/ingress-nginx/ | kubectl apply -f -
+
+
+### Rook
+
+Plain kustomize setup:
+
+    $ kustomize build kubernetes/rook/ | kubectl apply -f -
