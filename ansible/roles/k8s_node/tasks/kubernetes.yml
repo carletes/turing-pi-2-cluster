@@ -47,7 +47,7 @@
       ansible.builtin.shell:
         cmd: |
           if [ ! -r /etc/apt/keyrings/kubernetes-apt-keyring.gpg ] ; then
-            curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key |
+            curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key |
             gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
           fi
 
